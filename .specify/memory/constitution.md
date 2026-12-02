@@ -1,14 +1,25 @@
+<!--
+Sync Impact Report
+Version change: 1.1.0 → 1.2.0 (MINOR)
+Modified principle: I. Agents Draft; Humans Decide (approval gates G1–G8)
+Updated sections: Scope and File Ownership, Workflow and Gates, Governance
+Added sections: None
+Removed sections: None
+Follow-up: Both humans review and approve the CR-003 amendment.
+-->
 # Campus Food Ordering System Constitution
 
 Status: Ratified at gate G0; amended by CR-001. Review records: `reviews/bolt-00-g0.md`,
 `changes/CR-001.md`.
+The CR-003 amendment is pending approval by both humans.
 
 ## Core Principles
 
 ### I. Agents Draft; Humans Decide
 
-Agents MUST draft; humans MUST approve. Agents MUST stop at each gate G1–G5 and wait
-for a human answer before continuing. An agent output does not constitute approval.
+Agents MUST draft; humans MUST approve. Agents MUST stop at each applicable gate
+(G1–G8) and wait for a human answer before continuing. An agent output does not
+constitute approval.
 
 Source: METHOD.md §2.1; AGENTS.md, Gates.
 
@@ -70,9 +81,11 @@ Source: METHOD.md §3.1.
 
 The project scope covered here is requirements acquisition through Requirement Analysis,
 including UML and an architecture prototype (code skeleton) built from approved UML.
-Implementation of internal functionality is outside the midterm scope.
+The final project scope also includes implementation of internal functionality,
+automated tests, and human acceptance tests.
 
-Source of scope amendment: changes/CR-001.md, items 1–2 and PO acceptance.
+Sources of scope amendments: changes/CR-001.md, items 1–2 and PO acceptance, and
+changes/CR-003.md, item 1 and PO acceptance.
 
 The architecture prototype MUST follow the agent, stack, directories, and completion
 criteria defined in METHOD.md §3.2 and §5.
@@ -92,11 +105,12 @@ Each delegation MUST identify the agent, input files and their versions, output 
 and dependency. After each step, the Orchestrator MUST summarize changed files,
 open questions, and the next gate.
 
-Agents MUST stop at G1, G2, G3, G4, and G5 and wait for human approval. The meaning
-and sequence of these gates remain defined by METHOD.md. UML MUST wait for G3;
-final traceability MUST wait for completed UML.
+Agents MUST stop at each applicable gate (G1–G8) and wait for human approval. The
+meaning and sequence of these gates remain defined by METHOD.md. UML MUST wait for
+G3; final traceability MUST wait for completed UML.
 
-Source: AGENTS.md, Orchestrator and Gates; METHOD.md §2.1–§2.4.
+Source: AGENTS.md, Orchestrator and Gates; METHOD.md §2.1–§2.4 and §5;
+changes/CR-003.md, item 1.
 
 The architecture prototype MUST NOT start before G4 of the last requirements Bolt
 is approved; all requirements Bolts MUST have completed G4. It MUST use only approved
@@ -111,11 +125,12 @@ Source: changes/CR-001.md, items 5 and 7 and decided one-time prototype item.
 This constitution states the principles in METHOD.md §2, the human peer review
 rule in METHOD.md §3.1, and the rules in AGENTS.md.
 The midterm scope includes requirements through Requirement Analysis, UML, and the
-architecture prototype built only from approved UML. Implementation of internal
-functionality remains outside the midterm scope. This constitution does not grant
-gate approval.
+architecture prototype built only from approved UML. The final project scope also
+includes implementation of internal functionality, automated tests, and human
+acceptance tests. This constitution does not grant gate approval.
 
-Source of scope amendment: changes/CR-001.md, items 1–2 and PO acceptance.
+Sources of scope amendments: changes/CR-001.md, items 1–2 and PO acceptance, and
+changes/CR-003.md, item 1 and PO acceptance.
 
 Agents MUST NOT amend human-approved files directly. Proposed changes to approved
 artifacts MUST follow the change process in METHOD.md §6: a change request,
@@ -134,8 +149,10 @@ wording corrections increment PATCH. This is a document-versioning convention,
 not an additional project principle or permission to change approved rules.
 Version 1.0.0 is the version ratified at gate G0. Version 1.1.0 expands the scope
 and prototype rules under changes/CR-001.md, item 2 and the PO decisions (MINOR).
+Version 1.2.0 expands the project scope and approval gates under changes/CR-003.md,
+item 1 and the PO decision (MINOR).
 
 Source: METHOD.md §2 and §3.1; AGENTS.md, Gates, Files, Git, Data, and Orchestrator.
 The amendment process is incorporated by AGENTS.md's reference to METHOD.md §6.
 
-**Version**: 1.1.0 | **Ratified**: 2026-10-27 | **Last Amended**: 2026-10-28
+**Version**: 1.2.0 | **Ratified**: 2026-10-27 | **Last Amended**: 2026-12-03
