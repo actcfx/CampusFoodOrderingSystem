@@ -95,3 +95,100 @@ Read changes/CR-<NNN>.md.
 Spawn tracer in mode IMPACT. Wait for it to finish.
 Give me the impact list. Do not edit approved files.
 ```
+
+PO 在 CR 勾選「接受」後，依 METHOD.md 第 6 節第 4、5 步修訂。CR 只影響方法文件時（例如 CR-001、CR-003），不使用下面的指令。
+
+### 修訂 spec 與限定範圍再審
+
+```
+CR-<NNN> is accepted. Read changes/CR-<NNN>.md, including the impact analysis.
+The approved spec.md is at commit <hash>.
+Spawn spec_writer to revise only the requirements listed in the CR. Use the PO answers in the CR as the source, and cite CR-<NNN>.
+Remove the Unconfirmed items that the CR resolves. Do not change other requirements.
+Wait for it to finish. Close the agent.
+Spawn critic with review target SPEC. Check only the changed requirements and the requirements that refer to them.
+Wait for it to finish. Close the agent.
+Give one summary: what spec_writer changed for each CR item, and the critic findings by group (A or B).
+Fill the CR execution record rows for the spec. Stop and wait for my review.
+```
+
+### 修訂 UML 與限定範圍再審
+
+PO 核准修訂後的 spec 後執行。
+
+```
+The revised spec.md for CR-<NNN> is approved at commit <hash>. The approved uml/ is at commit <hash>.
+Spawn uml_drafter to revise only the UML elements listed in the CR impact analysis.
+Wait for it to finish. Close the agent.
+Spawn critic with review target UML and tracer in mode FULL in parallel.
+critic checks only the changed UML elements. tracer writes only traceability.md.
+Wait for both agents. Close them.
+Give one summary: what uml_drafter changed, the critic findings by group, and traceability gaps.
+Fill the CR execution record rows for the UML. Stop and wait for PO re-approval.
+```
+
+`.codex/config.toml` 限制同時最多 2 個 agent 執行緒。agent 完成後要關閉，否則下一個 agent 無法啟動（CR-002 時發生過）。
+
+## 實作 Bolt（METHOD.md 第 5.3 節，CR-003）
+
+### S1 建立工作計畫
+
+```
+Read METHOD.md section 5.3 and AGENTS.md.
+Create ai/plans/bolt-<NN>-plan.md from ai/plans/TEMPLATE-implementation.md for specs/<NNN-feature>/.
+Fill in the input hashes: spec.md and uml/ at <hash>, the prototype and traceability.md at <hash>.
+Fill in the rounds: round 1 <FR IDs>, round 2 <FR IDs>, round 3 <FR IDs>.
+Stop at gate G1.
+```
+
+### S8 驗收案例
+
+```
+Gate G1 is approved. The approved spec.md is at commit <hash>.
+Spawn tester in mode CASES. Wait for it to finish. Update task T2.
+Spawn critic with review target TEST. Wait for it to finish. Update task T3.
+Sort the findings into group A (can be fixed from spec.md) and group B (needs a PO decision).
+Spawn tester in mode CASES to fix only group A. Wait for it to finish. Update task T4.
+Give one summary for gate G6: findings, what tester changed, and group B items.
+Stop at gate G6.
+```
+
+### S9 實作與自動化測試
+
+每一輪各執行一次。第 1 輪時同時啟動 tester。
+
+```
+Gate G6 is approved. spec.md and uml/ are at <hash>. acceptance.md is at <hash>.
+Spawn implementer for round <n>: <FR IDs>.
+In round 1 only: spawn tester in mode TESTS in parallel.
+Wait for the agents. Update the tasks.
+Give one summary: requirements done, packages and npm scripts that a human must add, and open problems.
+Do not start the next round. Wait for me.
+```
+
+人類安裝回報中列出的套件後，執行全部測試，把結果貼回 Codex。
+
+```
+All rounds are done. The code and the tests are at <hash>. Test results: <pass/fail summary>.
+Spawn critic with review target CODE and tracer in mode TEST in parallel.
+Wait for both agents. Update tasks T10 and T11.
+Give one summary: critic findings by group, and traceability gaps.
+Stop at gate G7.
+```
+
+### S10 人工驗收的缺陷修正
+
+```
+Gate G7 is approved. These acceptance test cases failed in the human acceptance test: <AT IDs and what happened>.
+Spawn implementer to fix only these defects. Wait for it to finish.
+Give one summary: what changed for each defect. Wait for me to test again.
+```
+
+### S6 結案
+
+```
+The human acceptance test is complete.
+Summarize this bolt: accepted and rejected AI output with the reason for each; the number of test cases, automated tests, test pass rate, critic CODE findings, and defects found in the human acceptance test.
+Update task T13 and set all finished tasks to done.
+Stop at gate G8. Do not commit.
+```

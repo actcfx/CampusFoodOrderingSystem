@@ -1,6 +1,6 @@
 # Bolt NN — Gate GN 審查紀錄
 
-- 關卡：G1 / G2 / G3 / G4 / G5
+- 關卡：G1 / G2 / G3 / G4 / G5 / G6 / G7 / G8
 - 審查對象與版本（commit hash）：
 - 審查人：
 - 核准人：

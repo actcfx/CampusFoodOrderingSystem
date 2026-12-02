@@ -30,7 +30,7 @@ gate="$(printf '%s' "$3" | tr '[:upper:]' '[:lower:]')"
 shift 3
 
 case "$bolt" in [0-9][0-9]) ;; *) echo "Bolt must be two digits, for example 01." >&2; exit 1 ;; esac
-case "$gate" in g[1-5]) ;; *) echo "Gate must be g1 to g5." >&2; exit 1 ;; esac
+case "$gate" in g[1-8]) ;; *) echo "Gate must be g1 to g8." >&2; exit 1 ;; esac
 
 repo_root="$(git rev-parse --show-toplevel)"
 cd "$repo_root"
@@ -47,6 +47,9 @@ case "$gate" in
     g3) gate_desc="核准指定版本的需求" ;;
     g4) gate_desc="核准 UML、追溯表與問題處置" ;;
     g5) gate_desc="人類檢查 diff、提交、結案" ;;
+    g6) gate_desc="核准驗收案例" ;;
+    g7) gate_desc="核准程式與測試結果" ;;
+    g8) gate_desc="驗收簽核、提交、結案" ;;
 esac
 
 default_targets() {
@@ -66,6 +69,9 @@ default_targets() {
         g3) printf '%s\n' "$feature/spec.md" "$feature/checklist.md" ;;
         g4) printf '%s\n' "$feature/uml" "$feature/traceability.md" ;;
         g5) printf '%s\n' "$feature/traceability.md" "frontend" "backend" ;;
+        g6) printf '%s\n' "$feature/acceptance.md" ;;
+        g7) printf '%s\n' "$feature/traceability.md" "frontend" "backend" "e2e" ;;
+        g8) printf '%s\n' "reviews/bolt-${bolt}-uat.md" "$plan" ;;
     esac
 }
 
