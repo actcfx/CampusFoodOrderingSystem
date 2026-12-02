@@ -1,17 +1,7 @@
-<!--
-Sync Impact Report
-Version change: 1.1.0 → 1.2.0 (MINOR)
-Modified principle: I. Agents Draft; Humans Decide (approval gates G1–G8)
-Updated sections: Scope and File Ownership, Workflow and Gates, Governance
-Added sections: None
-Removed sections: None
-Follow-up: Both humans review and approve the CR-003 amendment.
--->
 # Campus Food Ordering System Constitution
 
-Status: Ratified at gate G0; amended by CR-001. Review records: `reviews/bolt-00-g0.md`,
-`changes/CR-001.md`.
-The CR-003 amendment is pending approval by both humans.
+Status: Ratified at gate G0; amended by CR-001 and CR-003. Review records:
+`reviews/bolt-00-g0.md`, `changes/CR-001.md`, `changes/CR-003.md`.
 
 ## Core Principles
 
@@ -100,7 +90,8 @@ Source: METHOD.md introduction, §3.2, and §4; AGENTS.md, Files.
 ## Workflow and Gates
 
 At the start of each Bolt, the Orchestrator MUST draft `ai/plans/bolt-NN-plan.md`
-from `ai/plans/TEMPLATE.md`. Task status MUST be updated whenever a task changes state.
+from `ai/plans/TEMPLATE.md`, or from `ai/plans/TEMPLATE-implementation.md` for the
+implementation Bolt. Task status MUST be updated whenever a task changes state.
 Each delegation MUST identify the agent, input files and their versions, output path,
 and dependency. After each step, the Orchestrator MUST summarize changed files,
 open questions, and the next gate.
@@ -119,6 +110,13 @@ add the code-module traceability column only after the prototype is complete, li
 each class or module to its requirement IDs and UML elements.
 
 Source: changes/CR-001.md, items 5 and 7 and decided one-time prototype item.
+
+The implementation Bolt MUST start only after all requirements Bolts have completed G5.
+Implementation MUST NOT start before G6 approves the acceptance test cases, and the
+human acceptance test MUST NOT start before G7 is approved. Roles, steps, and
+completion criteria follow METHOD.md §5.3.
+
+Source: changes/CR-003.md, items 6 to 8; METHOD.md §5.3.
 
 ## Governance
 
