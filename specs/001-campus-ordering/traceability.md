@@ -8,7 +8,7 @@
 - **狀態說明** Mapped 表示有對應且圖中至少描述主要結構或流程。Partial 表示圖中只有廣義步驟、屬性或需求 ID 註記，未表達全部規則。Gap 表示找不到能表達該需求的 UML 元素。
 
 | Source | Requirement ID | UML element | Code module（前次 CODE 基準） | Test case | Status |
-|---|---|---|---|---|
+|---|---|---|---|---|---|
 | Q-01, Q-20, Q-24, G3-06, G3-15, CR-002 | FR-01 | UC_Register、UC_Login（use-cases.puml）；學生註冊與登入序列（sequence-order.puml）；StudentAccount（domain-class.puml） | `backend/src/accounts.ts` (StudentAccount, UC_Register, UC_Login); `backend/prisma/schema.prisma` (StudentAccount); `frontend/src/app.tsx` (registration/sign-in screens) | — (尚無 acceptance.md 或自動化測試) | Mapped |
 | Q-01 (R-05, R-09, R-10), Q-03 (R-07), G3-06, CR-004 (U-2, U-4) | FR-02 | UC_Merchants, UC_Admins, UC_Login (use-cases.puml); merchant fields, required/unique validation, credential handoff, administrator create/edit/deactivate flows (sequence-admin.puml); Merchant, MerchantAccount, AdministratorAccount (domain-class.puml); deactivated merchant read-only behavior (sequence-catalog.puml, sequence-suborders.puml) | `backend/src/accounts.ts` (account management/sign-in contracts); `backend/prisma/schema.prisma` (account and merchant models); `frontend/src/app.tsx` (role sign-in screens) | — (尚無 acceptance.md 或自動化測試) | Mapped |
 | I-1.1, Q-01, Q-02 (R-09), G3-07, G3-09, G3-21, G3-25 | FR-03 | UC_Browse (use-cases.puml); Visitor/System/Catalog browse active merchants (sequence-order.puml); Browse active merchants step (activity-order.puml); Merchant (domain-class.puml) | `backend/src/catalog.ts` (merchant listing); `backend/prisma/schema.prisma` (Merchant); `frontend/src/app.tsx` (browse screen); `backend/src/app.module.ts`, `backend/src/main.ts` (system bootstrap) | — (尚無 acceptance.md 或自動化測試) | Partial |

@@ -4,6 +4,7 @@ actor Merchant
 participant "Merchant Back Office" as BackOffice
 participant "Ordering System" as System
 participant "Catalog" as Catalog
+participant "Suborder" as Suborder
 
 Merchant -> BackOffice: Sign in
 BackOffice -> System: Load merchant status and catalog
@@ -41,9 +42,9 @@ alt Merchant is active
 
   Merchant -> BackOffice: Permanently delete own item
   BackOffice -> System: Request permanent deletion
-  System -> Catalog: Check pending suborders for item
+  System -> Suborder: Check pending suborders for item
   alt A pending suborder contains the item
-    Catalog --> System: Item is referenced by a pending suborder
+    Suborder --> System: Item is referenced by a pending suborder
     System --> BackOffice: Reject deletion and explain reason
   else No pending suborder contains the item
     System -> Catalog: Delete item

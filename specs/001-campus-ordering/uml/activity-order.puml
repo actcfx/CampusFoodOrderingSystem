@@ -7,9 +7,9 @@ start
 :Add items to cart;
 :Edit quantities, options or notes as needed;
 note right
-  Store cart in this browser tab's session storage. Clear it after 10 minutes
-  of inactivity only while unauthenticated. Sign-in retains the same cart
-  without timeout clearing (FR-15).
+  Store cart in this browser tab's session storage. Clear it 10 minutes after
+  its last modification only while unauthenticated. Sign-in retains the same
+  cart without timeout clearing (FR-15).
 end note
 if (Ready to submit?) then (yes)
   :Sign in as student;

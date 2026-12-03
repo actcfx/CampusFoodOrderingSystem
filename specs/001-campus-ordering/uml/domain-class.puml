@@ -134,8 +134,9 @@ end note
 note right of OrderLine
   Requirements: FR-06, FR-13, FR-19, FR-27, FR-28
   deductedStockQuantity records the quantity actually deducted at order creation.
-  It is used to block permanent deletion while a pending suborder contains the item
-  and to restore stock on rejection when the item's current mode is quantity mode.
+  The OrderLine-to-Item association determines whether a pending suborder contains
+  the item and blocks permanent deletion. deductedStockQuantity determines only
+  the amount restored on rejection when the item's current mode is quantity mode.
   Order snapshots remain available under FR-28.
 end note
 
