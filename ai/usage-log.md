@@ -38,6 +38,7 @@
 | 2026-12-03 | CR-003 / 修訂（憲章） | Codex（gpt-6.2-sol，high） | 主執行緒（`$speckit-constitution`） | 依 CR-003 第 1 項修訂憲章為 1.2.0 | 範圍加入內部功能實作、自動化測試與人工驗收；停止關卡改為 G1–G8（`f8d9f30`） | 再次加入 Sync Impact Report（與 CR-001 相同）：刪除；Status 未更新，改加「pending approval」行：改寫 Status；未同步計畫範本與實作 Bolt 流程規則：補上（R-03、R-04） | ＋10 | actcfx |
 | 2026-12-03 | CR-003 / 憲章審查 | Claude Opus 5.5 | （非 Codex agent） | 審查 Codex 憲章原稿，對照 CR-001 的人類修改；依 PO 同意的 R-01 至 R-04 修改憲章；填寫 CR-003 執行紀錄 | R-01 至 R-04 的發現與修改（PO 回答「commit」表示同意） | 無 | ＋10 | actcfx |
 | 2026-12-03 | CR-004 / 影響分析 | Codex（gpt-6.2-sol，high；tracer gpt-6-luna） | 主執行緒、tracer（IMPACT） | 依 `ai/prompts.md`「變更申請」分析 CR-004 五項的影響 | 受影響的需求、UML 元素、追溯列與程式模組；指出 `OrderLine` 缺少品項與扣減數量，U-3、U-5 無法實作 | 未提到故事 3 驗收情境 2 的前提也要修改：Claude 對照 spec 後補上 | ＋15 | actcfx |
+| 2026-12-03 | CR-004 / 修訂（spec） | Codex（gpt-6.2-sol，high；spec_writer、critic gpt-6.1-sol） | 主執行緒、spec_writer、critic（SPEC） | 依 `ai/prompts.md`「修訂 spec 與限定範圍再審」，以 `dee9ffa` 為基準修訂 CR-004 的 U-1 至 U-5、D-1、D-2 | FR-02、FR-06、FR-09、FR-10、FR-11、FR-15、FR-20、FR-26、FR-27、商家、購物車與成交明細實體、故事 3 情境 2；刪除 5 項 Unconfirmed；critic A、B 組皆無 finding | critic 沒有 shell，只審查主執行緒轉述的草稿與摘錄（與 Bolt 01 相同）；指令要求關閉 agent，但 Codex 沒有關閉 agent 的動作 | ＋20 | actcfx |
 
 ## AI 錯誤案例
 
