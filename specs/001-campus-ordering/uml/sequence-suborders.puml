@@ -4,6 +4,8 @@ actor Merchant
 actor Student
 participant "Ordering System" as System
 participant "Suborder" as Suborder
+participant "OrderLine" as OrderLine
+participant "Item Catalog" as Items
 participant "Inventory" as Inventory
 
 Merchant -> System: Open own suborders
@@ -17,12 +19,20 @@ Suborder --> System: Updated status
 System --> Merchant: Show updated status
 
 opt Merchant rejects a pending suborder
-  System -> Inventory: Restore quantity-mode stock if item exists and its mode was not switched
-  note right of Inventory
-    Confirmed restoration follows FR-27.
-    Restoration after inventory-mode change is Unconfirmed (G3-19).
-    Whether deletion is allowed before rejection and how to restore after deletion is Unconfirmed (F-16).
-  end note
+  loop Each order line in the rejected suborder
+    System -> OrderLine: Read referenced item and deductedStockQuantity
+    OrderLine --> System: Item and actual deducted quantity
+    System -> Items: Read item's current inventory mode
+    Items --> System: Current mode and inventory data
+    alt Current mode is quantity mode
+      System -> Inventory: Add deductedStockQuantity to current stock
+      Inventory --> System: Updated stock
+    else Current mode is manual sell-out
+      note right of System
+        No stock quantity is restored in manual sell-out mode (FR-27).
+      end note
+    end
+  end
 end
 
 Student -> System: Open or refresh own order details
@@ -43,6 +53,8 @@ note over Merchant,Suborder
   Each suborder starts in 待接單. Transitions (FR-26): 待接單 -> 已接單 or 已拒單; 已接單 -> 可取餐; 可取餐 -> 已取餐.
   已拒單 and 已取餐 are terminal.
   After deactivation, a merchant may still move its existing nonterminal suborders through valid transitions to terminal states (FR-26).
+  Rejection uses each line's recorded actual deducted quantity and the item's current mode (FR-27).
+  An item in a pending suborder cannot be permanently deleted (FR-06).
   Student aggregate status is derived as specified by FR-33.
 end note
 @enduml

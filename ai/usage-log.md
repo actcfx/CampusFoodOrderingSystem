@@ -40,6 +40,7 @@
 | 2026-12-03 | CR-004 / 影響分析 | Codex（gpt-6.2-sol，high；tracer gpt-6-luna） | 主執行緒、tracer（IMPACT） | 依 `ai/prompts.md`「變更申請」分析 CR-004 五項的影響 | 受影響的需求、UML 元素、追溯列與程式模組；指出 `OrderLine` 缺少品項與扣減數量，U-3、U-5 無法實作 | 未提到故事 3 驗收情境 2 的前提也要修改：Claude 對照 spec 後補上 | ＋15 | actcfx |
 | 2026-12-03 | CR-004 / 修訂（spec） | Codex（gpt-6.2-sol，high；spec_writer、critic gpt-6.1-sol） | 主執行緒、spec_writer、critic（SPEC） | 依 `ai/prompts.md`「修訂 spec 與限定範圍再審」，以 `dee9ffa` 為基準修訂 CR-004 的 U-1 至 U-5、D-1、D-2 | FR-02、FR-06、FR-09、FR-10、FR-11、FR-15、FR-20、FR-26、FR-27、商家、購物車與成交明細實體、故事 3 情境 2；刪除 5 項 Unconfirmed；critic A、B 組皆無 finding | critic 沒有 shell，只審查主執行緒轉述的草稿與摘錄（與 Bolt 01 相同）；指令要求關閉 agent，但 Codex 沒有關閉 agent 的動作 | ＋20 | actcfx |
 | 2026-12-03 | CR-004 / 修訂（spec，E-1、E-2） | Codex（gpt-6.2-sol，high；spec_writer gpt-6.1-sol） | 主執行緒、spec_writer | 依 PO 審查決定 E-1、E-2 修訂 spec（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 恢復 Unconfirmed 標題；FR-15 與購物車實體的 10 分鐘清空只限未登入購物車 | 無 | ＋5 | actcfx |
+| 2026-12-03 | CR-004 / 修訂（UML） | Codex（gpt-6.2-sol，high；uml_drafter gpt-6-luna；critic gpt-6.1-sol；tracer gpt-6-luna） | 主執行緒、uml_drafter、critic（UML）、tracer（FULL） | 依 `ai/prompts.md`「修訂 UML 與限定範圍再審」，以 spec `a80bf1e`、UML `dee9ffa` 修訂七份圖並更新追溯表 | 七份圖依 U-1 至 U-5、D-1、E-2 修訂，移除 `StudentAccount–Cart`，新增 `OrderLine–Item` 與 `deductedStockQuantity`；追溯表 14 Mapped、20 Partial、0 Gap，新增 Test case 欄並保留程式模組欄 | critic F-01（刪除限制寫成取決於扣減量）；Claude 檢查另發現追溯表分隔列少一欄、活動圖寫「inactivity」、刪除檢查查詢 Catalog（見 CR-004 UML 審查） | ＋20 | actcfx |
 
 ## AI 錯誤案例
 
