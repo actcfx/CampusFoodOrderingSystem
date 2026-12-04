@@ -1,12 +1,12 @@
 # SDME：Spec-Driven Mob Elaboration
 
-本文件定義第三組（AI-agent 方法）的開發方法。範圍與 Waterfall + AI、Agile + AI 兩組相同：從需求取得到 Requirement Analysis，並產出 UML。期中另外依已核准的 UML 建立專案架構雛形（程式碼骨架），內部功能留到期末（CR-001）。
+本文件定義第三組（AI-agent 方法）的開發方法。範圍與 Waterfall + AI、Agile + AI 兩組相同：從需求取得到 Requirement Analysis，並產出 UML。期中另外依已核准的 UML 建立專案架構雛形（程式碼骨架）（CR-001）。期末完成內部功能並驗收（CR-003），以實作 Bolt 執行（第 5.3 節）。
 
 ## 1. 方法來源與自行調整的部分
 
 | 來源 | 採用的部分 | 本組自行調整的部分 |
 |---|---|---|
-| GitHub Spec Kit | constitution、spec 範本、clarify、checklist | 不使用 plan、tasks、implement；架構雛形由 custom agent `scaffolder` 依 UML 建立（CR-001） |
+| GitHub Spec Kit | constitution、spec 範本、clarify、checklist | 不使用 plan、tasks、implement；架構雛形由 custom agent `scaffolder` 依 UML 建立（CR-001）；內部功能由 custom agent `implementer` 實作，測試由 custom agent `tester` 撰寫（CR-003） |
 | AWS AI-DLC | Inception 階段的 Mob Elaboration、以 Bolt 為週期單位 | Bolt 長度不固定；以「一組可以審查完的需求」為一個 Bolt |
 | OpenAI Codex subagent | 主執行緒協調、subagent 分工、custom agent 設定 | 加入人工關卡、依賴順序、工作計畫檔與變更管理 |
 
@@ -40,12 +40,16 @@ Spec Kit 只提供工具與範本。角色、決策點與執行順序由本文�
 | Orchestrator | Codex 主執行緒 | 本文件、AGENTS.md、工作計畫 | `ai/plans/bolt-NN-plan.md` |
 | `elicitor` | subagent | `intent.md` | `questions.md` |
 | `spec_writer` | subagent | `intent.md`、已回答的 `questions.md` | `spec.md` |
-| `critic` | subagent | spec 或 UML 及其來源 | 不寫檔，只回報 |
+| `critic` | subagent | 審查對象（SPEC、UML、TEST 或 CODE）及其來源 | 不寫檔，只回報 |
 | `uml_drafter` | subagent | 已核准版本的 `spec.md` | `uml/` |
-| `tracer` | subagent | intent、questions、已核准 spec、完成的 UML、架構雛形 | `traceability.md` |
+| `tracer` | subagent | intent、questions、已核准 spec、完成的 UML、架構雛形或程式、測試 | `traceability.md` |
 | `scaffolder` | subagent | 全部已核准的 `spec.md` 與 `uml/` | `frontend/`、`backend/` |
+| `tester` | subagent | 已核准的 `spec.md`；寫自動化測試時另讀已核准的 `acceptance.md` | `acceptance.md`、`backend/test/`、`frontend/test/`、`e2e/` |
+| `implementer` | subagent | 已核准的 `spec.md`、`uml/`、`acceptance.md`，以及架構雛形 | `frontend/src/`、`backend/src/`、`backend/prisma/`、`backend/.env.example` |
 
 `checklist.md` 由 Reviewer 執行 `$speckit-checklist` 產生，責任屬於人類。
+
+agent 不修改 `package.json` 與 lock 檔。Codex sandbox 沒有網路，agent 在回報中列出需要的套件與 npm script，由人類在本機執行 `npm install`、加入 script 後 commit。測試設定檔放在各自的測試資料夾內（CR-003）。
 
 ## 4. 產出物
 
@@ -60,6 +64,10 @@ Spec Kit 只提供工具與範本。角色、決策點與執行順序由本文�
 | UML | `specs/NNN-<feature>/uml/*.puml` | `uml_drafter` 起草，PO 核准 |
 | 追溯表 | `specs/NNN-<feature>/traceability.md` | `tracer` 起草，Reviewer 審查 |
 | 架構雛形 | `frontend/`、`backend/` | `scaffolder` 起草，兩位人類審查 |
+| 驗收案例 | `specs/NNN-<feature>/acceptance.md` | `tester` 起草，PO 核准 |
+| 程式 | `frontend/src/`、`backend/src/`、`backend/prisma/` | `implementer` 起草，兩位人類審查 |
+| 自動化測試 | `backend/test/`、`frontend/test/`、`e2e/` | `tester` 起草，兩位人類審查 |
+| 人工驗收紀錄 | `reviews/bolt-NN-uat.md` | 兩位人類 |
 | 關卡審查紀錄 | `reviews/bolt-NN-gN.md` | Reviewer |
 | 變更申請 | `changes/CR-NNN.md` | 提出者，PO 決定 |
 | 對話紀錄 | `ai/transcripts/bolt-NN/` | Reviewer 去敏後提交 |
@@ -88,6 +96,10 @@ Spec Kit 只提供工具與範本。角色、決策點與執行順序由本文�
 - S5 的 `tracer` 與 `critic` 可以平行，因為兩者都只讀已完成的 UML，而且寫入不同位置（`critic` 不寫檔）。
 - 如果要提早建立追溯表，S3 之後只能建立「來源 → 需求」欄位。「需求 → UML」欄位在 S5 補上。
 - S7 必須在最後一個 Bolt 的 G4 之後開始。`tracer` 在 `scaffolder` 完成後才補「程式模組」欄。
+- S9 必須在 G6 之後開始。驗收案例先核准，再寫程式，避免測試配合程式撰寫。
+- S9 的 `implementer` 與 `tester` 可以平行，因為兩者都只讀已核准的 `acceptance.md`，而且寫入不同位置。
+- S9 的 `critic`（CODE）與 `tracer`（TEST）可以平行，在程式與測試都完成後開始。
+- S10 必須在 G7 之後開始。
 
 ### 5.2 關卡與 PR
 
@@ -99,6 +111,33 @@ Spec Kit 只提供工具與範本。角色、決策點與執行順序由本文�
 - PR 2：G3（spec、checklist）
 - PR 3：G4 + G5（UML、追溯表、紀錄）
 - 最後一個 Bolt 的 PR 3 分成兩個：PR 3 為 G4（UML、追溯表），PR 4 為 S7 + G5（架構雛形、追溯表「程式模組」欄、紀錄）
+- 實作 Bolt（第 5.3 節）：PR 1 為 G1 + G6（工作計畫、`acceptance.md`）；PR 2 為 G7（程式、測試、追溯表「測試案例」欄）；PR 3 為 G8（人工驗收紀錄、結案紀錄）
+
+### 5.3 實作 Bolt（期末，CR-003）
+
+所有需求 Bolt 都完成 G5 後，用一個實作 Bolt 完成內部功能並驗收。實作 Bolt 不產生新需求，因此只經過 G1、G6、G7、G8，不經過 G2 至 G5。實作期間的需求變更走第 6 節的流程。
+
+| 步驟 | 工作 | 執行者 | 依賴 | 關卡 |
+|---|---|---|---|---|
+| S1 | Orchestrator 寫工作計畫，列出已核准的 spec、UML 與架構雛形的 commit hash；人類安裝測試套件 | Orchestrator、人類 | 所有需求 Bolt 的 G5 | **G1** 核准範圍與輸入資料 |
+| S8 | `tester` 依已核准 spec 寫驗收案例（AT-nn）→ `critic`（TEST）審查 → `tester` 修訂 | `tester`、`critic` | G1 | **G6** 核准驗收案例 |
+| S9 | `implementer` 分輪實作；`tester` 同時寫自動化測試；完成後執行全部測試，`critic`（CODE）審查，`tracer`（TEST）補「測試案例」欄 | `implementer`、`tester`、`critic`、`tracer` | G6 | **G7** 核准程式與測試結果 |
+| S10 | 兩位人類依 `acceptance.md` 操作系統，結果記在 `reviews/bolt-NN-uat.md`；缺陷由 `implementer` 修正後重測 | 兩位人類、`implementer` | G7 | 無（併入 G8） |
+| S6 | Orchestrator 整理接受與拒絕項目；Reviewer 整理工時、usage log、去敏 transcript、第 9 節的指標 | Orchestrator、Reviewer | S10 完成 | **G8** 驗收簽核、提交、結案 |
+
+測試工具：後端 Jest + supertest（`backend/test/`）；前端 Vitest（`frontend/test/`）；端對端 Playwright（`e2e/`）。
+
+實作完成條件：
+
+- 所有端點改為實際邏輯，不再回傳假資料，沒有 `NotImplementedException`。
+- 每條 FR 與 NFR 至少有一個驗收案例；SC-01 至 SC-08 各有一個自動化測試。
+- 後端、前端與端對端測試全部通過。
+- 每個程式檔與測試檔標註需求 ID（FR-nn）與驗收案例 ID（AT-nn）；不加入沒有需求 ID 的功能。
+- 以 Node 20.19 以上，從乾淨的 clone 可以安裝、建置與執行。
+- 種子資料只使用虛構資料。
+- 前一個 Bolt 延後的 finding 已解決，或寫明延後理由。
+
+人工驗收（S10）由兩位人類操作，由提出者以外的人簽核（第 3.1 節）。
 
 ## 6. 變更管理
 
@@ -140,6 +179,7 @@ AI 提出的變更也必須走這個流程。agent 不可以直接修改已核�
 | AI Usage Log | 每次使用 agent | 工具與模型、要求內容、接受或拒絕與理由、AI 錯誤案例、節省或損失的時間 |
 | Transcript | 每個 Bolt 結束時 | 去敏後的 Codex session 紀錄 |
 | 工時 | 每個步驟開始與結束時 | 人類工時與 agent 執行時間分開記錄 |
+| 人工驗收 | S10 | 驗收案例 ID、操作人、結果（通過或失敗）、缺陷、修正 commit、重測結果 |
 
 ## 9. 三組比較的共同規則
 
@@ -149,7 +189,7 @@ AI 提出的變更也必須走這個流程。agent 不可以直接修改已核�
 |---|---|
 | 輸入 | 三組使用同一份 `intent.md`。各組不可以看其他組的產出，直到各自完成 Requirement Analysis。 |
 | 工時 | 分開記錄：人類撰寫、人類審查、AI 執行、重做。單位為分鐘。 |
-| 品質指標 | 需求數量；被拒絕的 AI 產出數量；AMBIGUOUS、MISSING、CONFLICT、INVENTED 各類問題數量；核准後的變更申請數量；追溯表中沒有對應的需求或 UML 元素數量 |
+| 品質指標 | 需求數量；被拒絕的 AI 產出數量；AMBIGUOUS、MISSING、CONFLICT、INVENTED 各類問題數量；核准後的變更申請數量；追溯表中沒有對應的需求或 UML 元素數量。實作階段另記：驗收案例與自動化測試數量、測試通過率、`critic`（CODE）的 finding 數量、人工驗收發現的缺陷數量 |
 | 共用資料 | 完成後，三組交換需求清單，標出彼此缺少的需求。 |
 | 「AI in our process」表 | 三組使用同一個欄位格式：step / what AI did / who approved / what was rejected |
 

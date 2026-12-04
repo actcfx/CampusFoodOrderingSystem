@@ -8,19 +8,30 @@ participant "Merchant Account Store" as MerchantAccounts
 participant "Administrator Account Store" as AdministratorAccounts
 
 Administrator -> AdminUI: Sign in
-Administrator -> AdminUI: Add merchant from basic information
-AdminUI -> System: Create merchant account
-System -> MerchantAccounts: Save merchant account
-MerchantAccounts --> System: Account created
-System --> AdminUI: Return account credentials to administrator
-AdminUI --> Administrator: Show account credentials
-Administrator -> Merchant: Hand over account credentials
+Administrator -> AdminUI: Add merchant with name, login account, initial password and optional description
+AdminUI -> System: Validate required fields, uniqueness and description length (max 200)
+alt Basic information is valid
+  AdminUI -> System: Create merchant account
+  System -> MerchantAccounts: Save merchant account
+  MerchantAccounts --> System: Account created
+  System --> AdminUI: Return account credentials to administrator
+  AdminUI --> Administrator: Show account credentials
+  Administrator -> Merchant: Hand over account credentials
+else Required field missing, value not unique or description too long
+  System --> AdminUI: Explain validation failure
+  AdminUI --> Administrator: Show validation failure
+end
 
 Administrator -> AdminUI: Edit or deactivate merchant
 AdminUI -> System: Update merchant account
 System -> MerchantAccounts: Save merchant state
 MerchantAccounts --> System: Updated merchant
 System --> AdminUI: Show result
+note right of System
+  Requirements: FR-02, FR-06, FR-09, FR-11, FR-20, FR-26
+  Deactivated merchants may sign in and process existing nonterminal suborders.
+  Their items, options, categories and fixed discount are view-only.
+end note
 
 Administrator -> AdminUI: Add administrator account
 AdminUI -> System: Create administrator account
@@ -30,7 +41,8 @@ System --> AdminUI: Show result
 
 note over Administrator,AdministratorAccounts
   Requirements: FR-02, FR-03–FR-05, FR-22, FR-26, FR-32
-  Merchant basic-information fields remain Unconfirmed.
+  Merchant name and login account are required and unique. Initial password is
+  required. Description is optional and at most 200 characters.
 end note
 note over Administrator,Merchant
   Requirements: FR-02

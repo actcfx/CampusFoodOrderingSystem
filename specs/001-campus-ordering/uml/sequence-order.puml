@@ -13,7 +13,13 @@ Visitor -> System: Browse merchants/menu
 System -> Catalog: Find active merchants and listed items
 Catalog --> System: Matching names, items, prices and availability
 Visitor -> Cart: Add item with valid options, quantity and note
+note right of Cart
+  Store the cart in this browser tab's session storage, not the database (FR-15).
+end note
 Cart --> Visitor: Cart contents
+opt Visitor cart is unchanged for more than 10 minutes
+  Cart -> Cart: Clear unauthenticated cart
+end
 
 == Student order submission ==
 opt Student does not have an account
@@ -22,6 +28,9 @@ opt Student does not have an account
 end
 Student -> System: Sign in with student number and password
 System --> Student: Student session
+note right of Cart
+  Sign-in keeps the same cart without merging another cart or applying timeout clearing (FR-15).
+end note
 Student -> System: Submit cart with pickup times
 note right of System
   For each merchant suborder, accept only a same-day pickup time
@@ -35,7 +44,7 @@ alt Any validation fails
 else Base price, selected option surcharge or fixed discount changed
   System --> Student: Show updated breakdown and total including option surcharge changes
   alt Student confirms updated amount
-    System -> Orders: Atomically create order/suborders and deduct quantity-mode stock
+    System -> Orders: Atomically create order/suborders, record item and deducted quantity, and deduct quantity-mode stock
     Orders -> Inventory: Deduct quantity-mode stock in the same transaction
     Inventory --> Orders: Deduction result
     alt Atomic operation fails
@@ -50,7 +59,7 @@ else Base price, selected option surcharge or fixed discount changed
     System --> Student: Keep cart; do not submit
   end
 else All checks pass without amount changes
-  System -> Orders: Atomically create order/suborders and deduct quantity-mode stock
+  System -> Orders: Atomically create order/suborders, record item and deducted quantity, and deduct quantity-mode stock
   Orders -> Inventory: Deduct quantity-mode stock in the same transaction
   Inventory --> Orders: Deduction result
   alt Atomic operation fails
@@ -91,6 +100,6 @@ note over Student,Inventory
 end note
 note right of Student
   Requirements: FR-15
-  Whether a visitor cart is carried over after sign-in is Unconfirmed (G3-03).
+  Sign-in retains the same cart. The 10-minute expiry applies only before sign-in.
 end note
 @enduml

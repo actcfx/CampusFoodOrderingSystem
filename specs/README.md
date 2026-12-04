@@ -10,5 +10,6 @@
 | `checklist.md` | Reviewer |
 | `uml/*.puml` | uml_drafter 起草，PO 核准 |
 | `traceability.md` | tracer 起草，Reviewer 審查 |
+| `acceptance.md` | tester 起草，PO 核准（實作 Bolt，CR-003） |
 
 Spec Kit 的 `$speckit-specify` 可能使用不同的資料夾名稱。如果不同，以 Spec Kit 的實際結構為準，並更新 METHOD.md。

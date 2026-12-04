@@ -12,3 +12,4 @@ ai/transcripts/raw/
 # 環境變數 / 憑證
 .env
 .env.*
+!.env.example

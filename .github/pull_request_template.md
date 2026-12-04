@@ -1,7 +1,7 @@
 ## 關卡
 
 - Bolt：
-- 本 PR 包含的關卡：G1 / G2 / G3 / G4 / G5
+- 本 PR 包含的關卡：G1 / G2 / G3 / G4 / G5 / G6 / G7 / G8
 - 審查紀錄：`reviews/bolt-NN-gN.md`
 
 ## AI in our process

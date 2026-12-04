@@ -45,6 +45,9 @@ note bottom of UC_Browse
 end note
 note bottom of UC_Cart
   Requirements: FR-11, FR-12, FR-13, FR-14, FR-15
+  Cart is held in the current browser tab session storage. An unauthenticated cart
+  expires 10 minutes after its last modification. Sign-in retains the same cart,
+  without merging or timeout clearing.
 end note
 note bottom of UC_Register
   Requirements: FR-01
@@ -64,14 +67,21 @@ note bottom of UC_ViewOrder
   Merchant sees only own suborders and their status groups, without aggregate status.
 end note
 note bottom of UC_Catalog
-  Requirements: FR-06–FR-11
+  Requirements: FR-02, FR-06–FR-11
+  A deactivated merchant may view catalog data but cannot change items, options
+  or categories. Permanent deletion is blocked while a pending suborder contains
+  the item. The merchant may take the item down first.
 end note
 note bottom of UC_Discount
-  Requirements: FR-20, FR-23, FR-28
+  Requirements: FR-02, FR-20, FR-23, FR-28
   Pricing uses the formulas in FR-19 to FR-21.
+  A deactivated merchant may view the fixed discount but cannot change it.
 end note
 note bottom of UC_Suborders
   Requirements: FR-26–FR-30
+  A deactivated merchant may process existing nonterminal suborders through
+  their allowed transitions. Rejection restores the recorded deducted quantity
+  only when the item's current mode is quantity mode.
 end note
 note bottom of UC_Merchants
   Requirements: FR-02
