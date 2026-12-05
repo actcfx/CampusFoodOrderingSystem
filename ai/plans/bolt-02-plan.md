@@ -1,0 +1,67 @@
+# Bolt 02 工作計畫（實作 Bolt）
+
+- Feature：`specs/001-campus-ordering/`
+- 分支：`bolt/02-campus-ordering`
+- 開始日期：2026-12-06
+- 截止日期：
+- 計畫建立者：Orchestrator（Codex）
+- 計畫確認者：待 Reviewer 於 G1 確認
+
+## 輸入（已核准版本）
+
+| 輸入 | commit hash |
+|---|---|
+| `spec.md` | `a682b918008786fff13fc0a038acc5fdfa5d58bc` |
+| `uml/` | `a682b918008786fff13fc0a038acc5fdfa5d58bc` |
+| 架構雛形 `frontend/`、`backend/` | `a682b918008786fff13fc0a038acc5fdfa5d58bc` |
+| `traceability.md` | `a682b918008786fff13fc0a038acc5fdfa5d58bc` |
+
+## 範圍
+
+實作已核准的 FR-01 至 FR-33 與 NFR-01，建立驗收案例與自動化測試，並在 G7 核准後進行人工驗收。SC-01 至 SC-08 各有一個自動化測試。需求來源見上表版本的 `spec.md`。
+
+Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 管理者登入表單納入第 1 輪（FR-32）。G5-06 `npm audit` 依賴套件問題在 G7 審查時記錄處置。[Bolt 01 G5 審查](../../reviews/bolt-01-g5.md) · [CR-003](../../changes/CR-003.md)
+
+## 實作輪次
+
+| 輪次 | 需求 ID | 預定完成日 |
+|---|---|---|
+| 1 | FR-01、FR-02、FR-06 至 FR-11、FR-32、NFR-01 | |
+| 2 | FR-03 至 FR-05、FR-12 至 FR-15、FR-18 至 FR-21 | |
+| 3 | FR-16、FR-17、FR-22 至 FR-31、FR-33 | |
+
+## 任務
+
+| 任務 | Agent / 人類 | 輸入與版本 | 交付物 | 依賴 | 完成條件 | 狀態 | 人工停止點 |
+|---|---|---|---|---|---|---|---|
+| T1 | Orchestrator、人類 | 上表的輸入 | 本計畫；測試套件與 npm script | 所有需求 Bolt 的 G5 | 輸入都有 hash，測試套件與 npm script 已備妥 | done | G1 |
+| T2 | tester (CASES) | `spec.md`@`a682b918008786fff13fc0a038acc5fdfa5d58bc` | `acceptance.md` | G1 | 每條 FR、NFR 至少一個 AT；每個 SC 各一個 AT | todo | — |
+| T3 | critic (TEST) | `spec.md`@`a682b918008786fff13fc0a038acc5fdfa5d58bc`、`acceptance.md`@<hash> | findings | T2 | 報告完成 | todo | — |
+| T4 | tester (CASES) | findings | `acceptance.md` 修訂 | T3 | 每個 finding 都有處置 | todo | G6 |
+| T5 | implementer（第 1 輪） | 上表版本的 `spec.md`、`uml/`、架構雛形，以及 `acceptance.md`@<G6 hash> | 程式 | G6 | 本輪需求完成 | todo | — |
+| T6 | implementer（第 2 輪） | 同上 | 程式 | T5 | 本輪需求完成 | todo | — |
+| T7 | implementer（第 3 輪） | 同上 | 程式 | T6 | 本輪需求完成 | todo | — |
+| T8 | tester (TESTS) | `acceptance.md`@<G6 hash> | 自動化測試 | G6 | 每個 AUTO 的 AT 都有測試 | todo | — |
+| T9 | 人類 | 程式與測試@<hash> | 測試結果 | T7、T8 | 全部測試通過，或失敗項目已列出 | todo | — |
+| T10 | critic (CODE) | spec、uml、`acceptance.md`、程式與測試@<hash> | findings | T9 | 報告完成 | todo | — |
+| T11 | tracer (TEST) | 上表版本的 `traceability.md`、`acceptance.md`、測試@<hash> | `traceability.md` 測試案例欄 | T9 | 沒有空白對應或已列出 | todo | G7 |
+| T12 | 兩位人類、implementer | 程式@<G7 hash>、`acceptance.md` | `reviews/bolt-02-uat.md`；缺陷修正 | G7 | 每個 AT 都有結果；缺陷已修正並重測，或已延後 | todo | — |
+| T13 | Orchestrator、Reviewer | 本 Bolt 所有紀錄 | 審查紀錄、usage log、transcript、指標 | T12 | 所有紀錄完成 | todo | G8 |
+
+狀態值：todo / doing / blocked / done / rejected
+
+T1 已確認後端 Jest、supertest，前端 Vitest，以及端對端 Playwright 均已安裝，三個專案皆已定義 `npm test`。測試設定由 T8 交付，完整測試由 T9 執行。
+
+目前停在 G1，等待人工核准範圍與輸入版本。核准後才開始 T2。
+
+## 平行執行
+
+- T5 至 T7 與 T8 可以平行：都只讀已核准的 `acceptance.md`，寫入不同位置。
+- T10 與 T11 可以平行。
+- 其他任務循序執行。
+
+## 變更紀錄
+
+| 日期 | 變更 | 確認者 |
+|---|---|---|
+| 2026-12-06 | 完成 T1，登錄輸入版本與三輪範圍，停在 G1 | 待人工審查 |
