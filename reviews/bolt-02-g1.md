@@ -1,11 +1,11 @@
 # Bolt 02 — Gate G1 審查紀錄
 
 - 關卡：G1（核准範圍與輸入資料）
-- 審查對象與版本（commit hash）：`specs/001-campus-ordering/intent.md`、`ai/plans/bolt-02-plan.md`（`70786d623e2380db487e9a680f957993f1e43d68`）
+- 審查對象與版本（commit hash）：`specs/001-campus-ordering/intent.md`、`ai/plans/bolt-02-plan.md`（`321d7794de9b4345a0745d7fd611876fb7661aa7`）
 - 審查人：actcfx
-- 核准人：
+- 核准人：BSugarSweet
 - 開始時間：2026/12/06 00:44
-- 結束時間：
+- 結束時間：2026/12/06 00:50
 
 ## 審查結果
 
