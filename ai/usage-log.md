@@ -46,6 +46,7 @@
 | 2026-12-03 | CR-004 / 修訂（UML 審查） | Codex（gpt-6.2-sol，high；uml_drafter、tracer gpt-6-luna） | 主執行緒、uml_drafter、tracer | 依 UML 審查 F-01、G-1 至 G-3 修正 UML 與追溯表（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 四項修正皆依處置完成，未改動其他內容 | 無 | ＋5 | actcfx |
 | 2026-12-03 | CR-004 / UML 審查 | Claude Opus 5.5 | （非 Codex agent） | 審查七份 UML 與追溯表的 diff；整理 critic F-01；提出 G-1 至 G-3；撰寫修正指令（`ai/prompts.md` 沒有對應指令）；記錄 PO 重新核准 | F-01、G-1（追溯表分隔列少一欄）、G-2、G-3 的處置 | 無；sequence-catalog else 分支缺回傳訊息、追溯表開頭說明過時兩項建議不處理 | ＋15 | actcfx |
 | 2026-12-04 | Bolt 02 / PR #13 | Claude Opus 5.5 | （非 Codex agent） | 起草 PR #13 說明（含給 Reviewer 的補登事項）；merge 後檢查紀錄，補記本表漏掉的 Claude 各列與工時 | PR 說明 | 漏記：CR-004 期間未依規則為 Claude 每個步驟各記一列，也未更新工時表，merge 後才補上 | 0 | actcfx |
+| 2026-12-05 | Bolt 02 / S1 測試工具 | Claude Opus 5.5 | （非 Codex agent） | 查詢測試套件版本與相容性；分析 `npm audit` 結果；檢查三個 `package.json`、lock 檔與 `.gitignore`；整理 S1 的 Codex 指令 | `@nestjs/testing` 改用 11（對應 `@nestjs/core` 11）；Vitest 3.2、jsdom 26（最新版需要 Node 22.12 以上，不符合「Node 20.19 以上」）；不執行 `npm audit fix --force`（會把 Prisma 升到 7 或把 Jest 降級）；發現 `e2e/node_modules` 未被忽略、lock 檔未同步 | 無 | ＋20 | actcfx |
 
 ## AI 錯誤案例
 
