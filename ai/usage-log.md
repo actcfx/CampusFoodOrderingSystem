@@ -48,6 +48,7 @@
 | 2026-12-04 | Bolt 02 / PR #13 | Claude Opus 5.5 | （非 Codex agent） | 起草 PR #13 說明（含給 Reviewer 的補登事項）；merge 後檢查紀錄，補記本表漏掉的 Claude 各列與工時 | PR 說明 | 漏記：CR-004 期間未依規則為 Claude 每個步驟各記一列，也未更新工時表，merge 後才補上 | 0 | actcfx |
 | 2026-12-05 | Bolt 02 / S1 測試工具 | Claude Opus 5.5 | （非 Codex agent） | 查詢測試套件版本與相容性；分析 `npm audit` 結果；檢查三個 `package.json`、lock 檔與 `.gitignore`；整理 S1 的 Codex 指令 | `@nestjs/testing` 改用 11（對應 `@nestjs/core` 11）；Vitest 3.2、jsdom 26（最新版需要 Node 22.12 以上，不符合「Node 20.19 以上」）；不執行 `npm audit fix --force`（會把 Prisma 升到 7 或把 Jest 降級）；發現 `e2e/node_modules` 未被忽略、lock 檔未同步 | 無 | ＋20 | actcfx |
 | 2026-12-06 | Bolt 02 / S1 | Codex（gpt-6.2-sol，high） | 主執行緒（Orchestrator） | 依 `ai/prompts.md`「實作 Bolt / S1」以 `TEMPLATE-implementation.md` 建立 `bolt-02-plan.md` | 四項輸入皆為 `a682b91`；三輪涵蓋 34 條需求各一次；G5-03 列入第 1 輪 | 截止日期與各輪預定完成日留白；G5-06 延到 G7 才處置（見 G1 審查） | ＋10 | actcfx |
+| 2026-12-06 | Bolt 02 / G1 計畫審查與 G5-06 | Claude Opus 5.5 | （非 Codex agent） | 審查 `bolt-02-plan.md`，提出 H-01 至 H-03；查 Prisma 7 升級指南；在暫存副本實測 Prisma 7.10.1 與 6.12.0 的 `npm audit`、validate、generate、build | H-01、H-02；H-03 選項 A：Prisma 換成 6.12.0，`npm audit --omit=dev` 為 0 個漏洞 | 第一次建議「不升級並接受風險」：PO 改選升到 7；實測後發現原先「升到 7.10.1 可修正」的說法錯誤（`effect` 仍有 3 個 high），已更正，PO 改選 A | ＋30 | actcfx |
 
 ## AI 錯誤案例
 
