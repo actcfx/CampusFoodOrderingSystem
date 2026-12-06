@@ -58,6 +58,7 @@
 | 2026-12-06 | CR-005 / 審查 | Claude Opus 5.5 | （非 Codex agent） | 對照 tracer、spec_writer、tester 的結果與 CR-005；記錄 PO 核准；撰寫 tester 更新指令；依 PO 指示勾選 CR-005「接受」 | 三次對照皆一致；發現 `acceptance.md` 開頭的需求基準未更新（G6-01） | 無 | ＋15 | actcfx |
 | 2026-12-06 | Bolt 02 / G6 修正 | Codex（gpt-6.2-sol，high；tester gpt-6.1-sol） | 主執行緒、tester（CASES） | 依 G6-01 修正 `acceptance.md` 第 4 行（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 需求基準改為 `880ab49`，並註明 G1 輸入 `a682b91` | 無 | ＋2 | actcfx |
 | 2026-12-06 | Bolt 02 / G6 審查 | Claude Opus 5.5 | （非 Codex agent） | 開啟並起草 `reviews/bolt-02-g6.md`；整理 F-01 至 F-07 與 CR-005 的處置；撰寫 G6-01 修正指令 | G6 紀錄草稿；G6-01 | 無 | ＋15 | actcfx |
+| 2026-12-06 | Bolt 02 / G6 結案與 PR | Claude Opus 5.5 | （非 Codex agent） | 關閉 G6 並更新審查版本 hash；記錄 G6 審查時間與工時表 S8、CR-005、G6 三列；記錄 CR-005 的 PO 重新核准；起草 G6 PR 說明 | G6 紀錄、CR-005 結案紀錄、工時表、PR 說明 | 漏記：`44d9f3e` commit 前未加本列，PO 提醒後補上 | ＋10 | actcfx |
 
 ## AI 錯誤案例
 
@@ -96,6 +97,6 @@
 | 02 | CR-004 五項 Unconfirmed | 0 | 15（actcfx） + 15 (BSugarSweet) | 23（含依審查修正 4） | 0 |
 | 02 | S1 工作計畫 | 0 | 0 | 2 | 0 |
 | 02 | G1 核准範圍與輸入 | 0 | 6（actcfx）+ 20 (BSugarSweet) | 20 | 0 |
-| 02 | S8 驗收案例 | 0 | 0 | 20 | 0 |
-| 02 | CR-005 搜尋、排序與圖片上限 | 0 | 未記錄（PO 在對話中審查，未計時） | 22 | 0 |
+| 02 | S8 驗收案例 | 0 | 10（actcfx） | 20 | 0 |
+| 02 | CR-005 搜尋、排序與圖片上限 | 0 | 15（actcfx） | 22 | 0 |
 | 02 | G6 核准驗收案例 | 0 | 7（actcfx）；BSugarSweet 待補登 | 2 | 0 |
