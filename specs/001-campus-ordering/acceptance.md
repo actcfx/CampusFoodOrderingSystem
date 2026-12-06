@@ -1,7 +1,7 @@
 # 校園點餐系統驗收案例
 
 - 狀態為 DRAFT，供 Bolt 02 的 G6 審查。
-- 唯一需求基準為 `spec.md`，已核准 commit `a682b918008786fff13fc0a038acc5fdfa5d58bc`。
+- 唯一需求基準為 `spec.md`，已核准 commit `880ab496866d7665ec088ff687672da47d5dbea9`（CR-005 後，G1 輸入為 `a682b918008786fff13fc0a038acc5fdfa5d58bc`）。
 - 本文件執行階段為 S8／CASES。下列 AUTO 表示 G6 核准後應建立自動化測試，案例尚未執行。
 - 每個案例引用規格中的需求及其原始來源。SC-01 至 SC-08 分別由 AT-43 至 AT-50 獨立驗收。
 
