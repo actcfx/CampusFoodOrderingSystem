@@ -84,7 +84,7 @@
 | 01 | S7 架構雛形 | 0 | 0 | 15 | 4（補假資料，AI 時間） |
 | 01 | S6 結案摘要 | 0 | 0 | 3 | 0 |
 | 01 | G5 結案審查 | 0 | 47（actcfx）＋ 54（BSugarSweet） | 0 | 0 |
-| 02 | CR-003 方法與憲章 | 0 | 20（actcfx） | 1 | 0 |
-| 02 | CR-004 五項 Unconfirmed | 0 | 15（actcfx） | 23（含依審查修正 4） | 0 |
+| 02 | CR-003 方法與憲章 | 0 | 20（actcfx）+ 30 (BSugarSweet)  | 1 | 0 |
+| 02 | CR-004 五項 Unconfirmed | 0 | 15（actcfx） + 15 (BSugarSweet) | 23（含依審查修正 4） | 0 |
 | 02 | S1 工作計畫 | 0 | 0 | 2 | 0 |
-| 02 | G1 核准範圍與輸入 | 0 | 6（actcfx）；BSugarSweet 待補登 | 20 | 0 |
+| 02 | G1 核准範圍與輸入 | 0 | 6（actcfx）+ 20 (BSugarSweet) | 20 | 0 |
