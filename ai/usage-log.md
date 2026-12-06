@@ -53,6 +53,7 @@
 | 2026-12-06 | Bolt 02 / S8 | Codex（gpt-6.2-sol，high；tester、critic gpt-6.1-sol） | 主執行緒、tester（CASES）、critic（TEST） | 依 `ai/prompts.md`「實作 Bolt / S8」，以 spec `a682b91` 撰寫驗收案例、審查並修訂 A 組 | `acceptance.md`：AT-01 至 AT-50 皆為 AUTO，涵蓋 FR-01 至 FR-33、NFR-01，SC-01 至 SC-08 各有專屬案例；A 組 F-04 至 F-07 已修訂 | B 組 F-01 至 F-03（UC-01 至 UC-03）規格無法產生唯一預期值，待 PO 決定 | ＋60 | actcfx |
 | 2026-12-06 | Bolt 02 / S8 審查與 CR-005 | Claude Opus 5.5 | （非 Codex agent） | 檢查 `acceptance.md` 的需求覆蓋、AUTO／MANUAL、密碼與 CR-004 案例；為 B 組 UC-01 至 UC-03 提出建議；建議以 CR 處理並起草 CR-005 | UC-01 至 UC-03 的建議與開 CR-005（PO 回答「ok」「開」） | 無 | ＋20 | actcfx |
 | 2026-12-06 | CR-005 / 影響分析 | Codex（gpt-6.2-sol，high；tracer gpt-6-luna） | 主執行緒、tracer（IMPACT） | 依 `ai/prompts.md`「變更申請」分析 CR-005 三項的影響 | FR-04、FR-05、FR-08 與 AT-08、AT-09、AT-13、AT-42；UML 與資料結構不需修改；追溯表三列須加入 CR-005 來源 | 無 | ＋10 | actcfx |
+| 2026-12-06 | CR-005 / 修訂（spec） | Codex（gpt-6.2-sol，high；spec_writer、critic gpt-6.1-sol） | 主執行緒、spec_writer、critic（SPEC） | 依 `ai/prompts.md`「修訂 spec 與限定範圍再審」，以 spec `a682b91` 修訂 CR-005 的 V-1 至 V-3 | FR-04（排序）、FR-05（搜尋比對與金額端點）、FR-08（5,242,880 bytes）逐條引用 CR-005；critic A、B 組皆無 finding | 無 | ＋15 | actcfx |
 
 ## AI 錯誤案例
 
