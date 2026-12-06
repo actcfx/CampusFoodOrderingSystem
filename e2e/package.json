@@ -1,0 +1,14 @@
+{
+  "name": "campus-ordering-e2e",
+  "private": true,
+  "description": "NFR-01, SC-01 to SC-08 | End-to-end acceptance tests (Playwright)",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "test": "playwright test --config playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
