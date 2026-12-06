@@ -51,6 +51,8 @@
 | 2026-12-06 | Bolt 02 / G1 計畫審查與 G5-06 | Claude Opus 5.5 | （非 Codex agent） | 審查 `bolt-02-plan.md`，提出 H-01 至 H-03；查 Prisma 7 升級指南；在暫存副本實測 Prisma 7.10.1 與 6.12.0 的 `npm audit`、validate、generate、build；開啟並起草 `reviews/bolt-02-g1.md`；撰寫計畫修訂指令（`ai/prompts.md` 沒有對應指令） | H-01、H-02；H-03 選項 A：Prisma 換成 6.12.0，`npm audit --omit=dev` 為 0 個漏洞 | 第一次建議「不升級並接受風險」：PO 改選升到 7；實測後發現原先「升到 7.10.1 可修正」的說法錯誤（`effect` 仍有 3 個 high），已更正，PO 改選 A | ＋30 | actcfx |
 | 2026-12-06 | Bolt 02 / G1 計畫修訂 | Codex（gpt-6.2-sol，high） | 主執行緒（Orchestrator） | 依 G1-01 至 G1-03 修訂 `bolt-02-plan.md` | 截止日期 2026-12-20；三輪預定完成日；G5-06 改記為已於 G1 解決；新增一列變更紀錄 | 無 | ＋5 | actcfx |
 | 2026-12-06 | Bolt 02 / S8 | Codex（gpt-6.2-sol，high；tester、critic gpt-6.1-sol） | 主執行緒、tester（CASES）、critic（TEST） | 依 `ai/prompts.md`「實作 Bolt / S8」，以 spec `a682b91` 撰寫驗收案例、審查並修訂 A 組 | `acceptance.md`：AT-01 至 AT-50 皆為 AUTO，涵蓋 FR-01 至 FR-33、NFR-01，SC-01 至 SC-08 各有專屬案例；A 組 F-04 至 F-07 已修訂 | B 組 F-01 至 F-03（UC-01 至 UC-03）規格無法產生唯一預期值，待 PO 決定 | ＋60 | actcfx |
+| 2026-12-06 | Bolt 02 / S8 審查與 CR-005 | Claude Opus 5.5 | （非 Codex agent） | 檢查 `acceptance.md` 的需求覆蓋、AUTO／MANUAL、密碼與 CR-004 案例；為 B 組 UC-01 至 UC-03 提出建議；建議以 CR 處理並起草 CR-005 | UC-01 至 UC-03 的建議與開 CR-005（PO 回答「ok」「開」） | 無 | ＋20 | actcfx |
+| 2026-12-06 | CR-005 / 影響分析 | Codex（gpt-6.2-sol，high；tracer gpt-6-luna） | 主執行緒、tracer（IMPACT） | 依 `ai/prompts.md`「變更申請」分析 CR-005 三項的影響 | FR-04、FR-05、FR-08 與 AT-08、AT-09、AT-13、AT-42；UML 與資料結構不需修改；追溯表三列須加入 CR-005 來源 | 無 | ＋10 | actcfx |
 
 ## AI 錯誤案例
 
