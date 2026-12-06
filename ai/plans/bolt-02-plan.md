@@ -11,7 +11,7 @@
 
 | 輸入 | commit hash |
 |---|---|
-| `spec.md` | `a682b918008786fff13fc0a038acc5fdfa5d58bc` |
+| `spec.md` | `880ab496866d7665ec088ff687672da47d5dbea9`（CR-005 後；G1 輸入為 `a682b918008786fff13fc0a038acc5fdfa5d58bc`） |
 | `uml/` | `a682b918008786fff13fc0a038acc5fdfa5d58bc` |
 | 架構雛形 `frontend/`、`backend/` | `a682b918008786fff13fc0a038acc5fdfa5d58bc` |
 | `traceability.md` | `a682b918008786fff13fc0a038acc5fdfa5d58bc` |
@@ -37,7 +37,7 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 | T1 | Orchestrator、人類 | 上表的輸入 | 本計畫；測試套件與 npm script | 所有需求 Bolt 的 G5 | 輸入都有 hash，測試套件與 npm script 已備妥 | done | G1 |
 | T2 | tester (CASES) | `spec.md`@`a682b918008786fff13fc0a038acc5fdfa5d58bc` | `acceptance.md` | G1 | 每條 FR、NFR 至少一個 AT；每個 SC 各一個 AT | done | — |
 | T3 | critic (TEST) | `spec.md`@`a682b918008786fff13fc0a038acc5fdfa5d58bc`、`acceptance.md` 草稿（blob `5d9497796e59593f3e4504617cf8c31a3f554454`） | findings | T2 | 報告完成 | done | — |
-| T4 | tester (CASES) | T3 審查的規格與草稿，A 組 F-04 至 F-07 | `acceptance.md` 修訂（blob `15fa4769e1440c8e49f2993925d8b356c9d04df6`） | T3 | 每個 finding 都有處置 | done | G6 |
+| T4 | tester (CASES)、critic (TEST) | T3 findings、原 T4 草稿（blob `15fa4769e1440c8e49f2993925d8b356c9d04df6`）、CR-005 核准的 `spec.md`@`880ab496866d7665ec088ff687672da47d5dbea9` | `acceptance.md` 修訂（blob `0614afc3d2f997949c2d820755b59079f483e8bc`）與限定範圍審查 | T3、CR-005 規格核准 | 每個 finding 都有處置 | done | G6 |
 | T5 | implementer（第 1 輪） | 上表版本的 `spec.md`、`uml/`、架構雛形，以及 `acceptance.md`@<G6 hash> | 程式 | G6 | 本輪需求完成 | todo | — |
 | T6 | implementer（第 2 輪） | 同上 | 程式 | T5 | 本輪需求完成 | todo | — |
 | T7 | implementer（第 3 輪） | 同上 | 程式 | T6 | 本輪需求完成 | todo | — |
@@ -52,7 +52,7 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 
 T1 已確認後端 Jest、supertest，前端 Vitest，以及端對端 Playwright 均已安裝，三個專案皆已定義 `npm test`。測試設定由 T8 交付，完整測試由 T9 執行。
 
-T3 共提出 7 項 finding。T4 已依核准規格修訂 A 組 F-04 至 F-07。B 組 F-01 至 F-03 對應 `acceptance.md` 的 UC-01 至 UC-03，留待 PO 決定。目前停在 G6，等待驗收案例的人工核准。
+T3 共提出 7 項 finding。T4 已依原核准規格修訂 A 組 F-04 至 F-07，並依 CR-005 核准規格處理 B 組 F-01 至 F-03，更新 AT-08、AT-09、AT-13、AT-42 並移除 UC-01 至 UC-03。限定範圍 TEST 審查 A 組 0 項、B 組 0 項。目前停在 G6，等待驗收案例的人工核准。
 
 ## 平行執行
 
