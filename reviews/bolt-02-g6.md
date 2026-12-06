@@ -1,11 +1,11 @@
 # Bolt 02 — Gate G6 審查紀錄
 
 - 關卡：G6（核准驗收案例）
-- 審查對象與版本（commit hash）：`specs/001-campus-ordering/acceptance.md`（`3d0c035fbf42b42971139e8b4b8b1640f139f1f8`）
+- 審查對象與版本（commit hash）：`specs/001-campus-ordering/acceptance.md`（`e9391946a373bd09a6d1de4caa7ea63b2830ac01`）
 - 審查人：actcfx
-- 核准人：
+- 核准人：BSugarSweet
 - 開始時間：2026/12/06 21:05
-- 結束時間：
+- 結束時間：2026/12/06 21:12
 
 ## 審查結果
 
