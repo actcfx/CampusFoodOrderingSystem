@@ -1,211 +1,303 @@
-// FR-03, FR-04, FR-05, FR-06, FR-07, FR-08, FR-09, FR-10, FR-11, FR-18, FR-20, FR-28
-// UML: Merchant, Category, Item, OptionGroup, CustomOption; UC_Browse, UC_Search, UC_Catalog,
-// UC_Discount; Merchant Catalog in sequence-order; Catalog in sequence-catalog.
-import { Body, Controller, Delete, Get, Injectable, Param, Patch, Post, Put, Query } from '@nestjs/common';
+// FR-02, FR-06–FR-11 | AT-10–AT-16, AT-32, AT-33, AT-39
+// UML: Merchant, Category, Item, OptionGroup, CustomOption; UC_Catalog, sequence-catalog.
+import {
+  BadRequestException, Body, Controller, Delete, ForbiddenException, Get, Injectable,
+  NotFoundException, Param, Patch, Post, Put, Query, Req,
+} from '@nestjs/common';
+import { Prisma } from '@prisma/client';
+import { AccountsService, requiredText, SessionRequest } from './accounts';
+import { PrismaService } from './database';
 
 type SortDirection = 'asc' | 'desc';
-
-interface MerchantSummary {
-  merchantId: string;
-  name: string;
-  hasListedItems: boolean;
-}
-
-interface MenuItem {
-  itemId: string;
-  merchantId: string;
-  name: string;
-  basePrice: number;
-  image: string | null;
-  category: string | null;
-  sellable: boolean;
-  optionGroups: (OptionGroupDetails & {
-    optionGroupId: string;
-    options: (OptionDetails & { optionId: string })[];
-  })[];
-}
-
-interface MenuQuery {
-  keyword?: string;
-  priceSort?: SortDirection;
-  categoryId?: string;
-}
-
-interface CatalogSearch {
-  keyword: string;
-  priceSort?: SortDirection;
-  minimumPrice?: number;
-  maximumPrice?: number;
-}
-
-interface OptionDetails {
-  name: string;
-  surcharge: number;
-}
-
+interface MenuQuery { keyword?: string; priceSort?: SortDirection; categoryId?: string }
+interface CatalogSearch extends MenuQuery { minimumPrice?: number; maximumPrice?: number }
+interface OptionDetails { optionId?: string; name: string; surcharge: number }
 interface OptionGroupDetails {
+  optionGroupId?: string;
   minimumSelections: number;
   maximumSelections: number;
+  options: OptionDetails[];
 }
-
-interface ItemImageUpload {
-  mediaType: 'image/jpeg' | 'image/png';
-  base64Data: string;
-}
-
-type InventorySettings =
-  | { inventoryMode: 'QUANTITY'; stockQuantity: number }
-  | { inventoryMode: 'MANUAL_SOLD_OUT'; manuallySoldOut: boolean };
-
-type ItemDetails = InventorySettings & {
+interface ItemImageUpload { mediaType: 'image/jpeg' | 'image/png'; base64Data: string }
+interface ItemDetails {
   name: string;
   basePrice: number;
+  inventoryMode: 'QUANTITY' | 'MANUAL_SOLD_OUT';
+  stockQuantity?: number;
+  manuallySoldOut?: boolean;
   image?: ItemImageUpload | null;
   categoryId?: string | null;
-  optionGroups: (OptionGroupDetails & {
-    optionGroupId?: string;
-    options: (OptionDetails & { optionId?: string })[];
-  })[];
-};
+  optionGroups: OptionGroupDetails[];
+}
+interface CategoryDetails { name: string }
+const itemRelations = { category: true, optionGroups: { include: { options: true } } } satisfies Prisma.ItemInclude;
+type StoredItem = Prisma.ItemGetPayload<{ include: typeof itemRelations }>;
 
-interface CategoryDetails {
-  name: string;
+function nonnegativeInteger(value: unknown, label: string): number {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) {
+    throw new BadRequestException(`${label}須為非負整數`);
+  }
+  return value;
 }
 
-const demoMerchants: MerchantSummary[] = [
-  { merchantId: 'demo-merchant-01', name: 'Demo Noodle Counter', hasListedItems: true },
-  { merchantId: 'demo-merchant-02', name: 'Demo Rice Counter', hasListedItems: true },
-];
+function imageData(upload: ItemImageUpload | null | undefined): string | null | undefined {
+  if (upload === null || upload === undefined) return upload;
+  if (!upload || !['image/jpeg', 'image/png'].includes(upload.mediaType) || typeof upload.base64Data !== 'string') {
+    throw new BadRequestException('圖片須為 JPEG 或 PNG');
+  }
+  const data = Buffer.from(upload.base64Data, 'base64');
+  if (data.length > 5 * 1024 * 1024) throw new BadRequestException('圖片不得超過 5 MB');
+  if (data.length === 0 || data.toString('base64') !== upload.base64Data) {
+    throw new BadRequestException('圖片資料無效');
+  }
+  const isPng = data.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  const isJpeg = data[0] === 255 && data[1] === 216 && data[2] === 255;
+  if ((upload.mediaType === 'image/png' && !isPng) || (upload.mediaType === 'image/jpeg' && !isJpeg)) {
+    throw new BadRequestException('圖片內容須符合 JPEG 或 PNG 格式');
+  }
+  return `data:${upload.mediaType};base64,${upload.base64Data}`;
+}
 
-const demoNoodles: MenuItem = {
-  itemId: 'demo-item-01',
-  merchantId: 'demo-merchant-01',
-  name: 'Sesame Noodles',
-  basePrice: 50,
-  image: null,
-  category: 'Noodles',
-  sellable: true,
-  optionGroups: [
-    {
-      optionGroupId: 'demo-option-group-01',
-      minimumSelections: 0,
-      maximumSelections: 1,
-      options: [{ optionId: 'demo-option-01', name: 'Tofu', surcharge: 10 }],
-    },
-  ],
-};
-
-const demoRice: MenuItem = {
-  itemId: 'demo-item-02',
-  merchantId: 'demo-merchant-02',
-  name: 'Vegetable Rice',
-  basePrice: 40,
-  image: null,
-  category: null,
-  sellable: true,
-  optionGroups: [],
-};
+function itemView(item: StoredItem) {
+  return {
+    ...item,
+    itemId: item.id,
+    categoryId: item.categoryId,
+    category: item.category?.name ?? null,
+    sellable: item.listed && (item.inventoryMode === 'QUANTITY' ? (item.stockQuantity ?? 0) > 0 : item.manuallySoldOut === false),
+    optionGroups: item.optionGroups.map((group) => ({
+      ...group, optionGroupId: group.id,
+      options: group.options.map((option) => ({ ...option, optionId: option.id })),
+    })),
+  };
+}
 
 @Injectable()
 export class CatalogService {
-  findMerchants(_nameSort?: SortDirection): MerchantSummary[] {
-    return demoMerchants;
+  constructor(private readonly prisma: PrismaService) {}
+
+  // FR-06, FR-08, FR-10: expose persisted listing/image/sellable state to the web client.
+  async findMerchants(_nameSort?: SortDirection) {
+    const merchants = await this.prisma.merchant.findMany({ where: { active: true }, include: { items: { where: { listed: true }, select: { id: true } } } });
+    return merchants.map((merchant) => ({ merchantId: merchant.id, name: merchant.name, hasListedItems: merchant.items.length > 0 }));
   }
 
-  findMenu(_merchantId: string, _query: MenuQuery): MenuItem[] {
-    return [demoNoodles];
+  async findMenu(merchantId: string, _query: MenuQuery) {
+    const merchant = await this.prisma.merchant.findUnique({ where: { id: merchantId } });
+    if (!merchant?.active) return [];
+    return (await this.prisma.item.findMany({ where: { merchantId, listed: true }, include: itemRelations })).map(itemView);
   }
 
-  search(_query: CatalogSearch): { merchants: MerchantSummary[]; items: MenuItem[] } {
-    return { merchants: demoMerchants, items: [demoNoodles, demoRice] };
+  search(_query: CatalogSearch) {
+    // FR-05 is scheduled for round 2.
+    return { merchants: [], items: [] };
   }
 
-  saveItem(_details: ItemDetails, _itemId?: string): { itemId: string } {
-    return { itemId: demoNoodles.itemId };
+  async findOwnCatalog(merchantId: string) {
+    const merchant = await this.prisma.merchant.findUnique({
+      where: { id: merchantId },
+      include: { items: { include: itemRelations }, categories: true },
+    });
+    if (!merchant) throw new NotFoundException('商家不存在');
+    return {
+      merchantId, name: merchant.name, active: merchant.active, fixedDiscount: merchant.fixedDiscount,
+      categories: merchant.categories.map((category) => ({ ...category, categoryId: category.id })),
+      items: merchant.items.map(itemView),
+    };
   }
 
-  updateListing(_itemId: string, _listed: boolean): { itemId: string; listed: boolean } {
-    return { itemId: demoNoodles.itemId, listed: false };
+  private async activeMerchant(transaction: Prisma.TransactionClient, merchantId: string) {
+    const merchant = await transaction.merchant.findUnique({ where: { id: merchantId } });
+    if (!merchant?.active) throw new ForbiddenException('停用商家的菜單僅供查看');
+    return merchant;
   }
 
-  saveCategory(_details: CategoryDetails, _categoryId?: string): { categoryId: string } {
-    return { categoryId: 'demo-category-01' };
+  private async ownItem(transaction: Prisma.TransactionClient, merchantId: string, itemId: string) {
+    const item = await transaction.item.findUnique({ where: { id: itemId }, include: itemRelations });
+    if (!item || item.merchantId !== merchantId) throw new ForbiddenException('僅能管理自家品項');
+    return item;
   }
 
-  deleteCategory(_categoryId: string): { uncategorizedItemIds: string[] } {
-    return { uncategorizedItemIds: [demoNoodles.itemId] };
+  private validateItem(details: ItemDetails) {
+    const name = requiredText(details.name, '品項名稱');
+    if (Array.from(name).length > 50) throw new BadRequestException('品項名稱限 1 至 50 字');
+    nonnegativeInteger(details.basePrice, '基礎單價');
+    if (details.inventoryMode === 'QUANTITY') nonnegativeInteger(details.stockQuantity, '庫存');
+    else if (details.inventoryMode === 'MANUAL_SOLD_OUT') {
+      if (typeof details.manuallySoldOut !== 'boolean') throw new BadRequestException('請明確選擇可售或售完');
+    } else throw new BadRequestException('請選擇庫存模式');
+    if (details.categoryId !== undefined && details.categoryId !== null && typeof details.categoryId !== 'string') {
+      throw new BadRequestException('品項至多指定一個分類');
+    }
+    if (!Array.isArray(details.optionGroups)) throw new BadRequestException('選項群組資料無效');
+    for (const group of details.optionGroups) {
+      nonnegativeInteger(group.minimumSelections, '最少可選數');
+      nonnegativeInteger(group.maximumSelections, '最多可選數');
+      if (!Array.isArray(group.options) || group.minimumSelections > group.maximumSelections || group.maximumSelections > group.options.length) {
+        throw new BadRequestException('選項群組的選擇限制無效');
+      }
+      for (const option of group.options) {
+        requiredText(option.name, '選項名稱');
+        nonnegativeInteger(option.surcharge, '選項加價');
+      }
+    }
   }
 
-  saveFixedDiscount(_amount: number): { fixedDiscount: number } {
-    return { fixedDiscount: 10 };
+  async saveItem(merchantId: string, details: ItemDetails, itemId?: string) {
+    this.validateItem(details);
+    const image = imageData(details.image);
+    return this.prisma.$transaction(async (transaction) => {
+      await this.activeMerchant(transaction, merchantId);
+      const existing = itemId ? await this.ownItem(transaction, merchantId, itemId) : null;
+      if (details.categoryId) {
+        const category = await transaction.category.findUnique({ where: { id: details.categoryId } });
+        if (category?.merchantId !== merchantId) throw new ForbiddenException('僅能使用自家分類');
+      }
+      const groupIds = new Set<string>();
+      const optionIds = new Set<string>();
+      for (const group of details.optionGroups) {
+        if (group.optionGroupId) {
+          if (groupIds.has(group.optionGroupId) || !existing?.optionGroups.some((value) => value.id === group.optionGroupId)) {
+            throw new ForbiddenException('選項群組不屬於此品項或重複');
+          }
+          groupIds.add(group.optionGroupId);
+        }
+        for (const option of group.options) {
+          if (option.optionId) {
+            const oldGroup = existing?.optionGroups.find((value) => value.id === group.optionGroupId);
+            if (optionIds.has(option.optionId) || !oldGroup?.options.some((value) => value.id === option.optionId)) {
+              throw new ForbiddenException('選項不屬於此群組或重複');
+            }
+            optionIds.add(option.optionId);
+          }
+        }
+      }
+      const data = {
+        name: details.name, basePrice: details.basePrice, categoryId: details.categoryId ?? null, image,
+        inventoryMode: details.inventoryMode,
+        stockQuantity: details.inventoryMode === 'QUANTITY' ? details.stockQuantity : null,
+        manuallySoldOut: details.inventoryMode === 'MANUAL_SOLD_OUT' ? details.manuallySoldOut : null,
+      };
+      const item = existing
+        ? await transaction.item.update({ where: { id: existing.id }, data })
+        : await transaction.item.create({ data: { ...data, merchantId, listed: true } });
+      await transaction.optionGroup.deleteMany({ where: { itemId: item.id, id: { notIn: [...groupIds] } } });
+      for (const group of details.optionGroups) {
+        const groupData = { minimumSelections: group.minimumSelections, maximumSelections: group.maximumSelections };
+        const savedGroup = group.optionGroupId
+          ? await transaction.optionGroup.update({ where: { id: group.optionGroupId }, data: groupData })
+          : await transaction.optionGroup.create({ data: { ...groupData, itemId: item.id } });
+        await transaction.customOption.deleteMany({ where: { optionGroupId: savedGroup.id, id: { notIn: group.options.flatMap((option) => option.optionId ? [option.optionId] : []) } } });
+        for (const option of group.options) {
+          const optionData = { name: option.name, surcharge: option.surcharge };
+          if (option.optionId) await transaction.customOption.update({ where: { id: option.optionId }, data: optionData });
+          else await transaction.customOption.create({ data: { ...optionData, optionGroupId: savedGroup.id } });
+        }
+      }
+      return { itemId: item.id };
+    });
   }
 
-  deleteItem(_itemId: string): { itemId: string } {
-    return { itemId: demoNoodles.itemId };
+  async updateListing(merchantId: string, itemId: string, listed: boolean) {
+    if (typeof listed !== 'boolean') throw new BadRequestException('上架狀態無效');
+    return this.prisma.$transaction(async (transaction) => {
+      await this.activeMerchant(transaction, merchantId);
+      await this.ownItem(transaction, merchantId, itemId);
+      await transaction.item.update({ where: { id: itemId }, data: { listed } });
+      return { itemId, listed };
+    });
+  }
+
+  async saveCategory(merchantId: string, details: CategoryDetails, categoryId?: string) {
+    const name = requiredText(details.name, '分類名稱');
+    return this.prisma.$transaction(async (transaction) => {
+      await this.activeMerchant(transaction, merchantId);
+      if (categoryId) {
+        const category = await transaction.category.findUnique({ where: { id: categoryId } });
+        if (category?.merchantId !== merchantId) throw new ForbiddenException('僅能管理自家分類');
+      }
+      const category = categoryId
+        ? await transaction.category.update({ where: { id: categoryId }, data: { name } })
+        : await transaction.category.create({ data: { merchantId, name } });
+      return { categoryId: category.id };
+    });
+  }
+
+  async deleteCategory(merchantId: string, categoryId: string) {
+    return this.prisma.$transaction(async (transaction) => {
+      await this.activeMerchant(transaction, merchantId);
+      const category = await transaction.category.findUnique({ where: { id: categoryId } });
+      if (category?.merchantId !== merchantId) throw new ForbiddenException('僅能管理自家分類');
+      const items = await transaction.item.findMany({ where: { categoryId }, select: { id: true } });
+      await transaction.category.delete({ where: { id: categoryId } });
+      return { uncategorizedItemIds: items.map((item) => item.id) };
+    });
+  }
+
+  async deleteItem(merchantId: string, itemId: string) {
+    return this.prisma.$transaction(async (transaction) => {
+      await this.activeMerchant(transaction, merchantId);
+      await this.ownItem(transaction, merchantId, itemId);
+      const pending = await transaction.orderLine.count({ where: { itemId, suborder: { status: 'PENDING' } } });
+      if (pending > 0) throw new BadRequestException('待接單子訂單仍包含此品項，請先下架或處理子訂單');
+      await transaction.item.delete({ where: { id: itemId } });
+      return { itemId };
+    });
+  }
+
+  async saveFixedDiscount(merchantId: string, _amount: number) {
+    // FR-20 setting is scheduled for round 2. Enforce FR-02 read-only access now.
+    await this.prisma.$transaction((transaction) => this.activeMerchant(transaction, merchantId));
+    throw new BadRequestException('固定減額設定將於下一輪提供');
+  }
+
+  async validateSelection(itemId: string, selectedOptionIds: string[]) {
+    const item = await this.prisma.item.findUnique({ where: { id: itemId }, include: itemRelations });
+    if (!item) throw new NotFoundException('品項不存在');
+    if (!Array.isArray(selectedOptionIds) || selectedOptionIds.some((id) => typeof id !== 'string') || new Set(selectedOptionIds).size !== selectedOptionIds.length) {
+      throw new BadRequestException('每個選項至多選一次');
+    }
+    const validIds = new Set(item.optionGroups.flatMap((group) => group.options.map((option) => option.id)));
+    if (selectedOptionIds.some((id) => !validIds.has(id))) throw new BadRequestException('選項無效');
+    for (const group of item.optionGroups) {
+      const count = group.options.filter((option) => selectedOptionIds.includes(option.id)).length;
+      if (count < group.minimumSelections || count > group.maximumSelections) throw new BadRequestException('所選選項不符合群組的最少及最多可選數');
+    }
+    return item;
   }
 }
 
 @Controller('catalog')
 export class CatalogController {
   constructor(private readonly catalog: CatalogService) {}
-
   @Get('merchants')
-  findMerchants(@Query('nameSort') nameSort?: SortDirection) {
-    return this.catalog.findMerchants(nameSort);
-  }
-
+  findMerchants(@Query('nameSort') nameSort?: SortDirection) { return this.catalog.findMerchants(nameSort); }
   @Get('merchants/:merchantId/menu')
-  findMenu(@Param('merchantId') merchantId: string, @Query() query: MenuQuery) {
-    return this.catalog.findMenu(merchantId, query);
-  }
-
+  findMenu(@Param('merchantId') merchantId: string, @Query() query: MenuQuery) { return this.catalog.findMenu(merchantId, query); }
   @Get('search')
-  search(@Query() query: CatalogSearch) {
-    return this.catalog.search(query);
-  }
+  search(@Query() query: CatalogSearch) { return this.catalog.search(query); }
 }
 
 @Controller('merchant/catalog')
 export class MerchantCatalogController {
-  constructor(private readonly catalog: CatalogService) {}
-
+  constructor(private readonly catalog: CatalogService, private readonly accounts: AccountsService) {}
+  private merchant(request: SessionRequest) { return this.accounts.requireRole(request, 'merchant').merchantId!; }
+  @Get()
+  findOwnCatalog(@Req() request: SessionRequest) { return this.catalog.findOwnCatalog(this.merchant(request)); }
   @Post('items')
-  createItem(@Body() details: ItemDetails) {
-    return this.catalog.saveItem(details);
-  }
-
+  createItem(@Req() request: SessionRequest, @Body() details: ItemDetails) { return this.catalog.saveItem(this.merchant(request), details); }
   @Put('items/:itemId')
-  editItem(@Param('itemId') itemId: string, @Body() details: ItemDetails) {
-    return this.catalog.saveItem(details, itemId);
-  }
-
+  editItem(@Req() request: SessionRequest, @Param('itemId') itemId: string, @Body() details: ItemDetails) { return this.catalog.saveItem(this.merchant(request), details, itemId); }
   @Patch('items/:itemId/listing')
-  changeListing(@Param('itemId') itemId: string, @Body('listed') listed: boolean) {
-    return this.catalog.updateListing(itemId, listed);
-  }
-
+  changeListing(@Req() request: SessionRequest, @Param('itemId') itemId: string, @Body('listed') listed: boolean) { return this.catalog.updateListing(this.merchant(request), itemId, listed); }
   @Delete('items/:itemId')
-  deleteItem(@Param('itemId') itemId: string) {
-    return this.catalog.deleteItem(itemId);
-  }
-
+  deleteItem(@Req() request: SessionRequest, @Param('itemId') itemId: string) { return this.catalog.deleteItem(this.merchant(request), itemId); }
   @Post('categories')
-  addCategory(@Body() details: CategoryDetails) {
-    return this.catalog.saveCategory(details);
-  }
-
+  addCategory(@Req() request: SessionRequest, @Body() details: CategoryDetails) { return this.catalog.saveCategory(this.merchant(request), details); }
   @Put('categories/:categoryId')
-  editCategory(@Param('categoryId') categoryId: string, @Body() details: CategoryDetails) {
-    return this.catalog.saveCategory(details, categoryId);
-  }
-
+  editCategory(@Req() request: SessionRequest, @Param('categoryId') categoryId: string, @Body() details: CategoryDetails) { return this.catalog.saveCategory(this.merchant(request), details, categoryId); }
   @Delete('categories/:categoryId')
-  deleteCategory(@Param('categoryId') categoryId: string) {
-    return this.catalog.deleteCategory(categoryId);
-  }
-
+  deleteCategory(@Req() request: SessionRequest, @Param('categoryId') categoryId: string) { return this.catalog.deleteCategory(this.merchant(request), categoryId); }
   @Put('fixed-discount')
-  setFixedDiscount(@Body('amount') amount: number) {
-    return this.catalog.saveFixedDiscount(amount);
-  }
+  setFixedDiscount(@Req() request: SessionRequest, @Body('amount') amount: number) { return this.catalog.saveFixedDiscount(this.merchant(request), amount); }
 }

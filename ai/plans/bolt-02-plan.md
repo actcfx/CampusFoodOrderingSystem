@@ -11,10 +11,11 @@
 
 | 輸入 | commit hash |
 |---|---|
-| `spec.md` | `880ab496866d7665ec088ff687672da47d5dbea9`（CR-005 後；G1 輸入為 `a682b918008786fff13fc0a038acc5fdfa5d58bc`） |
-| `uml/` | `a682b918008786fff13fc0a038acc5fdfa5d58bc` |
+| `spec.md` | `e9391946a373bd09a6d1de4caa7ea63b2830ac01`（G6） |
+| `uml/` | `e9391946a373bd09a6d1de4caa7ea63b2830ac01`（G6） |
 | 架構雛形 `frontend/`、`backend/` | `a682b918008786fff13fc0a038acc5fdfa5d58bc` |
 | `traceability.md` | `a682b918008786fff13fc0a038acc5fdfa5d58bc` |
+| `acceptance.md` | `e9391946a373bd09a6d1de4caa7ea63b2830ac01`（G6） |
 
 ## 範圍
 
@@ -38,10 +39,10 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 | T2 | tester (CASES) | `spec.md`@`a682b918008786fff13fc0a038acc5fdfa5d58bc` | `acceptance.md` | G1 | 每條 FR、NFR 至少一個 AT；每個 SC 各一個 AT | done | — |
 | T3 | critic (TEST) | `spec.md`@`a682b918008786fff13fc0a038acc5fdfa5d58bc`、`acceptance.md` 草稿（blob `5d9497796e59593f3e4504617cf8c31a3f554454`） | findings | T2 | 報告完成 | done | — |
 | T4 | tester (CASES)、critic (TEST) | T3 findings、原 T4 草稿（blob `15fa4769e1440c8e49f2993925d8b356c9d04df6`）、CR-005 核准的 `spec.md`@`880ab496866d7665ec088ff687672da47d5dbea9` | `acceptance.md` 修訂（blob `0614afc3d2f997949c2d820755b59079f483e8bc`）與限定範圍審查 | T3、CR-005 規格核准 | 每個 finding 都有處置 | done | G6 |
-| T5 | implementer（第 1 輪） | 上表版本的 `spec.md`、`uml/`、架構雛形，以及 `acceptance.md`@<G6 hash> | 程式 | G6 | 本輪需求完成 | todo | — |
+| T5 | implementer（第 1 輪） | 上表版本的 `spec.md`、`uml/`、架構雛形及 `acceptance.md` | `frontend/src/`、`backend/src/`、`backend/prisma/`、`backend/.env.example` | G6 | 本輪需求完成 | done | 等待人工指示後開始第 2 輪 |
 | T6 | implementer（第 2 輪） | 同上 | 程式 | T5 | 本輪需求完成 | todo | — |
 | T7 | implementer（第 3 輪） | 同上 | 程式 | T6 | 本輪需求完成 | todo | — |
-| T8 | tester (TESTS) | `acceptance.md`@<G6 hash> | 自動化測試 | G6 | 每個 AUTO 的 AT 都有測試 | todo | — |
+| T8 | tester (TESTS) | 上表版本的 `spec.md`、`acceptance.md` | `backend/test/`、`frontend/test/`、`e2e/` | G6 | 每個 AUTO 的 AT 都有測試 | done | — |
 | T9 | 人類 | 程式與測試@<hash> | 測試結果 | T7、T8 | 全部測試通過，或失敗項目已列出 | todo | — |
 | T10 | critic (CODE) | spec、uml、`acceptance.md`、程式與測試@<hash> | findings | T9 | 報告完成 | todo | — |
 | T11 | tracer (TEST) | 上表版本的 `traceability.md`、`acceptance.md`、測試@<hash> | `traceability.md` 測試案例欄 | T9 | 沒有空白對應或已列出 | todo | G7 |
@@ -52,11 +53,19 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 
 T1 已確認後端 Jest、supertest，前端 Vitest，以及端對端 Playwright 均已安裝，三個專案皆已定義 `npm test`。測試設定由 T8 交付，完整測試由 T9 執行。
 
-T3 共提出 7 項 finding。T4 已依原核准規格修訂 A 組 F-04 至 F-07，並依 CR-005 核准規格處理 B 組 F-01 至 F-03，更新 AT-08、AT-09、AT-13、AT-42 並移除 UC-01 至 UC-03。限定範圍 TEST 審查 A 組 0 項、B 組 0 項。目前停在 G6，等待驗收案例的人工核准。
+T3 共提出 7 項 finding。T4 已依原核准規格修訂 A 組 F-04 至 F-07，並依 CR-005 核准規格處理 B 組 F-01 至 F-03，更新 AT-08、AT-09、AT-13、AT-42 並移除 UC-01 至 UC-03。限定範圍 TEST 審查 A 組 0 項、B 組 0 項。人工已核准 G6，開始第 1 輪。
+
+T5 已交付 FR-01、FR-02、FR-06 至 FR-11、FR-32 及 NFR-01 的第 1 輪實作。前後端建置、Prisma schema 驗證與 client 產生均通過。購物車選項可在瀏覽器新增及編輯，後端已加入選項驗證；購物車 API 仍回傳雛形資料，分頁工作階段保存及跨輪驗收待後續實作。學生查單、停用商家處理既有子訂單、成交快照及拒單庫存返還須待對應輪次完成才能整合驗收。
+
+T5 無需新增套件。人工可為後端加入選用 npm script `"db:seed": "node prisma/seed.js"`。首次建立管理者需設定 `SEED_ADMIN_PASSWORD`，可選擇設定 `SEED_ADMIN_ACCOUNT`。
+
+AT-03 瀏覽器測試發現未登入訪客開啟管理後台時，空的工作階段回應使登入頁無法顯示。T5 修正工作階段回應為有效 JSON，AT-03 瀏覽器重測通過。
+
+T8 已為 50 個 AUTO 案例及 SC-01 至 SC-08 建立自動化測試，無需新增套件或 npm script。第 1 輪驗證通過後端 23 項（含 AT-39 的 4 項）、前端 10 項及 Playwright 6 項。Playwright 共收集 56 項；後續輪次的測試及完整測試執行留待 T9。第 2 輪須等候人工指示。
 
 ## 平行執行
 
-- T5 至 T7 與 T8 可以平行：都只讀已核准的 `acceptance.md`，寫入不同位置。
+- T8 於第 1 輪與 T5 平行執行，兩者使用已核准的 `acceptance.md`，並寫入不同位置。
 - T10 與 T11 可以平行。
 - 其他任務循序執行。
 

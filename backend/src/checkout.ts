@@ -2,7 +2,10 @@
 // FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-27, FR-28, FR-31
 // UML: Cart, CartLine, Order and Suborder; UC_Cart and UC_Submit;
 // sequence-order Cart, Order Service and Inventory; activity-order.
-import { Body, Controller, Delete, Get, Injectable, NotImplementedException, Param, Post, Put } from '@nestjs/common';
+// AT-16, AT-25 (round 1 selection validation and student identity).
+import { Body, Controller, Delete, Get, Injectable, NotImplementedException, Param, Post, Put, Req } from '@nestjs/common';
+import { AccountsService, SessionRequest } from './accounts';
+import { CatalogService } from './catalog';
 
 interface CartLineSelection {
   quantity: number;
@@ -118,15 +121,19 @@ const demoCart: CartContents = {
 
 @Injectable()
 export class CartService {
+  constructor(private readonly catalog: CatalogService) {}
   getCart(): CartContents {
     return demoCart;
   }
 
-  addLine(_line: Omit<CartLine, 'cartLineId'>): CartContents {
+  async addLine(_line: Omit<CartLine, 'cartLineId'>): Promise<CartContents> {
+    await this.catalog.validateSelection(_line.itemId, _line.selectedOptionIds);
     return demoCart;
   }
 
-  editLine(_cartLineId: string, _selection: CartLineSelection): CartContents {
+  async editLine(_cartLineId: string, _selection: CartLineSelection): Promise<CartContents> {
+    const line = this.getCart().lines.find((value) => value.cartLineId === _cartLineId);
+    if (line) await this.catalog.validateSelection(line.itemId, _selection.selectedOptionIds);
     return {
       lines: [{ ...demoNoodlesLine, quantity: 1 }, demoRiceLine],
       amounts: {
@@ -192,10 +199,11 @@ export class OrderSubmissionService {
 
 @Controller('student/orders')
 export class OrderSubmissionController {
-  constructor(private readonly orders: OrderSubmissionService) {}
+  constructor(private readonly orders: OrderSubmissionService, private readonly accounts: AccountsService) {}
 
   @Post()
-  submit(@Body() confirmation: SubmitOrder) {
+  submit(@Req() request: SessionRequest, @Body() confirmation: SubmitOrder) {
+    this.accounts.requireRole(request, 'student');
     return this.orders.submit(confirmation);
   }
 }

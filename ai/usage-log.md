@@ -59,6 +59,8 @@
 | 2026-12-06 | Bolt 02 / G6 修正 | Codex（gpt-6.2-sol，high；tester gpt-6.1-sol） | 主執行緒、tester（CASES） | 依 G6-01 修正 `acceptance.md` 第 4 行（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 需求基準改為 `880ab49`，並註明 G1 輸入 `a682b91` | 無 | ＋2 | actcfx |
 | 2026-12-06 | Bolt 02 / G6 審查 | Claude Opus 5.5 | （非 Codex agent） | 開啟並起草 `reviews/bolt-02-g6.md`；整理 F-01 至 F-07 與 CR-005 的處置；撰寫 G6-01 修正指令 | G6 紀錄草稿；G6-01 | 無 | ＋15 | actcfx |
 | 2026-12-06 | Bolt 02 / G6 結案與 PR | Claude Opus 5.5 | （非 Codex agent） | 關閉 G6 並更新審查版本 hash；記錄 G6 審查時間與工時表 S8、CR-005、G6 三列；記錄 CR-005 的 PO 重新核准；起草 G6 PR 說明 | G6 紀錄、CR-005 結案紀錄、工時表、PR 說明 | 漏記：`44d9f3e` commit 前未加本列，PO 提醒後補上 | ＋10 | actcfx |
+| 2026-12-07 | Bolt 02 / S9 第 1 輪 | Codex（gpt-6.2-sol，high；implementer、tester gpt-6.1-sol） | 主執行緒、implementer、tester（TESTS） | 依 `ai/prompts.md`「實作 Bolt / S9」，以 `e939194` 實作 FR-01、FR-02、FR-06 至 FR-11、FR-32、NFR-01，並平行撰寫 AT-01 至 AT-50 的自動化測試 | 後端、前端建置通過；寫入位置皆在允許範圍；無寫死的密碼；新增 `backend/prisma/seed.js` 與 `.env.example` | 後端測試 31 通過、28 失敗，失敗案例皆屬第 2、3 輪需求（AT-06、08、09、22、24、30 至 36、42、46、47、50） | ＋120 | actcfx |
+| 2026-12-07 | Bolt 02 / S9 第 1 輪檢查 | Claude Opus 5.5 | （非 Codex agent） | 檢查寫入範圍、密碼與 FR/AT 標註；以臨時虛構密碼環境變數執行後端與前端測試，對照失敗案例與輪次 | 後端 31／59、前端 10／10 通過；失敗案例皆屬後續輪次 | 未執行 E2E（需要啟動前後端） | ＋15 | actcfx |
 
 ## AI 錯誤案例
 

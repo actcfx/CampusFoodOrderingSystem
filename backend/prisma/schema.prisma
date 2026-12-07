@@ -3,6 +3,7 @@
 // FR-30, FR-32 | UML: domain-class StudentAccount, MerchantAccount, AdministratorAccount,
 // Merchant, Category, Item, OptionGroup, CustomOption, Order, Suborder, OrderLine and SelectedOption;
 // Merchant Account Store and Administrator Account Store in sequence-admin.
+// AT-01–AT-05, AT-10–AT-16, AT-32, AT-33, AT-39.
 
 generator client {
   provider = "prisma-client-js"
@@ -30,12 +31,15 @@ model MerchantAccount {
 }
 
 model AdministratorAccount {
-  id String @id @default(cuid())
+  id                 String @id @default(cuid())
+  account            String @unique
+  passwordCredential String
 }
 
 model Merchant {
   id            String            @id @default(cuid())
   name          String            @unique
+  description   String            @default("")
   active        Boolean
   fixedDiscount Int?
   accounts      MerchantAccount[]
@@ -71,6 +75,7 @@ model Item {
   categoryId      String?
   category        Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   optionGroups    OptionGroup[]
+  orderLines      OrderLine[]
 }
 
 model OptionGroup {
@@ -126,6 +131,9 @@ model OrderLine {
   basePriceSnapshot Int
   quantity          Int
   note              String?
+  deductedStockQuantity Int         @default(0)
+  itemId            String?
+  item              Item?            @relation(fields: [itemId], references: [id], onDelete: SetNull)
   suborderId        String
   suborder          Suborder         @relation(fields: [suborderId], references: [suborderId])
   selectedOptions   SelectedOption[]
