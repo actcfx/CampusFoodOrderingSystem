@@ -26,3 +26,17 @@
 2026-12-03	02	CR-004	AI	actcfx	22:13	22:14	2	Codex uml_drafter 與 tracer 修正 F-01、G-1 至 G-3
 2026-12-06	02	S1	AI	actcfx	00:16	00:18	2	Codex Orchestrator 建立 bolt-02-plan.md
 2026-12-06	02	G1	審查	actcfx			6	G1 審查 00:44–00:50（依 reviews/bolt-02-g1.md）
+2026-12-06	02	CR-003	審查	BSugarSweet			30	審查 PR #13（2026-12-04 合併）；依 usage-log 工時表補登
+2026-12-06	02	CR-004	審查	BSugarSweet			15	審查 PR #13（2026-12-04 合併）；依 usage-log 工時表補登
+2026-12-06	02	G1	審查	BSugarSweet			20	審查 PR #15（2026-12-06 合併）；依 usage-log 工時表補登
+2026-12-06	02	CR-003	審查	actcfx			20	actcfx 審查 CR-003（2026-12-03）；依 usage-log 工時表補登
+2026-12-06	02	CR-004	審查	actcfx			15	actcfx 審查 CR-004（2026-12-03）；依 usage-log 工時表補登
+2026-12-06	02	G1	AI	actcfx			20	Orchestrator 依 G1-01 至 G1-03 修訂計畫；當時未計時，依 usage-log 工時表補登
+2026-12-06	02	S8	AI	actcfx	18:09	18:29	20	Codex tester CASES、critic TEST、tester 修訂 A 組
+2026-12-06	02	CR-005	AI	actcfx	18:38	18:40	2	Codex tracer IMPACT
+2026-12-06	02	CR-005	AI	actcfx	18:42	18:51	9	Codex spec_writer 修訂與 critic SPEC 限定範圍再審
+2026-12-06	02	CR-005	AI	actcfx	18:54	19:06	11	Codex tester 更新 AT-08、AT-09、AT-13、AT-42 與 critic TEST
+2026-12-06	02	G6	AI	actcfx	21:06	21:08	2	Codex tester 修正 G6-01
+2026-12-06	02	G6	審查	actcfx			7	G6 審查 21:05–21:12（依 reviews/bolt-02-g6.md）
+2026-12-06	02	S8	審查	actcfx			10	actcfx 審查 S8 驗收案例；依 usage-log 工時表補登
+2026-12-06	02	CR-005	審查	actcfx			15	actcfx 審查 CR-005；依 usage-log 工時表補登
