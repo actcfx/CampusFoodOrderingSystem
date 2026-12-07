@@ -99,4 +99,4 @@
 | 02 | G1 核准範圍與輸入 | 0 | 6（actcfx）+ 20 (BSugarSweet) | 20 | 0 |
 | 02 | S8 驗收案例 | 0 | 10（actcfx） | 20 | 0 |
 | 02 | CR-005 搜尋、排序與圖片上限 | 0 | 15（actcfx） | 22 | 0 |
-| 02 | G6 核准驗收案例 | 0 | 7（actcfx）；BSugarSweet 待補登 | 2 | 0 |
+| 02 | G6 核准驗收案例 | 0 | 7（actcfx）；10 (BSugarSweet)| 0 |
