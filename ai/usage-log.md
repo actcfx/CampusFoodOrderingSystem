@@ -63,6 +63,8 @@
 | 2026-12-07 | Bolt 02 / S9 第 1 輪檢查 | Claude Opus 5.5 | （非 Codex agent） | 檢查寫入範圍、密碼與 FR/AT 標註；以臨時虛構密碼環境變數執行後端與前端測試，對照失敗案例與輪次 | 後端 31／59、前端 10／10 通過；失敗案例皆屬後續輪次 | 未執行 E2E（需要啟動前後端） | ＋15 | actcfx |
 | 2026-12-08 | Bolt 02 / S9 第 2 輪 | Codex（gpt-6.2-sol，high；implementer gpt-6.1-sol） | 主執行緒、implementer | 依 `ai/prompts.md`「實作 Bolt / S9」實作第 2 輪：FR-03 至 FR-05、FR-12 至 FR-15、FR-18 至 FR-21 | 後端第 2 輪案例全部通過（後端 38／59）；同分頁購物車 `frontend/src/cart.ts` | 前端 AT-16 由通過變失敗；E2E AT-40、AT-41（600000 ms）失敗，Codex 判斷為測試寫法問題，交 tester 修正 | ＋90 | actcfx |
 | 2026-12-08 | Bolt 02 / S9 第 2 輪檢查 | Claude Opus 5.5 | （非 Codex agent） | 檢查寫入範圍；以臨時虛構密碼執行後端、前端與 E2E 測試；分析 AT-16、40、41；撰寫 tester 修正指令（`ai/prompts.md` 沒有對應指令） | AT-16 確認為測試未等待畫面更新；建議第 3 輪時平行修正測試（PO 回答「是」） | E2E 在 15 分鐘上限時中止，只跑 39 個；AT-40、AT-41 的原因未驗證 | ＋20 | actcfx |
+| 2026-12-09 | Bolt 02 / S9 第 3 輪 | Codex（gpt-6.2-sol，high；implementer、tester gpt-6.1-sol） | 主執行緒、implementer、tester（TESTS） | 依 `ai/prompts.md`「實作 Bolt / S9」實作第 3 輪：FR-16、FR-17、FR-22 至 FR-31、FR-33；tester 平行修正 AT-16、40、41（修正指令由 Claude 撰寫） | 後端 59／59 通過；E2E 53／56；AT-40、AT-41 修正後通過；新增 `OrderConfirmation` 供重試取得原結果 | AT-16（前端與 E2E）仍失敗，判斷為程式問題；AT-37 選擇器同時找到兩個總額 | ＋120 | actcfx |
+| 2026-12-09 | Bolt 02 / S9 第 3 輪檢查 | Claude Opus 5.5 | （非 Codex agent） | 檢查寫入範圍；重新產生 Prisma Client；以臨時虛構密碼執行後端、前端與完整 E2E；分析 AT-16、AT-37；關閉第 2 輪 E2E 遺留的測試後端 | AT-16 改判為程式問題（第 2 輪判為測試寫法，判斷不完整）；AT-37 判為測試選擇器問題 | 第 2 輪 E2E 以 `timeout` 中止時未關閉 Playwright 啟動的後端，佔用 port 3000 約 20 小時 | ＋20 | actcfx |
 
 ## AI 錯誤案例
 

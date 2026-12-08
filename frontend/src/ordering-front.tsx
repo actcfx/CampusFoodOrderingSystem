@@ -1,13 +1,14 @@
-// FR-03–FR-05, FR-11–FR-15, FR-18–FR-21 | AT-06–AT-09, AT-16–AT-24, AT-40–AT-43, AT-49
+// FR-03–FR-05, FR-11–FR-25, FR-29 | AT-06–AT-09, AT-16–AT-29, AT-34, AT-40–AT-45, AT-48, AT-49
 // UML: Student UI, Merchant Catalog, Cart and CartLine in sequence-order.
 import { useEffect, useRef, useState } from 'react';
-import type { FormEvent } from 'react';
+import type { FormEvent, ReactNode } from 'react';
 import { api } from './api';
 import type { Session } from './api';
 import { ItemImage } from './catalog-page';
 import type { MenuItem } from './catalog-page';
 import { cartLifetime, lineAmounts, merchantAmounts, readCart, saveLine, validateInput, writeCart } from './cart';
 import type { CartLine, StoredCart } from './cart';
+import { CheckoutControls } from './checkout-controls';
 
 interface Merchant { merchantId: string; name: string }
 interface SearchResult { merchants: Merchant[]; items: MenuItem[] }
@@ -46,7 +47,7 @@ function LineEditor({ item, existing, onSave, onCancel }: {
   </form></section>;
 }
 
-function CartView({ lines, editing, onEdit, onRemove }: { lines: CartLine[]; editing: boolean; onEdit: (line: CartLine) => void; onRemove: (id: string) => void }) {
+function CartView({ lines, editing, onEdit, onRemove, checkout }: { lines: CartLine[]; editing: boolean; onEdit: (line: CartLine) => void; onRemove: (id: string) => void; checkout: ReactNode }) {
   const amounts = merchantAmounts(lines);
   return <section><h2>購物車</h2>{lines.length === 0 && <p>尚未選購餐點</p>}
     {amounts.map(merchant => <div key={merchant.merchantId}><h3>{merchant.name}</h3>
@@ -58,7 +59,7 @@ function CartView({ lines, editing, onEdit, onRemove }: { lines: CartLine[]; edi
           <button disabled={editing} onClick={() => onEdit(line)}>修改明細</button><button disabled={editing} onClick={() => onRemove(line.cartLineId)}>移除</button>
         </article>;
       })}<p>折扣前金額 NT${merchant.subtotal} · 實際折扣 NT${merchant.effectiveDiscount} · 子訂單總額 NT${merchant.total}</p>
-    </div>)}<p>整筆訂單總額 NT${amounts.reduce((sum, merchant) => sum + merchant.total, 0)}</p>
+    </div>)}<p>整筆訂單總額 NT${amounts.reduce((sum, merchant) => sum + merchant.total, 0)}</p>{checkout}
   </section>;
 }
 
@@ -76,6 +77,7 @@ export function OrderingFront() {
   const [result, setResult] = useState<SearchResult | null>(null);
   const [selection, setSelection] = useState<{ item: MenuItem; existing?: CartLine } | null>(null);
   const [loadingSelection, setLoadingSelection] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [stored, setStored] = useState<StoredCart>(() => readCart());
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [error, setError] = useState('');
@@ -152,7 +154,7 @@ export function OrderingFront() {
   }
   const categories = [...new Map(allItems.filter(item => item.categoryId).map(item => [item.categoryId!, item.category!])).entries()];
   const shown = merchant ? items : result?.items ?? [];
-  return <main><header><h1>校園點餐系統</h1><nav aria-label="登入"><a href="/student/sign-in">學生登入</a><a href="/merchant/sign-in">商家後台登入</a><a href="/administration/sign-in">後台管理系統登入</a></nav></header>
+  return <main><header><h1>校園點餐系統</h1><nav aria-label="登入"><a href="/student/sign-in">學生登入</a><a href="/student/orders">我的訂單</a><a href="/merchant/sign-in">商家後台登入</a><a href="/administration/sign-in">後台管理系統登入</a></nav></header>
     {error && <p role="alert">{error}</p>}
     <section><h2>商家</h2><label>商家名稱排序<select value={nameSort} onChange={event => setNameSort(event.target.value)}><option value="asc">名稱升冪</option><option value="desc">名稱降冪</option></select></label>
       {merchants.length === 0 ? <p>暫無餐點</p> : merchants.map(merchant => <button key={merchant.merchantId} onClick={() => showMenu(merchant)}>{merchant.name}</button>)}
@@ -170,11 +172,12 @@ export function OrderingFront() {
       {!merchant && result?.merchants.map(value => <button key={value.merchantId} onClick={() => showMenu(value)}>{value.name}</button>)}
       <div className="item-grid">{shown.map(item => <article key={item.itemId}>
         <ItemImage image={item.image} name={item.name} /><h3>{item.name}</h3><p>NT${item.basePrice} · {item.category ?? '未分類'}</p><p>{item.sellable ? '可售' : '售罄'}</p>
-        <button disabled={!item.sellable || selection !== null || loadingSelection} onClick={() => setSelection({ item: { ...item, merchantName: item.merchantName ?? merchant?.name } })}>加入購物車</button>
+        <button disabled={!item.sellable || selection !== null || loadingSelection || submitting} onClick={() => setSelection({ item: { ...item, merchantName: item.merchantName ?? merchant?.name } })}>加入購物車</button>
       </article>)}</div>
     </section>
     {selection && <LineEditor key={selection.existing?.cartLineId ?? selection.item.itemId} item={selection.item} existing={selection.existing} onSave={saveSelection} onCancel={() => setSelection(null)} />}
     {loadingSelection && <p role="status">載入目前品項選項</p>}
-    <CartView lines={stored.lines} editing={selection !== null || loadingSelection} onEdit={editSelection} onRemove={id => updateCart(stored.lines.filter(line => line.cartLineId !== id))} />
+    <CartView lines={stored.lines} editing={selection !== null || loadingSelection || submitting} onEdit={editSelection} onRemove={id => updateCart(stored.lines.filter(line => line.cartLineId !== id))}
+      checkout={<CheckoutControls lines={stored.lines} editing={selection !== null || loadingSelection || submitting} onUpdate={updateCart} onSubmittingChange={setSubmitting} />} />
   </main>;
 }

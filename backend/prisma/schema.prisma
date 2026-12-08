@@ -20,6 +20,7 @@ model StudentAccount {
   nickname           String
   passwordCredential String
   orders             Order[]
+  confirmations      OrderConfirmation[]
 }
 
 model MerchantAccount {
@@ -145,4 +146,15 @@ model SelectedOption {
   surchargeSnapshot  Int
   orderLineId         String
   orderLine           OrderLine @relation(fields: [orderLineId], references: [id])
+}
+
+// FR-25 | AT-29, AT-45 | UML: Order Service confirmation lookup in sequence-order.
+model OrderConfirmation {
+  studentAccountId String
+  confirmationId   String
+  requestHash      String
+  result           String
+  student          StudentAccount @relation(fields: [studentAccountId], references: [id], onDelete: Cascade)
+
+  @@id([studentAccountId, confirmationId])
 }

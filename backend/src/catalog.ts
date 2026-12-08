@@ -1,4 +1,4 @@
-// FR-02–FR-11, FR-18, FR-20 | AT-06–AT-16, AT-22, AT-24, AT-32, AT-33, AT-39, AT-42, AT-50
+// FR-02–FR-11, FR-18, FR-20, FR-22 | AT-06–AT-16, AT-22, AT-24, AT-26, AT-32, AT-33, AT-39, AT-42, AT-50
 // UML: Merchant, Category, Item, OptionGroup, CustomOption; UC_Catalog, sequence-catalog.
 import {
   BadRequestException, Body, Controller, Delete, ForbiddenException, Get, Injectable,
@@ -32,6 +32,19 @@ interface ItemDetails {
 interface CategoryDetails { name: string }
 const itemRelations = { category: true, optionGroups: { include: { options: true } } } satisfies Prisma.ItemInclude;
 type StoredItem = Prisma.ItemGetPayload<{ include: typeof itemRelations }>;
+
+// FR-11, FR-22 | AT-16, AT-26: shared validation against the current catalog snapshot.
+export function validateItemOptions(item: Pick<StoredItem, 'optionGroups'>, selectedOptionIds: string[]) {
+  if (!Array.isArray(selectedOptionIds) || selectedOptionIds.some((id) => typeof id !== 'string') || new Set(selectedOptionIds).size !== selectedOptionIds.length) {
+    throw new BadRequestException('每個選項至多選一次');
+  }
+  const validIds = new Set(item.optionGroups.flatMap((group) => group.options.map((option) => option.id)));
+  if (selectedOptionIds.some((id) => !validIds.has(id))) throw new BadRequestException('選項無效');
+  for (const group of item.optionGroups) {
+    const count = group.options.filter((option) => selectedOptionIds.includes(option.id)).length;
+    if (count < group.minimumSelections || count > group.maximumSelections) throw new BadRequestException('所選選項不符合群組的最少及最多可選數');
+  }
+}
 
 function nonnegativeInteger(value: unknown, label: string): number {
   if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) {
@@ -304,15 +317,7 @@ export class CatalogService {
   async validateSelection(itemId: string, selectedOptionIds: string[]) {
     const item = await this.prisma.item.findUnique({ where: { id: itemId }, include: itemRelations });
     if (!item) throw new NotFoundException('品項不存在');
-    if (!Array.isArray(selectedOptionIds) || selectedOptionIds.some((id) => typeof id !== 'string') || new Set(selectedOptionIds).size !== selectedOptionIds.length) {
-      throw new BadRequestException('每個選項至多選一次');
-    }
-    const validIds = new Set(item.optionGroups.flatMap((group) => group.options.map((option) => option.id)));
-    if (selectedOptionIds.some((id) => !validIds.has(id))) throw new BadRequestException('選項無效');
-    for (const group of item.optionGroups) {
-      const count = group.options.filter((option) => selectedOptionIds.includes(option.id)).length;
-      if (count < group.minimumSelections || count > group.maximumSelections) throw new BadRequestException('所選選項不符合群組的最少及最多可選數');
-    }
+    validateItemOptions(item, selectedOptionIds);
     return item;
   }
 

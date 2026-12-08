@@ -1,4 +1,4 @@
-// FR-02, FR-06–FR-11, FR-18, FR-20, NFR-01 | AT-10–AT-16, AT-22, AT-24, AT-32, AT-38, AT-39, AT-50
+// FR-02, FR-06–FR-11, FR-18, FR-20, FR-26, FR-29, NFR-01 | AT-10–AT-16, AT-22, AT-24, AT-32, AT-38, AT-39, AT-50
 // UML: Merchant Back Office, Catalog, Item, Category, OptionGroup and CustomOption.
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
@@ -146,7 +146,7 @@ export function MerchantBackOffice() {
     await mutate('/merchant/catalog/fixed-discount', 'PUT', { amount: Number(value) });
   }
   if (!catalog) return <main><h1>商家後台</h1>{error ? <p role="alert">{error}</p> : <p role="status">載入中</p>}</main>;
-  return <main><h1>{catalog.name} 商家後台</h1><a href="/">點餐前台</a>
+  return <main><h1>{catalog.name} 商家後台</h1><a href="/">點餐前台</a><a href="/merchant/orders">子訂單管理</a>
     {!catalog.active && <p role="status">商家已停用，菜單資料僅供查看</p>}
     {error && <p role="alert">{error}</p>}{message && <p role="status">{message}</p>}
     <section><h2>品項</h2><button disabled={!catalog.active} onClick={() => setEditingItem(null)}>新增品項</button>

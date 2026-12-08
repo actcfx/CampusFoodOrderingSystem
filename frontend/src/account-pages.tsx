@@ -1,4 +1,4 @@
-// FR-01, FR-02, FR-32, NFR-01 | AT-01–AT-05, AT-32, AT-38
+// FR-01, FR-02, FR-29, FR-32, NFR-01 | AT-01–AT-05, AT-32, AT-34, AT-38
 // UML: StudentAccount, MerchantAccount, AdministratorAccount; sequence-admin, UC_Login, UC_Register.
 import { useEffect, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
@@ -12,8 +12,8 @@ export function RoleGate({ role, children }: { role: Session['role']; children: 
   if (error) return <main><p role="alert">{error}</p></main>;
   if (session === undefined) return <main><p role="status">載入中</p></main>;
   if (session?.role !== role) {
-    const href = role === 'administrator' ? '/administration/sign-in' : '/merchant/sign-in';
-    return <main><h1>請以{role === 'administrator' ? '管理者' : '商家'}身分登入</h1><a href={href}>前往登入</a></main>;
+    const href = role === 'student' ? '/student/sign-in' : role === 'administrator' ? '/administration/sign-in' : '/merchant/sign-in';
+    return <main><h1>請以{role === 'student' ? '學生' : role === 'administrator' ? '管理者' : '商家'}身分登入</h1><a href={href}>前往登入</a></main>;
   }
   return <>{children}</>;
 }

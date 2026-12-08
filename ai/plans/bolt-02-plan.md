@@ -41,8 +41,9 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 | T4 | tester (CASES)、critic (TEST) | T3 findings、原 T4 草稿（blob `15fa4769e1440c8e49f2993925d8b356c9d04df6`）、CR-005 核准的 `spec.md`@`880ab496866d7665ec088ff687672da47d5dbea9` | `acceptance.md` 修訂（blob `0614afc3d2f997949c2d820755b59079f483e8bc`）與限定範圍審查 | T3、CR-005 規格核准 | 每個 finding 都有處置 | done | G6 |
 | T5 | implementer（第 1 輪） | 上表版本的 `spec.md`、`uml/`、架構雛形及 `acceptance.md` | `frontend/src/`、`backend/src/`、`backend/prisma/`、`backend/.env.example` | G6 | 本輪需求完成 | done | 等待人工指示後開始第 2 輪 |
 | T6 | implementer（第 2 輪） | 上表版本的 `spec.md`、`uml/` 及 `acceptance.md`；第 1 輪程式與測試@`b897b7251d1de1c201762d00371c8a075e8a1dbd` | `frontend/src/`、`backend/src/`、`backend/prisma/`、`backend/.env.example` | G6、T5 | 本輪需求完成 | done | 等待人工指示後開始第 3 輪 |
-| T7 | implementer（第 3 輪） | 上表版本的 `spec.md`、`uml/` 及 `acceptance.md`；第 2 輪工作目錄程式（基於 `b897b7251d1de1c201762d00371c8a075e8a1dbd`） | `frontend/src/`、`backend/src/`、`backend/prisma/`、`backend/.env.example` | G6、T6 | 本輪需求完成 | doing | 等待人工指示後開始 T9 |
+| T7 | implementer（第 3 輪） | 上表版本的 `spec.md`、`uml/` 及 `acceptance.md`；第 2 輪程式@`2314ad05295f066988c6ba0c1e47023dfe8ccc65` | `frontend/src/`、`backend/src/`、`backend/prisma/`、`backend/.env.example` | G6、T6 | 本輪需求完成 | done | 等待人工指示後開始 T9 |
 | T8 | tester (TESTS) | 上表版本的 `spec.md`、`acceptance.md` | `backend/test/`、`frontend/test/`、`e2e/` | G6 | 每個 AUTO 的 AT 都有測試 | done | — |
+| T8 補正 | tester (TESTS)，前端與端對端平行 | 上表版本的 `spec.md`、`acceptance.md`；既有測試 | `frontend/test/interface.spec.tsx`、`e2e/tests/cart.spec.ts` | G6、T8 | AT-16 等候購物車更新，AT-40 定位正確品項，AT-41 精確驗證 600000 ms | done | — |
 | T9 | 人類 | 程式與測試@<hash> | 測試結果 | T7、T8 | 全部測試通過，或失敗項目已列出 | todo | — |
 | T10 | critic (CODE) | spec、uml、`acceptance.md`、程式與測試@<hash> | findings | T9 | 報告完成 | todo | — |
 | T11 | tracer (TEST) | 上表版本的 `traceability.md`、`acceptance.md`、測試@<hash> | `traceability.md` 測試案例欄 | T9 | 沒有空白對應或已列出 | todo | G7 |
@@ -63,9 +64,15 @@ AT-03 瀏覽器測試發現未登入訪客開啟管理後台時，空的工作�
 
 T8 已為 50 個 AUTO 案例及 SC-01 至 SC-08 建立自動化測試，無需新增套件或 npm script。第 1 輪驗證通過後端 23 項（含 AT-39 的 4 項）、前端 10 項及 Playwright 6 項。Playwright 共收集 56 項；完整測試執行留待 T9。人工已指示開始第 2 輪，沿用 T8 交付的測試。
 
+T8 補正完成。AT-40 與 AT-41（600000 ms）在使用替代連接埠的隔離環境通過 Playwright。AT-16 已等候購物車更新，限定 Vitest 執行仍顯示有效選擇送出後購物車為空，並出現「每組須選 1 至 1 項」。完整測試執行留待 T9，下一個人工關卡為 G7。
+
 T6 已交付 FR-03 至 FR-05、FR-12 至 FR-15、FR-18 至 FR-21 的第 2 輪實作，包含商家與菜單排序、搜尋與篩選、購物車明細操作與分頁保存、固定減額及購物車金額。無需新增套件或 npm script。FR-13 的商家子訂單備註顯示、FR-21 的訂單結果及查詢金額顯示，須待第 3 輪訂單功能整合。
 
-第 2 輪前後端建置皆通過，後端限定測試 26/26、Vitest 9/10、Playwright 限定測試 16/17（未納入 AT-40）。AT-16 的 Vitest 斷言未等候非同步儲存，AT-41 的重新整理有時早於儲存完成，AT-40 的編輯輔助函式固定比對另一品項的名稱。另以獨立瀏覽器檢查確認逾時邊界、儲存期間逾時、即時庫存、手動模式數量、選項更換、5 MiB 圖片品項與減額計算。既有測試檔案保留，完整測試執行留待 T9。第 3 輪等候人工指示。
+第 2 輪前後端建置皆通過，後端限定測試 26/26、Vitest 9/10、Playwright 限定測試 16/17（未納入 AT-40）。AT-16 的 Vitest 斷言未等候非同步儲存，AT-41 的重新整理有時早於儲存完成，AT-40 的編輯輔助函式固定比對另一品項的名稱。另以獨立瀏覽器檢查確認逾時邊界、儲存期間逾時、即時庫存、手動模式數量、選項更換、5 MiB 圖片品項與減額計算。既有測試檔案保留，完整測試執行留待 T9。
+
+T7 已交付 FR-16、FR-17、FR-22 至 FR-31、FR-33，並完成 FR-13 的商家子訂單備註和 FR-21 的送單結果及查詢金額畫面。FR-25 以 `OrderConfirmation` 資料表保存送單確認結果，支援回應中斷後重試。不需新增套件或 npm script。既有資料庫在啟動新程式前須使用後端現有的 `npm run db:generate` 及 `npm run db:push`。
+
+第 3 輪前後端建置、Prisma 驗證及後端訂單測試 33/33 通過。因預設後端連接埠已使用，Playwright 使用隔離連接埠及資料庫。限定測試含重測共通過 35/36，最終瀏覽器回歸測試通過 11/11。AT-37 的 `getByText(/總額/)` 同時比對子訂單與整筆訂單總額，查單斷言失敗。Vitest 通過 9/10，AT-16 仍須釐清連續操作與非同步儲存的時序。T9 完整測試等待人工指示，完成後進行 G7 審查所需工作。
 
 ## 平行執行
 

@@ -1,14 +1,22 @@
-// FR-01–FR-15, FR-18–FR-21, FR-32, NFR-01
-// AT-01–AT-24, AT-32, AT-38, AT-40–AT-43, AT-49
+// FR-01–FR-33, NFR-01
+// AT-01–AT-50
 // UML: Student UI, Merchant Back Office, Administration System, UC_Login, UC_Register, CartLine.
 import { Administration, RoleGate, SignIn, StudentRegistration } from './account-pages';
 import { MerchantBackOffice } from './catalog-page';
 import { OrderingFront } from './ordering-front';
+import { OrderList, OrderPage } from './order-pages';
 import './styles.css';
 
 export function App() {
+  const details = window.location.pathname.match(/^\/(student|merchant)\/orders\/([^/]+)$/);
+  if (details) {
+    const role = details[1] as 'student' | 'merchant';
+    return <RoleGate role={role}><OrderPage orderId={decodeURIComponent(details[2])} merchant={role === 'merchant'} result={role === 'student' && new URLSearchParams(window.location.search).get('result') === '1'} /></RoleGate>;
+  }
   switch (window.location.pathname) {
     case '/': return <OrderingFront />;
+    case '/student/orders': return <RoleGate role="student"><OrderList /></RoleGate>;
+    case '/merchant/orders': return <RoleGate role="merchant"><OrderList merchant /></RoleGate>;
     case '/student/sign-in': return <SignIn role="student" />;
     case '/student/register': return <StudentRegistration />;
     case '/merchant/sign-in': return <SignIn role="merchant" />;

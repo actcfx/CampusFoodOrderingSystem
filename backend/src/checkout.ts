@@ -2,11 +2,13 @@
 // FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-27, FR-28, FR-31
 // UML: Cart, CartLine, Order and Suborder; UC_Cart and UC_Submit;
 // sequence-order Cart, Order Service and Inventory; activity-order.
-// AT-16–AT-20, AT-22–AT-25, AT-40, AT-41, AT-43, AT-49.
+// AT-16–AT-29, AT-40, AT-41, AT-43–AT-45, AT-48, AT-49.
 import { BadRequestException, Body, Controller, Delete, Get, Injectable, Param, Post, Put, Query, Req } from '@nestjs/common';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { AccountsService, SessionRequest } from './accounts';
-import { CatalogService } from './catalog';
+import { CatalogService, validateItemOptions } from './catalog';
+import { Prisma } from '@prisma/client';
+import { PrismaService } from './database';
 
 interface CartLineSelection {
   quantity: number;
@@ -28,11 +30,13 @@ interface LineAmount {
   baseUnitPrice: number;
   addOnAmount: number;
   subtotal: number;
+  selectedOptions?: { optionId: string; surcharge: number }[];
 }
 
 interface AmountBreakdown {
   merchantAmounts: {
     merchantId: string;
+    fixedDiscount?: number | null;
     lines: ({ cartLineId: string } & LineAmount)[];
     subtotal: number;
     effectiveDiscount: number;
@@ -45,7 +49,7 @@ interface CartContents extends Cart {
   amounts: AmountBreakdown;
 }
 
-interface SubmitOrder {
+interface SubmitOrder extends Cart {
   confirmationId: string;
   pickupTimes: { merchantId: string; pickupTime: string }[];
   confirmedAmounts: AmountBreakdown;
@@ -100,11 +104,14 @@ export class CartService {
         .filter(option => line.selectedOptionIds.includes(option.optionId)).reduce((sum, option) => sum + option.surcharge, 0);
       let merchant = merchantAmounts.find(value => value.merchantId === item.merchantId);
       if (!merchant) {
-        merchant = { merchantId: item.merchantId, lines: [], subtotal: 0, effectiveDiscount: 0, total: 0 };
+        merchant = { merchantId: item.merchantId, fixedDiscount: item.fixedDiscount, lines: [], subtotal: 0, effectiveDiscount: 0, total: 0 };
         merchantAmounts.push(merchant);
       }
       const subtotal = (item.basePrice + surcharge) * line.quantity;
-      merchant.lines.push({ cartLineId: line.cartLineId, baseUnitPrice: item.basePrice, addOnAmount: surcharge * line.quantity, subtotal });
+      merchant.lines.push({ cartLineId: line.cartLineId, baseUnitPrice: item.basePrice, addOnAmount: surcharge * line.quantity, subtotal,
+        selectedOptions: item.optionGroups.flatMap(group => group.options).filter(option => line.selectedOptionIds.includes(option.optionId))
+          .map(option => ({ optionId: option.optionId, surcharge: option.surcharge })),
+      });
       merchant.subtotal += subtotal;
       merchant.effectiveDiscount = item.fixedDiscount !== null && item.fixedDiscount <= merchant.subtotal ? item.fixedDiscount : 0;
       merchant.total = merchant.subtotal - merchant.effectiveDiscount;
@@ -188,11 +195,160 @@ export class CartController {
   }
 }
 
+// FR-17: datetime-local values are interpreted in Taipei, independent of the server timezone.
+function pickupInstant(value: string, now: Date): Date | null {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+  const calendar = value.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?/)![0];
+  const calendarTime = new Date(`${calendar.length === 16 ? `${calendar}:00` : calendar}Z`);
+  if (!Number.isFinite(calendarTime.getTime()) || calendarTime.toISOString().slice(0, calendar.length) !== calendar) return null;
+  const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
+  const taipeiDay = (date: Date) => new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  if (!Number.isFinite(time.getTime()) || time <= now || taipeiDay(time) !== taipeiDay(now)) return null;
+  return time;
+}
+
 @Injectable()
 export class OrderSubmissionService {
-  // FR-24, FR-25: student identity comes from the session; retry uses the same confirmation ID.
-  submit(_confirmation: SubmitOrder): SubmissionResult {
-    return { outcome: 'submitted', orderId: 'demo-order-01' };
+  constructor(private readonly prisma: PrismaService) {}
+
+  async submit(studentAccountId: string, confirmation: SubmitOrder): Promise<SubmissionResult> {
+    if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
+      || confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
+    const requestHash = createHash('sha256').update(JSON.stringify({
+      lines: confirmation.lines, pickupTimes: confirmation.pickupTimes, confirmedAmounts: confirmation.confirmedAmounts,
+    })).digest('hex');
+    const where = { studentAccountId_confirmationId: { studentAccountId, confirmationId: confirmation.confirmationId } };
+    const previous = await this.prisma.orderConfirmation.findUnique({ where });
+    if (previous) return previous.requestHash === requestHash
+      ? JSON.parse(previous.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
+    try {
+      return await this.prisma.$transaction(async transaction => {
+        // Acquire SQLite's writer lock before reading stock. The unique key also serializes retries.
+        await transaction.orderConfirmation.create({ data: {
+          studentAccountId, confirmationId: confirmation.confirmationId, requestHash, result: '',
+        } });
+        const result = await this.createOrder(transaction, studentAccountId, confirmation);
+        await transaction.orderConfirmation.update({ where, data: { result: JSON.stringify(result) } });
+        return result;
+      }, { maxWait: 10000, timeout: 10000 });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        const saved = await this.prisma.orderConfirmation.findUnique({ where });
+        if (saved) return saved.requestHash === requestHash
+          ? JSON.parse(saved.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
+      }
+      if (error instanceof BadRequestException) return { outcome: 'failed', reason: error.message };
+      throw error;
+    }
+  }
+
+  private async createOrder(transaction: Prisma.TransactionClient, studentAccountId: string, confirmation: SubmitOrder): Promise<SubmissionResult> {
+    const fail = (reason: string): SubmissionFailure => ({ outcome: 'failed', reason });
+    if (!Array.isArray(confirmation.lines) || confirmation.lines.length === 0) return fail('購物車沒有明細');
+    if (!Array.isArray(confirmation.pickupTimes)) return fail('請為每家商家填寫取餐時間');
+    const lines = confirmation.lines;
+    if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
+    const confirmedInput = confirmation.confirmedAmounts;
+    if (confirmedInput !== undefined) {
+      if (!confirmedInput || !Array.isArray(confirmedInput.merchantAmounts)) return fail('確認金額資料無效');
+      for (const merchant of confirmedInput.merchantAmounts) {
+        if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
+        for (const line of merchant.lines) {
+          if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+          if (line.selectedOptions.some(option => !option || typeof option.optionId !== 'string' || !Number.isSafeInteger(option.surcharge))) return fail('確認選項金額資料無效');
+        }
+      }
+    }
+    const ids = new Set<string>();
+    for (const line of lines) {
+      if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
+        || !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
+      ids.add(line.cartLineId);
+      if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
+      if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
+    }
+    const items = await transaction.item.findMany({ where: { id: { in: lines.map(line => line.itemId) } },
+      include: { merchant: true, optionGroups: { include: { options: true } } } });
+    const itemById = new Map(items.map(item => [item.id, item]));
+    const stock = new Map<string, number>();
+    const amounts: AmountBreakdown = { merchantAmounts: [], orderTotal: 0 };
+    for (const line of lines) {
+      const item = itemById.get(line.itemId);
+      if (!item) return fail('品項已永久刪除');
+      if (!item.merchant.active) return fail('商家已停用');
+      if (!item.listed) return fail('品項已下架');
+      if (item.inventoryMode === 'MANUAL_SOLD_OUT' && item.manuallySoldOut !== false) return fail('品項已售完');
+      try { validateItemOptions(item, line.selectedOptionIds); }
+      catch (error) { if (error instanceof BadRequestException) return fail(error.message); throw error; }
+      if (item.inventoryMode === 'QUANTITY') stock.set(item.id, (stock.get(item.id) ?? 0) + line.quantity);
+      const selectedOptions = item.optionGroups.flatMap(group => group.options)
+        .filter(option => line.selectedOptionIds.includes(option.id))
+        .map(option => ({ optionId: option.id, surcharge: option.surcharge })).sort((a, b) => a.optionId.localeCompare(b.optionId));
+      const surcharge = selectedOptions.reduce((sum, option) => sum + option.surcharge, 0);
+      let merchant = amounts.merchantAmounts.find(value => value.merchantId === item.merchantId);
+      if (!merchant) {
+        merchant = { merchantId: item.merchantId, fixedDiscount: item.merchant.fixedDiscount, lines: [], subtotal: 0, effectiveDiscount: 0, total: 0 };
+        amounts.merchantAmounts.push(merchant);
+      }
+      const subtotal = (item.basePrice + surcharge) * line.quantity;
+      merchant.lines.push({ cartLineId: line.cartLineId, baseUnitPrice: item.basePrice, selectedOptions, addOnAmount: surcharge * line.quantity, subtotal });
+      merchant.subtotal += subtotal;
+    }
+    for (const [itemId, quantity] of stock) {
+      if (quantity > (itemById.get(itemId)!.stockQuantity ?? 0)) return fail('同品項合計數量超過可用庫存，庫存不足');
+    }
+    const pickupTimes = new Map<string, Date>();
+    const now = new Date();
+    for (const merchant of amounts.merchantAmounts) {
+      const selections = confirmation.pickupTimes.filter(value => value?.merchantId === merchant.merchantId);
+      const pickup = selections.length === 1 ? pickupInstant(selections[0].pickupTime, now) : null;
+      if (!pickup) return fail('每家商家的取餐時間須為台北時區當日且仍在未來');
+      pickupTimes.set(merchant.merchantId, pickup);
+      const discount = merchant.fixedDiscount;
+      merchant.effectiveDiscount = discount !== null && discount !== undefined && discount <= merchant.subtotal ? discount : 0;
+      merchant.total = merchant.subtotal - merchant.effectiveDiscount;
+      amounts.orderTotal += merchant.total;
+    }
+    // Compare every selected price and the configured discount, even if the final total is unchanged.
+    const confirmed = confirmation.confirmedAmounts;
+    const unchanged = confirmed && confirmed.orderTotal === amounts.orderTotal
+      && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
+      && amounts.merchantAmounts.every(merchant => {
+        const old = confirmed.merchantAmounts.find(value => value.merchantId === merchant.merchantId);
+        return old && old.fixedDiscount === merchant.fixedDiscount && old.subtotal === merchant.subtotal
+          && old.effectiveDiscount === merchant.effectiveDiscount && old.total === merchant.total
+          && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
+          && merchant.lines.every(line => {
+            const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
+            return oldLine && oldLine.baseUnitPrice === line.baseUnitPrice && oldLine.addOnAmount === line.addOnAmount
+              && oldLine.subtotal === line.subtotal && Array.isArray(oldLine.selectedOptions)
+              && oldLine.selectedOptions.length === line.selectedOptions!.length
+              && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && value.surcharge === option.surcharge));
+          });
+      });
+    if (!unchanged) return { outcome: 'requires_confirmation', amounts };
+    for (const [itemId, quantity] of stock) {
+      const deducted = await transaction.item.updateMany({ where: {
+        id: itemId, inventoryMode: 'QUANTITY', listed: true, merchant: { active: true }, stockQuantity: { gte: quantity },
+      }, data: { stockQuantity: { decrement: quantity } } });
+      if (deducted.count !== 1) throw new BadRequestException('庫存不足，請調整購物車後重新確認');
+    }
+    const order = await transaction.order.create({ data: {
+      studentAccountId, total: amounts.orderTotal,
+      suborders: { create: amounts.merchantAmounts.map(merchant => ({
+        merchantId: merchant.merchantId, pickupTime: pickupTimes.get(merchant.merchantId)!, discount: merchant.effectiveDiscount, total: merchant.total,
+        lines: { create: lines.filter(line => itemById.get(line.itemId)!.merchantId === merchant.merchantId).map(line => {
+          const item = itemById.get(line.itemId)!;
+          return { itemId: item.id, itemNameSnapshot: item.name, basePriceSnapshot: item.basePrice,
+            quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: item.inventoryMode === 'QUANTITY' ? line.quantity : 0,
+            selectedOptions: { create: item.optionGroups.flatMap(group => group.options)
+              .filter(option => line.selectedOptionIds.includes(option.id))
+              .map(option => ({ optionNameSnapshot: option.name, surchargeSnapshot: option.surcharge })) },
+          };
+        }) },
+      })) },
+    } });
+    return { outcome: 'submitted', orderId: order.orderId };
   }
 }
 
@@ -202,7 +358,7 @@ export class OrderSubmissionController {
 
   @Post()
   submit(@Req() request: SessionRequest, @Body() confirmation: SubmitOrder) {
-    this.accounts.requireRole(request, 'student');
-    return this.orders.submit(confirmation);
+    const student = this.accounts.requireRole(request, 'student');
+    return this.orders.submit(student.accountId, confirmation);
   }
 }

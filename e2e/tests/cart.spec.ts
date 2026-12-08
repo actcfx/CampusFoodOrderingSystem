@@ -1,7 +1,7 @@
 // FR-11–FR-15, FR-18, FR-19 | AT-16–AT-20, AT-40, AT-41, AT-43, AT-49.
 // Approved acceptance e9391946a373bd09a6d1de4caa7ea63b2830ac01. UML: Cart, CartLine and browser session storage.
 import { test, expect, addItem, cart, cartLines, openMenu, signIn, webUrl, type BrowserData } from './fixtures';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 
 async function prepare(data: BrowserData, page: Page, signedIn = false, overrides: Record<string, unknown> = {}) {
   const merchant = await data.merchant();
@@ -106,20 +106,41 @@ test('AT-20 FR-15 preserves only the same tab cart across refresh/login and keep
 test('AT-40 FR-12 FR-14 rejects merge/edit limits without changing valid lines or reducing the input', async ({ page, data }) => {
   const { merchant } = await prepare(data, page, false, { stockQuantity: 5 });
   await data.item(merchant, { name: '手動餐', inventoryMode: 'MANUAL_SOLD_OUT', stockQuantity: undefined, manuallySoldOut: false });
+  const stockLine = cartLines(page).filter({ has: page.getByRole('heading', { name: '測試餐', exact: true }) });
+  const manualLine = cartLines(page).filter({ has: page.getByRole('heading', { name: '手動餐', exact: true }) });
+  async function editItem(line: Locator, name: string, quantity: number) {
+    await line.getByRole('button', { name: /修改明細|編輯明細|修改選項/ }).click();
+    const editor = page.locator('section').filter({ has: page.getByRole('heading', { name: new RegExp(`${name}.*(選項|修改|編輯)`) }) });
+    await editor.getByLabel('數量', { exact: true }).fill(String(quantity));
+    await editor.getByLabel('備註', { exact: true }).fill('');
+    await editor.getByRole('button', { name: /保存|確認/ }).click();
+  }
   await openMenu(page); await addItem(page, '測試餐', 3); await addItem(page, '測試餐', 3);
   await expect(page.getByRole('alert')).toBeVisible(); await expect(page.getByLabel('數量', { exact: true })).toHaveValue('3');
-  await expect(cartLines(page).first()).toContainText(/3/); await page.getByRole('button', { name: '取消', exact: true }).click();
-  await editLine(page, 0, 6, ''); await expect(page.getByRole('alert')).toBeVisible(); await expect(cartLines(page).first()).toContainText(/3/);
+  await expect(stockLine).toContainText(/3/); await page.getByRole('button', { name: '取消', exact: true }).click();
+  await editItem(stockLine, '測試餐', 6); await expect(page.getByRole('alert')).toBeVisible(); await expect(stockLine).toContainText(/3/);
   await page.getByRole('button', { name: '取消', exact: true }).click();
   await addItem(page, '手動餐', 99); await addItem(page, '手動餐', 1); await expect(page.getByRole('alert')).toBeVisible();
   await page.getByRole('button', { name: '取消', exact: true }).click();
-  for (const quantity of [100, 0]) { await editLine(page, 1, quantity, ''); await expect(page.getByRole('alert')).toBeVisible(); await expect(cartLines(page).nth(1)).toContainText(/99/); await page.getByRole('button', { name: '取消', exact: true }).click(); }
+  for (const quantity of [100, 0]) {
+    await editItem(manualLine, '手動餐', quantity);
+    await expect(page.getByRole('alert')).toBeVisible();
+    await expect(manualLine).toContainText(/99/);
+    await page.getByRole('button', { name: '取消', exact: true }).click();
+  }
 });
 
 for (const elapsed of [600000, 600001]) {
   test(`AT-41 FR-15 guest cart at ${elapsed}ms uses the inclusive ten-minute boundary`, async ({ page, data }) => {
     await prepare(data, page); await page.clock.install({ time: new Date('2030-01-01T03:59:59Z') }); await page.clock.pauseAt(new Date('2030-01-01T04:00:00Z'));
-    await addItem(page); await page.clock.fastForward(elapsed); await page.reload();
+    await addItem(page);
+    if (elapsed === 600000) {
+      await expect(cartLines(page)).toHaveCount(1);
+      // Confirm the last modification is saved while the clock is still paused at t0.
+      await page.reload();
+      await expect(cartLines(page)).toHaveCount(1);
+    }
+    await page.clock.fastForward(elapsed); await page.reload();
     await expect(cartLines(page)).toHaveCount(elapsed <= 600000 ? 1 : 0);
   });
 }

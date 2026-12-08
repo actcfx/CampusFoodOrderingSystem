@@ -1,7 +1,7 @@
 // FR-01, FR-02, FR-03, FR-04, FR-08, FR-11, FR-32, NFR-01 | AT-01–AT-03, AT-07, AT-13, AT-16, AT-38.
 // Approved acceptance e9391946a373bd09a6d1de4caa7ea63b2830ac01. UML: role interfaces and Item.image.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { App } from '../src/app';
 import { ItemImage } from '../src/catalog-page';
 
@@ -82,9 +82,11 @@ describe('Approved web role and catalog interfaces', () => {
     fireEvent.click(screen.getByRole('button', { name: '保存選擇', exact: true }));
     expect(screen.getByRole('heading', { name: '測試餐 客製化選項' })).toBeTruthy();
     fireEvent.click(screen.getByLabelText(/配料丙/)); fireEvent.click(screen.getByRole('button', { name: '保存選擇', exact: true }));
-    const section = screen.getByRole('heading', { name: '購物車', exact: true }).closest('section')!;
-    expect(within(section).getByRole('heading', { name: '測試餐', exact: true })).toBeTruthy();
-    expect(within(section).getByText('必選甲')).toBeTruthy();
-    expect(within(section).queryByText('必選乙')).toBeNull();
+    await waitFor(() => {
+      const section = screen.getByRole('heading', { name: '購物車', exact: true }).closest('section')!;
+      expect(within(section).getByRole('heading', { name: '測試餐', exact: true })).toBeTruthy();
+      expect(within(section).getByText('必選甲')).toBeTruthy();
+      expect(within(section).queryByText('必選乙')).toBeNull();
+    });
   });
 });
