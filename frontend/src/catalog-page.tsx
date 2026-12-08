@@ -1,4 +1,4 @@
-// FR-02, FR-06–FR-11, NFR-01 | AT-10–AT-16, AT-32, AT-38, AT-39
+// FR-02, FR-06–FR-11, FR-18, FR-20, NFR-01 | AT-10–AT-16, AT-22, AT-24, AT-32, AT-38, AT-39, AT-50
 // UML: Merchant Back Office, Catalog, Item, Category, OptionGroup and CustomOption.
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
@@ -14,6 +14,8 @@ export interface OptionGroup {
 export interface MenuItem {
   itemId: string;
   merchantId: string;
+  merchantName?: string;
+  fixedDiscount?: number | null;
   name: string;
   basePrice: number;
   image: string | null;
@@ -137,6 +139,12 @@ export function MerchantBackOffice() {
       setEditingCategory(null); form.reset(); await load();
     } catch (error) { setError((error as Error).message); }
   }
+  async function saveDiscount(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const value = new FormData(event.currentTarget).get('discount');
+    if (value === '') { setError('固定減額須為非負整數'); return; }
+    await mutate('/merchant/catalog/fixed-discount', 'PUT', { amount: Number(value) });
+  }
   if (!catalog) return <main><h1>商家後台</h1>{error ? <p role="alert">{error}</p> : <p role="status">載入中</p>}</main>;
   return <main><h1>{catalog.name} 商家後台</h1><a href="/">點餐前台</a>
     {!catalog.active && <p role="status">商家已停用，菜單資料僅供查看</p>}
@@ -156,6 +164,8 @@ export function MerchantBackOffice() {
       <button disabled={!catalog.active} onClick={() => setEditingCategory(category)}>編輯分類</button>
       <button disabled={!catalog.active} onClick={() => mutate(`/merchant/catalog/categories/${category.categoryId}`, 'DELETE')}>刪除分類</button></article>)}
       {catalog.active && <form key={editingCategory?.categoryId ?? 'new-category'} onSubmit={saveCategory}><label>分類名稱<input name="name" defaultValue={editingCategory?.name} required /></label><button>{editingCategory ? '保存分類' : '新增分類'}</button>{editingCategory && <button type="button" onClick={() => setEditingCategory(null)}>取消</button>}</form>}
-    </section><section><h2>固定減額</h2><p>{catalog.fixedDiscount === null ? '未設定' : `NT$${catalog.fixedDiscount}`}</p></section>
+    </section><section><h2>固定減額</h2><p>{catalog.fixedDiscount === null ? '未設定' : `NT$${catalog.fixedDiscount}`}</p>
+      {catalog.active && <form key={catalog.fixedDiscount ?? 'unset'} onSubmit={saveDiscount} noValidate><label>固定減額<input name="discount" type="number" step="any" defaultValue={catalog.fixedDiscount ?? ''} /></label><button>保存固定減額</button></form>}
+    </section>
   </main>;
 }

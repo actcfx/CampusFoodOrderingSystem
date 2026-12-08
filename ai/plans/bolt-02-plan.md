@@ -40,8 +40,8 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 | T3 | critic (TEST) | `spec.md`@`a682b918008786fff13fc0a038acc5fdfa5d58bc`、`acceptance.md` 草稿（blob `5d9497796e59593f3e4504617cf8c31a3f554454`） | findings | T2 | 報告完成 | done | — |
 | T4 | tester (CASES)、critic (TEST) | T3 findings、原 T4 草稿（blob `15fa4769e1440c8e49f2993925d8b356c9d04df6`）、CR-005 核准的 `spec.md`@`880ab496866d7665ec088ff687672da47d5dbea9` | `acceptance.md` 修訂（blob `0614afc3d2f997949c2d820755b59079f483e8bc`）與限定範圍審查 | T3、CR-005 規格核准 | 每個 finding 都有處置 | done | G6 |
 | T5 | implementer（第 1 輪） | 上表版本的 `spec.md`、`uml/`、架構雛形及 `acceptance.md` | `frontend/src/`、`backend/src/`、`backend/prisma/`、`backend/.env.example` | G6 | 本輪需求完成 | done | 等待人工指示後開始第 2 輪 |
-| T6 | implementer（第 2 輪） | 同上 | 程式 | T5 | 本輪需求完成 | todo | — |
-| T7 | implementer（第 3 輪） | 同上 | 程式 | T6 | 本輪需求完成 | todo | — |
+| T6 | implementer（第 2 輪） | 上表版本的 `spec.md`、`uml/` 及 `acceptance.md`；第 1 輪程式與測試@`b897b7251d1de1c201762d00371c8a075e8a1dbd` | `frontend/src/`、`backend/src/`、`backend/prisma/`、`backend/.env.example` | G6、T5 | 本輪需求完成 | done | 等待人工指示後開始第 3 輪 |
+| T7 | implementer（第 3 輪） | 上表版本的 `spec.md`、`uml/` 及 `acceptance.md`；第 2 輪工作目錄程式（基於 `b897b7251d1de1c201762d00371c8a075e8a1dbd`） | `frontend/src/`、`backend/src/`、`backend/prisma/`、`backend/.env.example` | G6、T6 | 本輪需求完成 | doing | 等待人工指示後開始 T9 |
 | T8 | tester (TESTS) | 上表版本的 `spec.md`、`acceptance.md` | `backend/test/`、`frontend/test/`、`e2e/` | G6 | 每個 AUTO 的 AT 都有測試 | done | — |
 | T9 | 人類 | 程式與測試@<hash> | 測試結果 | T7、T8 | 全部測試通過，或失敗項目已列出 | todo | — |
 | T10 | critic (CODE) | spec、uml、`acceptance.md`、程式與測試@<hash> | findings | T9 | 報告完成 | todo | — |
@@ -61,7 +61,11 @@ T5 無需新增套件。人工可為後端加入選用 npm script `"db:seed": "n
 
 AT-03 瀏覽器測試發現未登入訪客開啟管理後台時，空的工作階段回應使登入頁無法顯示。T5 修正工作階段回應為有效 JSON，AT-03 瀏覽器重測通過。
 
-T8 已為 50 個 AUTO 案例及 SC-01 至 SC-08 建立自動化測試，無需新增套件或 npm script。第 1 輪驗證通過後端 23 項（含 AT-39 的 4 項）、前端 10 項及 Playwright 6 項。Playwright 共收集 56 項；後續輪次的測試及完整測試執行留待 T9。第 2 輪須等候人工指示。
+T8 已為 50 個 AUTO 案例及 SC-01 至 SC-08 建立自動化測試，無需新增套件或 npm script。第 1 輪驗證通過後端 23 項（含 AT-39 的 4 項）、前端 10 項及 Playwright 6 項。Playwright 共收集 56 項；完整測試執行留待 T9。人工已指示開始第 2 輪，沿用 T8 交付的測試。
+
+T6 已交付 FR-03 至 FR-05、FR-12 至 FR-15、FR-18 至 FR-21 的第 2 輪實作，包含商家與菜單排序、搜尋與篩選、購物車明細操作與分頁保存、固定減額及購物車金額。無需新增套件或 npm script。FR-13 的商家子訂單備註顯示、FR-21 的訂單結果及查詢金額顯示，須待第 3 輪訂單功能整合。
+
+第 2 輪前後端建置皆通過，後端限定測試 26/26、Vitest 9/10、Playwright 限定測試 16/17（未納入 AT-40）。AT-16 的 Vitest 斷言未等候非同步儲存，AT-41 的重新整理有時早於儲存完成，AT-40 的編輯輔助函式固定比對另一品項的名稱。另以獨立瀏覽器檢查確認逾時邊界、儲存期間逾時、即時庫存、手動模式數量、選項更換、5 MiB 圖片品項與減額計算。既有測試檔案保留，完整測試執行留待 T9。第 3 輪等候人工指示。
 
 ## 平行執行
 

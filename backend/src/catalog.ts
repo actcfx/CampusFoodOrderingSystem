@@ -1,4 +1,4 @@
-// FR-02, FR-06–FR-11 | AT-10–AT-16, AT-32, AT-33, AT-39
+// FR-02–FR-11, FR-18, FR-20 | AT-06–AT-16, AT-22, AT-24, AT-32, AT-33, AT-39, AT-42, AT-50
 // UML: Merchant, Category, Item, OptionGroup, CustomOption; UC_Catalog, sequence-catalog.
 import {
   BadRequestException, Body, Controller, Delete, ForbiddenException, Get, Injectable,
@@ -10,7 +10,7 @@ import { PrismaService } from './database';
 
 type SortDirection = 'asc' | 'desc';
 interface MenuQuery { keyword?: string; priceSort?: SortDirection; categoryId?: string }
-interface CatalogSearch extends MenuQuery { minimumPrice?: number; maximumPrice?: number }
+interface CatalogSearch extends MenuQuery { minimumPrice?: string | number; maximumPrice?: string | number }
 interface OptionDetails { optionId?: string; name: string; surcharge: number }
 interface OptionGroupDetails {
   optionGroupId?: string;
@@ -72,25 +72,72 @@ function itemView(item: StoredItem) {
   };
 }
 
+function compareNames(left: string, right: string): number {
+  const leftPoints = Array.from(left, character => character.codePointAt(0)!);
+  const rightPoints = Array.from(right, character => character.codePointAt(0)!);
+  for (let index = 0; index < Math.min(leftPoints.length, rightPoints.length); index++) {
+    if (leftPoints[index] !== rightPoints[index]) return leftPoints[index] - rightPoints[index];
+  }
+  return leftPoints.length - rightPoints.length;
+}
+
+function keywordMatches(name: string, keyword: string) {
+  return name.replace(/[A-Z]/g, character => character.toLowerCase()).includes(keyword);
+}
+
+function normalizedKeyword(keyword = '') {
+  return keyword.trim().replace(/[A-Z]/g, character => character.toLowerCase());
+}
+
+function sortItems(items: StoredItem[], direction?: SortDirection) {
+  return items.sort((left, right) => {
+    if (direction === 'asc' || direction === 'desc') {
+      return (left.basePrice - right.basePrice) * (direction === 'desc' ? -1 : 1);
+    }
+    if (!left.category && right.category) return 1;
+    if (left.category && !right.category) return -1;
+    return compareNames(left.category?.name ?? '', right.category?.name ?? '') || compareNames(left.name, right.name);
+  });
+}
+
 @Injectable()
 export class CatalogService {
   constructor(private readonly prisma: PrismaService) {}
 
-  // FR-06, FR-08, FR-10: expose persisted listing/image/sellable state to the web client.
-  async findMerchants(_nameSort?: SortDirection) {
+  async findMerchants(nameSort?: SortDirection) {
     const merchants = await this.prisma.merchant.findMany({ where: { active: true }, include: { items: { where: { listed: true }, select: { id: true } } } });
-    return merchants.map((merchant) => ({ merchantId: merchant.id, name: merchant.name, hasListedItems: merchant.items.length > 0 }));
+    return merchants.map((merchant) => ({ merchantId: merchant.id, name: merchant.name, hasListedItems: merchant.items.length > 0 }))
+      .sort((left, right) => Number(right.hasListedItems) - Number(left.hasListedItems)
+        || compareNames(left.name, right.name) * (nameSort === 'desc' ? -1 : 1));
   }
 
-  async findMenu(merchantId: string, _query: MenuQuery) {
+  async findMenu(merchantId: string, query: MenuQuery) {
     const merchant = await this.prisma.merchant.findUnique({ where: { id: merchantId } });
     if (!merchant?.active) return [];
-    return (await this.prisma.item.findMany({ where: { merchantId, listed: true }, include: itemRelations })).map(itemView);
+    const keyword = normalizedKeyword(query.keyword);
+    const items = await this.prisma.item.findMany({ where: { merchantId, listed: true }, include: itemRelations });
+    return sortItems(items.filter(item => (!query.categoryId || item.categoryId === query.categoryId
+      || (query.categoryId === 'uncategorized' && item.categoryId === null))
+      && (keywordMatches(merchant.name, keyword) || keywordMatches(item.name, keyword))), query.priceSort)
+      .map(item => ({ ...itemView(item), merchantName: merchant.name, fixedDiscount: merchant.fixedDiscount }));
   }
 
-  search(_query: CatalogSearch) {
-    // FR-05 is scheduled for round 2.
-    return { merchants: [], items: [] };
+  async search(query: CatalogSearch) {
+    const keyword = normalizedKeyword(query.keyword);
+    const merchants = await this.findMerchants();
+    const minimum = query.minimumPrice === undefined || query.minimumPrice === '' ? 0 : Number(query.minimumPrice);
+    const maximum = query.maximumPrice === undefined || query.maximumPrice === '' ? Number.MAX_SAFE_INTEGER : Number(query.maximumPrice);
+    nonnegativeInteger(minimum, '金額下限');
+    nonnegativeInteger(maximum, '金額上限');
+    if (minimum > maximum) throw new BadRequestException('金額下限不可大於上限');
+    const names = new Map(merchants.map(merchant => [merchant.merchantId, merchant.name]));
+    const items = await this.prisma.item.findMany({ where: { listed: true, merchant: { active: true }, basePrice: { gte: minimum, lte: maximum } }, include: itemRelations });
+    return {
+      merchants: merchants.filter(merchant => keywordMatches(merchant.name, keyword)),
+      items: sortItems(items.filter(item => keywordMatches(item.name, keyword)
+        || keywordMatches(names.get(item.merchantId) ?? '', keyword)), query.priceSort)
+        .map(item => ({ ...itemView(item), merchantName: names.get(item.merchantId) })),
+    };
   }
 
   async findOwnCatalog(merchantId: string) {
@@ -245,10 +292,13 @@ export class CatalogService {
     });
   }
 
-  async saveFixedDiscount(merchantId: string, _amount: number) {
-    // FR-20 setting is scheduled for round 2. Enforce FR-02 read-only access now.
-    await this.prisma.$transaction((transaction) => this.activeMerchant(transaction, merchantId));
-    throw new BadRequestException('固定減額設定將於下一輪提供');
+  async saveFixedDiscount(merchantId: string, amount: number) {
+    nonnegativeInteger(amount, '固定減額');
+    return this.prisma.$transaction(async transaction => {
+      await this.activeMerchant(transaction, merchantId);
+      await transaction.merchant.update({ where: { id: merchantId }, data: { fixedDiscount: amount } });
+      return { merchantId, fixedDiscount: amount };
+    });
   }
 
   async validateSelection(itemId: string, selectedOptionIds: string[]) {
@@ -264,6 +314,13 @@ export class CatalogService {
       if (count < group.minimumSelections || count > group.maximumSelections) throw new BadRequestException('所選選項不符合群組的最少及最多可選數');
     }
     return item;
+  }
+
+  async cartItem(itemId: string, selectedOptionIds: string[]) {
+    const item = await this.validateSelection(itemId, selectedOptionIds);
+    const merchant = await this.prisma.merchant.findUniqueOrThrow({ where: { id: item.merchantId } });
+    if (!merchant.active || !itemView(item).sellable) throw new BadRequestException('品項目前不可選購');
+    return { ...itemView(item), merchantName: merchant.name, fixedDiscount: merchant.fixedDiscount };
   }
 }
 
