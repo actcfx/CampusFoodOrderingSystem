@@ -7,12 +7,12 @@ import {
 import { Prisma } from '@prisma/client';
 import { AccountsService, requiredText, SessionRequest } from './accounts';
 import { PrismaService } from './database';
-import { Amount, amountValue, compareAmounts, exactAmount, readAmount, storeAmount } from './amounts';
+import { compareAmounts, exactAmount } from './amounts';
 
 type SortDirection = 'asc' | 'desc';
 interface MenuQuery { keyword?: string; priceSort?: SortDirection; categoryId?: string }
 interface CatalogSearch extends MenuQuery { minimumPrice?: string | number; maximumPrice?: string | number }
-interface OptionDetails { optionId?: string; name: string; surcharge: Amount }
+interface OptionDetails { optionId?: string; name: string; surcharge: string }
 interface OptionGroupDetails {
   optionGroupId?: string;
   minimumSelections: number;
@@ -22,7 +22,7 @@ interface OptionGroupDetails {
 interface ItemImageUpload { mediaType: 'image/jpeg' | 'image/png'; base64Data: string }
 interface ItemDetails {
   name: string;
-  basePrice: Amount;
+  basePrice: string;
   inventoryMode: 'QUANTITY' | 'MANUAL_SOLD_OUT';
   stockQuantity?: number;
   stockQuantityUnchanged?: boolean;
@@ -79,17 +79,15 @@ function imageData(upload: ItemImageUpload | null | undefined): string | null | 
 }
 
 function itemView(item: StoredItem) {
-  const { basePriceExact, ...details } = item;
   return {
-    ...details,
-    basePrice: readAmount(item.basePrice, basePriceExact),
+    ...item,
     itemId: item.id,
     categoryId: item.categoryId,
     category: item.category?.name ?? null,
     sellable: item.listed && (item.inventoryMode === 'QUANTITY' ? (item.stockQuantity ?? 0) > 0 : item.manuallySoldOut === false),
     optionGroups: item.optionGroups.map((group) => ({
       ...group, optionGroupId: group.id,
-      options: group.options.map(({ surchargeExact, ...option }) => ({ ...option, surcharge: readAmount(option.surcharge, surchargeExact), optionId: option.id })),
+      options: group.options.map(option => ({ ...option, optionId: option.id })),
     })),
   };
 }
@@ -114,7 +112,7 @@ function normalizedKeyword(keyword = '') {
 function sortItems(items: StoredItem[], direction?: SortDirection) {
   return items.sort((left, right) => {
     if (direction === 'asc' || direction === 'desc') {
-      return compareAmounts(readAmount(left.basePrice, left.basePriceExact), readAmount(right.basePrice, right.basePriceExact)) * (direction === 'desc' ? -1 : 1);
+      return compareAmounts(left.basePrice, right.basePrice) * (direction === 'desc' ? -1 : 1);
     }
     if (!left.category && right.category) return 1;
     if (left.category && !right.category) return -1;
@@ -142,7 +140,7 @@ export class CatalogService {
       || (query.categoryId === 'uncategorized' && item.categoryId === null))
       && (keywordMatches(merchant.name, keyword) || keywordMatches(item.name, keyword))), query.priceSort)
       .map(item => ({ ...itemView(item), merchantName: merchant.name,
-        fixedDiscount: merchant.fixedDiscount === null ? null : readAmount(merchant.fixedDiscount, merchant.fixedDiscountExact) }));
+        fixedDiscount: merchant.fixedDiscount }));
   }
 
   async search(query: CatalogSearch) {
@@ -156,7 +154,7 @@ export class CatalogService {
     return {
       merchants: merchants.filter(merchant => keywordMatches(merchant.name, keyword)),
       items: sortItems(items.filter(item => {
-        const price = exactAmount(readAmount(item.basePrice, item.basePriceExact));
+        const price = item.basePrice;
         return price >= minimum && (maximum === null || price <= maximum)
           && (keywordMatches(item.name, keyword) || keywordMatches(names.get(item.merchantId) ?? '', keyword));
       }), query.priceSort)
@@ -172,7 +170,7 @@ export class CatalogService {
     if (!merchant) throw new NotFoundException('商家不存在');
     return {
       merchantId, name: merchant.name, active: merchant.active,
-      fixedDiscount: merchant.fixedDiscount === null ? null : readAmount(merchant.fixedDiscount, merchant.fixedDiscountExact),
+      fixedDiscount: merchant.fixedDiscount,
       categories: merchant.categories.map((category) => ({ ...category, categoryId: category.id })),
       items: merchant.items.map(itemView),
     };
@@ -244,9 +242,8 @@ export class CatalogService {
           }
         }
       }
-      const price = storeAmount(details.basePrice);
       const data = {
-        name: details.name, basePrice: price.legacy, basePriceExact: price.exact, categoryId: details.categoryId ?? null, image,
+        name: details.name, basePrice: exactAmount(details.basePrice), categoryId: details.categoryId ?? null, image,
         inventoryMode: details.inventoryMode,
         stockQuantity: details.inventoryMode === 'QUANTITY'
           ? existing?.inventoryMode === 'QUANTITY' && details.stockQuantityUnchanged === true ? undefined : details.stockQuantity
@@ -264,8 +261,7 @@ export class CatalogService {
           : await transaction.optionGroup.create({ data: { ...groupData, itemId: item.id } });
         await transaction.customOption.deleteMany({ where: { optionGroupId: savedGroup.id, id: { notIn: group.options.flatMap((option) => option.optionId ? [option.optionId] : []) } } });
         for (const option of group.options) {
-          const surcharge = storeAmount(option.surcharge);
-          const optionData = { name: option.name, surcharge: surcharge.legacy, surchargeExact: surcharge.exact };
+          const optionData = { name: option.name, surcharge: exactAmount(option.surcharge) };
           if (option.optionId) await transaction.customOption.update({ where: { id: option.optionId }, data: optionData });
           else await transaction.customOption.create({ data: { ...optionData, optionGroupId: savedGroup.id } });
         }
@@ -321,13 +317,12 @@ export class CatalogService {
     });
   }
 
-  async saveFixedDiscount(merchantId: string, amount: Amount) {
+  async saveFixedDiscount(merchantId: string, amount: string) {
     const exact = exactAmount(amount, '固定減額');
-    const discount = storeAmount(amountValue(exact));
     return this.prisma.$transaction(async transaction => {
       await this.activeMerchant(transaction, merchantId);
-      await transaction.merchant.update({ where: { id: merchantId }, data: { fixedDiscount: discount.legacy, fixedDiscountExact: discount.exact } });
-      return { merchantId, fixedDiscount: amountValue(exact) };
+      await transaction.merchant.update({ where: { id: merchantId }, data: { fixedDiscount: exact } });
+      return { merchantId, fixedDiscount: exact };
     });
   }
 
@@ -343,7 +338,7 @@ export class CatalogService {
     const merchant = await this.prisma.merchant.findUniqueOrThrow({ where: { id: item.merchantId } });
     if (!merchant.active || !itemView(item).sellable) throw new BadRequestException('品項目前不可選購');
     return { ...itemView(item), merchantName: merchant.name,
-      fixedDiscount: merchant.fixedDiscount === null ? null : readAmount(merchant.fixedDiscount, merchant.fixedDiscountExact) };
+      fixedDiscount: merchant.fixedDiscount };
   }
 }
 
@@ -379,5 +374,5 @@ export class MerchantCatalogController {
   @Delete('categories/:categoryId')
   deleteCategory(@Req() request: SessionRequest, @Param('categoryId') categoryId: string) { return this.catalog.deleteCategory(this.merchant(request), categoryId); }
   @Put('fixed-discount')
-  setFixedDiscount(@Req() request: SessionRequest, @Body('amount') amount: Amount) { return this.catalog.saveFixedDiscount(this.merchant(request), amount); }
+  setFixedDiscount(@Req() request: SessionRequest, @Body('amount') amount: string) { return this.catalog.saveFixedDiscount(this.merchant(request), amount); }
 }

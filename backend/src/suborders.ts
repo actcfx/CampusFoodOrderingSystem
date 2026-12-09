@@ -5,7 +5,7 @@ import { BadRequestException, Body, Controller, Get, Injectable, NotFoundExcepti
 import { Prisma, SuborderStatus } from '@prisma/client';
 import { AccountsService, SessionRequest } from './accounts';
 import { PrismaService } from './database';
-import { Amount, addAmounts, multiplyAmount, readAmount } from './amounts';
+import { Amount, addAmounts, multiplyAmount } from './amounts';
 
 type AggregateStatus = 'SUBMITTED' | 'IN_PREPARATION' | 'COMPLETE' | 'PICKED_UP' | 'REJECTED';
 type SuborderStatusGroups = Partial<Record<SuborderStatus, string[]>>;
@@ -29,14 +29,14 @@ function visibleSuborder(suborder: StoredSuborder) {
     suborderId: suborder.suborderId,
     merchant: { merchantId: suborder.merchantId, name: suborder.merchant.name },
     status: suborder.status, pickupTime: suborder.pickupTime.toISOString(),
-    discount: readAmount(suborder.discount, suborder.discountExact), total: readAmount(suborder.total, suborder.totalExact),
+    discount: suborder.discount, total: suborder.total,
     lines: suborder.lines.map(line => {
-      const price = readAmount(line.basePriceSnapshot, line.basePriceSnapshotExact);
-      const surcharge = line.selectedOptions.reduce<Amount>((sum, option) => addAmounts(sum, readAmount(option.surchargeSnapshot, option.surchargeSnapshotExact)), 0);
+      const price = line.basePriceSnapshot;
+      const surcharge = line.selectedOptions.reduce<Amount>((sum, option) => addAmounts(sum, option.surchargeSnapshot), 0n);
       return {
         itemNameSnapshot: line.itemNameSnapshot, basePriceSnapshot: price,
         quantity: line.quantity, note: line.note,
-        selectedOptions: line.selectedOptions.map(option => ({ optionNameSnapshot: option.optionNameSnapshot, surchargeSnapshot: readAmount(option.surchargeSnapshot, option.surchargeSnapshotExact) })),
+        selectedOptions: line.selectedOptions.map(option => ({ optionNameSnapshot: option.optionNameSnapshot, surchargeSnapshot: option.surchargeSnapshot })),
         addOnAmount: multiplyAmount(surcharge, line.quantity), subtotal: multiplyAmount(addAmounts(price, surcharge), line.quantity),
       };
     }),
@@ -88,7 +88,7 @@ export class SuborderService {
     if (!order) throw new NotFoundException('找不到本人訂單');
     return {
       orderId: order.orderId, suborders: order.suborders.map(visibleSuborder), suborderIdsByStatus: groupSuborders(order.suborders),
-      total: readAmount(order.total, order.totalExact), aggregateStatus: aggregateOrderStatus(order.suborders.map(suborder => suborder.status)),
+      total: order.total, aggregateStatus: aggregateOrderStatus(order.suborders.map(suborder => suborder.status)),
     };
   }
 

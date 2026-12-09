@@ -69,7 +69,7 @@ export function saveLine(lines: CartLine[], line: CartLine, editingId?: string):
 
 export function lineAmounts(line: CartLine) {
   const surcharge = line.item.optionGroups.flatMap(group => group.options)
-    .filter(option => line.selectedOptionIds.includes(option.optionId!)).reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0);
+    .filter(option => line.selectedOptionIds.includes(option.optionId!)).reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), '0');
   return { baseUnitPrice: line.item.basePrice, addOnAmount: multiplyAmount(surcharge, line.quantity), subtotal: multiplyAmount(addAmounts(line.item.basePrice, surcharge), line.quantity) };
 }
 
@@ -77,9 +77,9 @@ export function merchantAmounts(lines: CartLine[]) {
   const merchants = [...new Set(lines.map(line => line.item.merchantId))];
   return merchants.map(merchantId => {
     const ownLines = lines.filter(line => line.item.merchantId === merchantId);
-    const subtotal = ownLines.reduce<Amount>((sum, line) => addAmounts(sum, lineAmounts(line).subtotal), 0);
+    const subtotal = ownLines.reduce<Amount>((sum, line) => addAmounts(sum, lineAmounts(line).subtotal), '0');
     const discount = ownLines[0].item.fixedDiscount;
-    const effectiveDiscount = discount !== undefined && discount !== null && compareAmounts(discount, subtotal) <= 0 ? discount : 0;
+    const effectiveDiscount = discount !== undefined && discount !== null && compareAmounts(discount, subtotal) <= 0 ? discount : '0';
     return { merchantId, name: ownLines[0].item.merchantName ?? '商家', lines: ownLines, subtotal, effectiveDiscount, total: discountedAmount(subtotal, effectiveDiscount) };
   });
 }

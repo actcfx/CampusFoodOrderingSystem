@@ -31,7 +31,7 @@ function confirmedAmounts(lines: CartLine[]): Amounts {
         .map(option => ({ optionId: option.optionId!, surcharge: option.surcharge })),
     })),
   }));
-  return { merchantAmounts: merchants, orderTotal: merchants.reduce<Amount>((sum, merchant) => addAmounts(sum, merchant.total), 0) };
+  return { merchantAmounts: merchants, orderTotal: merchants.reduce<Amount>((sum, merchant) => addAmounts(sum, merchant.total), '0') };
 }
 
 export function CheckoutControls({ lines, editing, onUpdate, onSubmittingChange }: {

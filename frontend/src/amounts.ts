@@ -1,15 +1,15 @@
 // FR-07, FR-11, FR-18–FR-21, FR-23 | AT-12, AT-16, AT-22–AT-24, AT-27, AT-43, AT-48, AT-50
 // UML: Item, CustomOption, Merchant, CartLine and student amount confirmation.
-export type Amount = number | string;
+export type Amount = string;
 
 export function amountValue(value: bigint): Amount {
-  return value <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(value) : value.toString();
+  return value.toString();
 }
 
 export function amountInput(value: string): Amount {
   if (/^\d+$/.test(value)) return amountValue(BigInt(value));
   const numeric = value.trim() === '' ? NaN : Number(value);
-  return Number.isSafeInteger(numeric) && numeric >= 0 ? numeric : value;
+  return Number.isSafeInteger(numeric) && numeric >= 0 ? BigInt(numeric).toString() : value;
 }
 
 export function addAmounts(...values: Amount[]): Amount {

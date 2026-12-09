@@ -9,7 +9,7 @@ import { AccountsService, SessionRequest } from './accounts';
 import { CatalogService, validateItemOptions } from './catalog';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from './database';
-import { Amount, addAmounts, compareAmounts, discountedAmount, exactAmount, multiplyAmount, readAmount, storeAmount } from './amounts';
+import { Amount, addAmounts, amountJson, compareAmounts, discountedAmount, exactAmount, multiplyAmount, sameAmount } from './amounts';
 
 interface CartLineSelection {
   quantity: number;
@@ -27,23 +27,23 @@ export interface Cart {
   lines: CartLine[];
 }
 
-interface LineAmount {
-  baseUnitPrice: Amount;
-  addOnAmount: Amount;
-  subtotal: Amount;
-  selectedOptions?: { optionId: string; surcharge: Amount }[];
+interface LineAmount<T = Amount> {
+  baseUnitPrice: T;
+  addOnAmount: T;
+  subtotal: T;
+  selectedOptions?: { optionId: string; surcharge: T }[];
 }
 
-interface AmountBreakdown {
+interface AmountBreakdown<T = Amount> {
   merchantAmounts: {
     merchantId: string;
-    fixedDiscount?: Amount | null;
-    lines: ({ cartLineId: string } & LineAmount)[];
-    subtotal: Amount;
-    effectiveDiscount: Amount;
-    total: Amount;
+    fixedDiscount?: T | null;
+    lines: ({ cartLineId: string } & LineAmount<T>)[];
+    subtotal: T;
+    effectiveDiscount: T;
+    total: T;
   }[];
-  orderTotal: Amount;
+  orderTotal: T;
 }
 
 interface CartContents extends Cart {
@@ -53,11 +53,11 @@ interface CartContents extends Cart {
 interface SubmitOrder extends Cart {
   confirmationId: string;
   pickupTimes: { merchantId: string; pickupTime: string }[];
-  confirmedAmounts: AmountBreakdown;
+  confirmedAmounts: AmountBreakdown<string>;
 }
 
 type SubmissionFailure = { outcome: 'failed'; reason: string };
-type AmountChange = { outcome: 'requires_confirmation'; amounts: AmountBreakdown };
+type AmountChange = { outcome: 'requires_confirmation'; amounts: AmountBreakdown<string> };
 
 type FirstSubmissionResult = { outcome: 'submitted'; orderId: string } | SubmissionFailure;
 type SubmissionResult = FirstSubmissionResult | AmountChange;
@@ -102,10 +102,10 @@ export class CartService {
         throw new BadRequestException('數量超過可用庫存');
       }
       const surcharge = item.optionGroups.flatMap(group => group.options)
-        .filter(option => line.selectedOptionIds.includes(option.optionId)).reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0);
+        .filter(option => line.selectedOptionIds.includes(option.optionId)).reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0n);
       let merchant = merchantAmounts.find(value => value.merchantId === item.merchantId);
       if (!merchant) {
-        merchant = { merchantId: item.merchantId, fixedDiscount: item.fixedDiscount, lines: [], subtotal: 0, effectiveDiscount: 0, total: 0 };
+        merchant = { merchantId: item.merchantId, fixedDiscount: item.fixedDiscount, lines: [], subtotal: 0n, effectiveDiscount: 0n, total: 0n };
         merchantAmounts.push(merchant);
       }
       const subtotal = multiplyAmount(addAmounts(item.basePrice, surcharge), line.quantity);
@@ -114,10 +114,10 @@ export class CartService {
           .map(option => ({ optionId: option.optionId, surcharge: option.surcharge })),
       });
       merchant.subtotal = addAmounts(merchant.subtotal, subtotal);
-      merchant.effectiveDiscount = item.fixedDiscount !== null && compareAmounts(item.fixedDiscount, merchant.subtotal) <= 0 ? item.fixedDiscount : 0;
+      merchant.effectiveDiscount = item.fixedDiscount !== null && compareAmounts(item.fixedDiscount, merchant.subtotal) <= 0 ? item.fixedDiscount : 0n;
       merchant.total = discountedAmount(merchant.subtotal, merchant.effectiveDiscount);
     }
-    return { lines, amounts: { merchantAmounts, orderTotal: merchantAmounts.reduce<Amount>((sum, merchant) => addAmounts(sum, merchant.total), 0) } };
+    return { lines, amounts: { merchantAmounts, orderTotal: merchantAmounts.reduce<Amount>((sum, merchant) => addAmounts(sum, merchant.total), 0n) } };
   }
 
   private validateLine(line: CartLineSelection) {
@@ -217,7 +217,7 @@ export class OrderSubmissionService {
       || confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
     const requestHash = createHash('sha256').update(JSON.stringify({
       lines: confirmation.lines, pickupTimes: confirmation.pickupTimes, confirmedAmounts: confirmation.confirmedAmounts,
-    })).digest('hex');
+    }, amountJson)).digest('hex');
     const where = { studentAccountId_confirmationId: { studentAccountId, confirmationId: confirmation.confirmationId } };
     const previous = await this.prisma.orderConfirmation.findUnique({ where });
     if (previous) return previous.requestHash === requestHash
@@ -229,7 +229,7 @@ export class OrderSubmissionService {
           studentAccountId, confirmationId: confirmation.confirmationId, requestHash, result: '',
         } });
         const result = await this.createOrder(transaction, studentAccountId, confirmation);
-        await transaction.orderConfirmation.update({ where, data: { result: JSON.stringify(result) } });
+        await transaction.orderConfirmation.update({ where, data: { result: JSON.stringify(result, amountJson) } });
         return result;
       }, { maxWait: 10000, timeout: 10000 });
     } catch (error) {
@@ -275,7 +275,7 @@ export class OrderSubmissionService {
       include: { merchant: true, optionGroups: { include: { options: true } } } });
     const itemById = new Map(items.map(item => [item.id, item]));
     const stock = new Map<string, number>();
-    const amounts: AmountBreakdown = { merchantAmounts: [], orderTotal: 0 };
+    const amounts: AmountBreakdown = { merchantAmounts: [], orderTotal: 0n };
     for (const line of lines) {
       const item = itemById.get(line.itemId);
       if (!item) return fail('品項已永久刪除');
@@ -287,16 +287,16 @@ export class OrderSubmissionService {
       if (item.inventoryMode === 'QUANTITY') stock.set(item.id, (stock.get(item.id) ?? 0) + line.quantity);
       const selectedOptions = item.optionGroups.flatMap(group => group.options)
         .filter(option => line.selectedOptionIds.includes(option.id))
-        .map(option => ({ optionId: option.id, surcharge: readAmount(option.surcharge, option.surchargeExact) })).sort((a, b) => a.optionId.localeCompare(b.optionId));
-      const surcharge = selectedOptions.reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0);
+        .map(option => ({ optionId: option.id, surcharge: option.surcharge })).sort((a, b) => a.optionId.localeCompare(b.optionId));
+      const surcharge = selectedOptions.reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0n);
       let merchant = amounts.merchantAmounts.find(value => value.merchantId === item.merchantId);
       if (!merchant) {
         merchant = { merchantId: item.merchantId,
-          fixedDiscount: item.merchant.fixedDiscount === null ? null : readAmount(item.merchant.fixedDiscount, item.merchant.fixedDiscountExact),
-          lines: [], subtotal: 0, effectiveDiscount: 0, total: 0 };
+          fixedDiscount: item.merchant.fixedDiscount,
+          lines: [], subtotal: 0n, effectiveDiscount: 0n, total: 0n };
         amounts.merchantAmounts.push(merchant);
       }
-      const basePrice = readAmount(item.basePrice, item.basePriceExact);
+      const basePrice = item.basePrice;
       const subtotal = multiplyAmount(addAmounts(basePrice, surcharge), line.quantity);
       merchant.lines.push({ cartLineId: line.cartLineId, baseUnitPrice: basePrice, selectedOptions, addOnAmount: multiplyAmount(surcharge, line.quantity), subtotal });
       merchant.subtotal = addAmounts(merchant.subtotal, subtotal);
@@ -312,54 +312,53 @@ export class OrderSubmissionService {
       if (!pickup) return fail('每家商家的取餐時間須為台北時區當日且仍在未來');
       pickupTimes.set(merchant.merchantId, pickup);
       const discount = merchant.fixedDiscount;
-      merchant.effectiveDiscount = discount !== null && discount !== undefined && compareAmounts(discount, merchant.subtotal) <= 0 ? discount : 0;
+      merchant.effectiveDiscount = discount !== null && discount !== undefined && compareAmounts(discount, merchant.subtotal) <= 0 ? discount : 0n;
       merchant.total = discountedAmount(merchant.subtotal, merchant.effectiveDiscount);
       amounts.orderTotal = addAmounts(amounts.orderTotal, merchant.total);
     }
     // Compare every selected price and the configured discount, even if the final total is unchanged.
     const confirmed = confirmation.confirmedAmounts;
-    const unchanged = confirmed && confirmed.orderTotal === amounts.orderTotal
+    const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
       && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
       && amounts.merchantAmounts.every(merchant => {
         const old = confirmed.merchantAmounts.find(value => value.merchantId === merchant.merchantId);
-        return old && old.fixedDiscount === merchant.fixedDiscount && old.subtotal === merchant.subtotal
-          && old.effectiveDiscount === merchant.effectiveDiscount && old.total === merchant.total
+        return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+          && sameAmount(old.subtotal, merchant.subtotal)
+          && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
           && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
           && merchant.lines.every(line => {
             const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
-            return oldLine && oldLine.baseUnitPrice === line.baseUnitPrice && oldLine.addOnAmount === line.addOnAmount
-              && oldLine.subtotal === line.subtotal && Array.isArray(oldLine.selectedOptions)
+            return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+              && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
               && oldLine.selectedOptions.length === line.selectedOptions!.length
-              && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && value.surcharge === option.surcharge));
+              && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
           });
       });
-    if (!unchanged) return { outcome: 'requires_confirmation', amounts };
+    if (!unchanged) {
+      const confirmedAmounts: AmountBreakdown<string> = JSON.parse(JSON.stringify(amounts, amountJson));
+      return { outcome: 'requires_confirmation', amounts: confirmedAmounts };
+    }
     for (const [itemId, quantity] of stock) {
       const deducted = await transaction.item.updateMany({ where: {
         id: itemId, inventoryMode: 'QUANTITY', listed: true, merchant: { active: true }, stockQuantity: { gte: quantity },
       }, data: { stockQuantity: { decrement: quantity } } });
       if (deducted.count !== 1) throw new BadRequestException('庫存不足，請調整購物車後重新確認');
     }
-    const orderTotal = storeAmount(amounts.orderTotal);
     const order = await transaction.order.create({ data: {
-      studentAccountId, total: orderTotal.legacy, totalExact: orderTotal.exact,
+      studentAccountId, total: amounts.orderTotal,
       suborders: { create: amounts.merchantAmounts.map(merchant => {
-        const discount = storeAmount(merchant.effectiveDiscount);
-        const total = storeAmount(merchant.total);
         return {
           merchantId: merchant.merchantId, pickupTime: pickupTimes.get(merchant.merchantId)!,
-          discount: discount.legacy, discountExact: discount.exact, total: total.legacy, totalExact: total.exact,
+          discount: merchant.effectiveDiscount, total: merchant.total,
           lines: { create: lines.filter(line => itemById.get(line.itemId)!.merchantId === merchant.merchantId).map(line => {
             const item = itemById.get(line.itemId)!;
-            const price = storeAmount(readAmount(item.basePrice, item.basePriceExact));
             return { itemId: item.id, itemNameSnapshot: item.name,
-              basePriceSnapshot: price.legacy, basePriceSnapshotExact: price.exact,
+              basePriceSnapshot: item.basePrice,
               quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: item.inventoryMode === 'QUANTITY' ? line.quantity : 0,
               selectedOptions: { create: item.optionGroups.flatMap(group => group.options)
                 .filter(option => line.selectedOptionIds.includes(option.id))
                 .map(option => {
-                  const surcharge = storeAmount(readAmount(option.surcharge, option.surchargeExact));
-                  return { optionNameSnapshot: option.name, surchargeSnapshot: surcharge.legacy, surchargeSnapshotExact: surcharge.exact };
+                  return { optionNameSnapshot: option.name, surchargeSnapshot: option.surcharge };
                 }) },
             };
           }) },

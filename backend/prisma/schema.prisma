@@ -42,9 +42,7 @@ model Merchant {
   name          String            @unique
   description   String            @default("")
   active        Boolean
-  fixedDiscount Int?
-  // FR-18–FR-21: canonical decimal text for amounts beyond the legacy Int range.
-  fixedDiscountExact String?
+  fixedDiscount BigInt?
   accounts      MerchantAccount[]
   categories    Category[]
   items         Item[]
@@ -67,8 +65,7 @@ enum InventoryMode {
 model Item {
   id              String        @id @default(cuid())
   name            String
-  basePrice       Int
-  basePriceExact  String?
+  basePrice       BigInt
   image           String?
   listed          Boolean
   inventoryMode   InventoryMode
@@ -94,16 +91,14 @@ model OptionGroup {
 model CustomOption {
   id            String      @id @default(cuid())
   name          String
-  surcharge     Int
-  surchargeExact String?
+  surcharge     BigInt
   optionGroupId String
   optionGroup   OptionGroup @relation(fields: [optionGroupId], references: [id], onDelete: Cascade)
 }
 
 model Order {
   orderId          String          @id @default(cuid())
-  total            Int
-  totalExact       String?
+  total            BigInt
   studentAccountId String
   student          StudentAccount @relation(fields: [studentAccountId], references: [id])
   suborders        Suborder[]
@@ -122,10 +117,8 @@ model Suborder {
   suborderId String         @id @default(cuid())
   status     SuborderStatus @default(PENDING)
   pickupTime DateTime
-  discount   Int
-  discountExact String?
-  total      Int
-  totalExact String?
+  discount   BigInt
+  total      BigInt
   orderId    String
   order      Order          @relation(fields: [orderId], references: [orderId])
   merchantId String
@@ -136,8 +129,7 @@ model Suborder {
 model OrderLine {
   id                String           @id @default(cuid())
   itemNameSnapshot  String
-  basePriceSnapshot Int
-  basePriceSnapshotExact String?
+  basePriceSnapshot BigInt
   quantity          Int
   note              String?
   deductedStockQuantity Int         @default(0)
@@ -151,8 +143,7 @@ model OrderLine {
 model SelectedOption {
   id                 String    @id @default(cuid())
   optionNameSnapshot String
-  surchargeSnapshot  Int
-  surchargeSnapshotExact String?
+  surchargeSnapshot  BigInt
   orderLineId         String
   orderLine           OrderLine @relation(fields: [orderLineId], references: [id])
 }

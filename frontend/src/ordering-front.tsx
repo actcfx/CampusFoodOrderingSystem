@@ -72,7 +72,7 @@ function CartView({ lines, editing, onEdit, onRemove, checkout }: { lines: CartL
           <button disabled={editing} onClick={() => onEdit(line)}>修改明細</button><button disabled={editing} onClick={() => onRemove(line.cartLineId)}>移除</button>
         </article>;
       })}<p>折扣前金額 NT${merchant.subtotal} · 實際折扣 NT${merchant.effectiveDiscount} · 子訂單總額 NT${merchant.total}</p>
-    </div>)}<p>整筆訂單總額 NT${amounts.reduce<Amount>((sum, merchant) => addAmounts(sum, merchant.total), 0)}</p>{checkout}
+    </div>)}<p>整筆訂單總額 NT${amounts.reduce<Amount>((sum, merchant) => addAmounts(sum, merchant.total), '0')}</p>{checkout}
   </section>;
 }
 

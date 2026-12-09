@@ -51,6 +51,7 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 | T11 | tracer (TEST) | 上表版本的 `traceability.md`、`spec.md`、`acceptance.md`；測試@`7955edea54589d884520d85e894b10282b1fce4f`；CR-005 | `traceability.md` 測試案例欄 | T9 | 沒有空白對應或已列出 | done | G7 |
 | G7 程式補正 | implementer | 上表 G6 版本；程式@`c97bfcc9f8755e3c8e014d3dc73dabdf4087b2a5` | `frontend/src/`、`backend/src/`、`backend/prisma/` 的指定補正 | T10、人工指定處置 | F-03、F-04、F-05、F-06 | done | G7 |
 | G7 測試補正 | tester (TESTS) | 上表 G6 版本；測試@`c97bfcc9f8755e3c8e014d3dc73dabdf4087b2a5` | `e2e/tests/cart.spec.ts`、`backend/test/` 的測試設定 | T10、人工指定處置 | F-01、G7-09 | done | G7 |
+| G7 F-06 修訂 | implementer、Orchestrator | 上表 G6 版本；程式與測試@`4c1d8cd617afe8506bbb1980a2edc656f2b5d978` | 金額欄位與金額處理；既有測試執行結果 | PO 指定單一 `BigInt` 欄位 | 同一 API 型別、建置與測試結果已記錄 | done | G7 |
 | T12 | 兩位人類、implementer | 程式@<G7 hash>、`acceptance.md` | `reviews/bolt-02-uat.md`；缺陷修正 | G7 | 每個 AT 都有結果；缺陷已修正並重測，或已延後 | todo | — |
 | T13 | Orchestrator、Reviewer | 本 Bolt 所有紀錄 | 審查紀錄、usage log、transcript、指標 | T12 | 所有紀錄完成 | todo | G8 |
 
@@ -99,7 +100,9 @@ G7 程式補正已完成。F-03 等候目前的圖片讀取完成再送出，忽
 
 G7 補正後在 Node 22 的完整測試通過後端 59/59、前端 10/10、端對端 56/56，前後端建置通過。隔離驗證確認大額送單與明細查詢保有精度，原有資料庫推送新 schema 後仍保留既有金額與庫存。無需新增套件或 npm script。使用中的資料庫須以後端現有 `npm run db:push` 更新欄位，並使用 `npm run db:generate` 重新產生 Prisma Client。
 
-停在 G7，等待人工核准。T12 等待 G7 核准，追溯工作等待人工指示。
+依 G7 審查期間的 PO 決議，F-06 已改以單一 `BigInt` 欄位保存每項金額，移除額外文字欄位及舊資料回退邏輯。後端以 `bigint` 計算，API 與前端以十進位字串表示金額，未設定的固定減額保留 `null`。使用全新的 SQLite 資料庫推送 schema，並重新產生 Prisma Client。SQLite 的 `BigInt` 使用原生 64 位元有號整數範圍。
+
+F-06 修訂後，在 Node 22.23.4 前後端建置均通過。既有測試執行結果為後端 45/59、前端 10/10、端對端 47/56。失敗的金額斷言需由 tester 依讀取方式更新型別，Prisma 直接讀取為 `bigint`，HTTP 金額為字串。AT-20 的資料庫掃描使用 `JSON.stringify`，需先處理含 `bigint` 的資料列。另以隔離資料庫確認高於 JavaScript 安全整數的金額、重新確認、成交快照及訂單查詢均保持精確。停在 G7，測試修訂與後續追溯等待人工指示。
 
 ## 平行執行
 

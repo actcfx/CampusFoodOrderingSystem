@@ -57,9 +57,9 @@ function OptionEditor({ groups, onChange }: { groups: OptionGroup[]; onChange: (
       <label>加價<input inputMode="numeric" required value={option.surcharge} onChange={(event) => updateOption(groupIndex, optionIndex, { surcharge: amountInput(event.target.value) })} /></label>
       <button type="button" onClick={() => updateGroup(groupIndex, { options: group.options.filter((_, index) => index !== optionIndex) })}>移除選項</button>
     </div>)}
-    <button type="button" onClick={() => updateGroup(groupIndex, { options: [...group.options, { name: '', surcharge: 0 }] })}>新增選項</button>
+    <button type="button" onClick={() => updateGroup(groupIndex, { options: [...group.options, { name: '', surcharge: '0' }] })}>新增選項</button>
     <button type="button" onClick={() => onChange(groups.filter((_, index) => index !== groupIndex))}>移除群組</button>
-  </fieldset>)}<button type="button" onClick={() => onChange([...groups, { minimumSelections: 0, maximumSelections: 1, options: [{ name: '', surcharge: 0 }] }])}>新增選項群組</button></section>;
+  </fieldset>)}<button type="button" onClick={() => onChange([...groups, { minimumSelections: 0, maximumSelections: 1, options: [{ name: '', surcharge: '0' }] }])}>新增選項群組</button></section>;
 }
 
 function ItemEditor({ item, categories, onSaved, onCancel }: { item: MenuItem | null; categories: Category[]; onSaved: () => Promise<void>; onCancel: () => void }) {
