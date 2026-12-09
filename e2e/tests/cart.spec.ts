@@ -93,7 +93,7 @@ test('AT-20 FR-15 preserves only the same tab cart across refresh/login and keep
     const tables = await data.db.$queryRawUnsafe<{ name: string }[]>("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'");
     for (const table of tables) {
       const rows = await data.db.$queryRawUnsafe(`SELECT * FROM "${table.name.replaceAll('"', '""')}"`);
-      expect(JSON.stringify(rows).includes('甲備註')).toBe(false);
+      expect(JSON.stringify(rows, (_key, value) => typeof value === 'bigint' ? value.toString() : value).includes('甲備註')).toBe(false);
     }
     await signIn(page, 'student', 'STU001'); await page.reload(); await page.clock.fastForward(11 * 60000);
     await page.reload(); await expect(cart(page)).toContainText('甲餐'); await expect(cart(page)).toContainText('甲選項'); await expect(cart(page)).toContainText('甲備註');

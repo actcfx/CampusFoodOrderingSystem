@@ -67,7 +67,7 @@ describe('Approved account and merchant catalog acceptance', () => {
     const id = await system.item(merchant.agent, details);
     expect((await system.db.item.findUniqueOrThrow({ where: { id } })).listed).toBe(true);
     accepted(await merchant.agent.put(`/api/merchant/catalog/items/${id}`).send({ ...details, name: '修改餐', basePrice: 70 }));
-    expect(await system.db.item.findUniqueOrThrow({ where: { id } })).toMatchObject({ name: '修改餐', basePrice: 70 });
+    expect(await system.db.item.findUniqueOrThrow({ where: { id } })).toMatchObject({ name: '修改餐', basePrice: 70n });
     for (const listed of [false, true]) {
       accepted(await merchant.agent.patch(`/api/merchant/catalog/items/${id}/listing`).send({ listed }));
       expect((await system.db.item.findUniqueOrThrow({ where: { id } })).listed).toBe(listed);

@@ -77,26 +77,26 @@ test('AT-23 FR-16 FR-18 FR-19 FR-21 displays integer line, merchant and whole-or
   await expect(firstLine).toContainText(/單價.*50/); await expect(firstLine).toContainText(/加購.*20/); await expect(firstLine).toContainText(/小計.*120/);
   await expect(cart(page)).toContainText(/折扣.*10/); await expect(cart(page)).toContainText(/總額.*180/);
   await readyPickup(page, true); await submit(page); const order = await savedOrder(data);
-  expect(order.total).toBe(180);
-  expect(order.suborders.find(suborder => suborder.merchantId === fixture.a.id)).toMatchObject({ discount: 10, total: 140 });
-  expect(order.suborders.find(suborder => suborder.merchantId === fixture.b!.id)).toMatchObject({ discount: 0, total: 40 });
+  expect(order.total).toBe(180n);
+  expect(order.suborders.find(suborder => suborder.merchantId === fixture.a.id)).toMatchObject({ discount: 10n, total: 140n });
+  expect(order.suborders.find(suborder => suborder.merchantId === fixture.b!.id)).toMatchObject({ discount: 0n, total: 40n });
   await expect(page.getByText(new RegExp(order.orderId))).toBeVisible(); await expect(page.getByText(/整筆.*180/)).toBeVisible();
   for (const amount of [/單價[\s\S]*50/, /加購[\s\S]*20/, /小計[\s\S]*120/, /折扣[\s\S]*10/, /折扣[\s\S]*0/, /總額[\s\S]*140/, /總額[\s\S]*40/]) await expect(page.getByRole('main')).toContainText(amount);
   await page.getByRole('link', { name: /查看訂單|訂單明細|查詢訂單/ }).click();
   await expect(page.getByText(/整筆.*180/)).toBeVisible(); await expect(page.getByText(/加購.*20/)).toBeVisible();
   for (const amount of [/單價[\s\S]*50/, /小計[\s\S]*120/, /折扣[\s\S]*10/, /折扣[\s\S]*0/, /總額[\s\S]*140/, /總額[\s\S]*40/]) await expect(page.getByRole('main')).toContainText(amount);
-  for (const [merchant, total] of [[fixture.a, 140], [fixture.b!, 40]] as const) {
+  for (const [merchant, total] of [[fixture.a, '140'], [fixture.b!, '40']] as const) {
     const result = await merchant.api.get(`${apiUrl}/merchant/orders/${order.orderId}`);
     expect(result.ok()).toBe(true); const body = await result.json(); expect(body.suborders).toHaveLength(1); expect(body.suborders[0].total).toBe(total); expect(body.total).toBeUndefined();
   }
-  expect((await data.db.item.findUniqueOrThrow({ where: { id: secondA.id } })).basePrice).toBe(30);
+  expect((await data.db.item.findUniqueOrThrow({ where: { id: secondA.id } })).basePrice).toBe(30n);
 });
 
 for (const [discount, effective, total] of [[null, 0, 60], [0, 0, 60], [10, 10, 50], [60, 60, 0], [61, 0, 60]] as const) {
   test(`AT-24 FR-20 computes S60 with D${discount} as discount ${effective} and total ${total}`, async ({ page, data }) => {
     await prepare(data, page, { price: 50, surcharge: 10, ...(discount === null ? {} : { discount }) });
     await addItem(page, '測試餐', 1, '', ['加料']); await readyPickup(page); await submit(page);
-    const order = await savedOrder(data); expect(order.total).toBe(total); expect(order.suborders[0].discount).toBe(effective);
+    const order = await savedOrder(data); expect(order.total).toBe(BigInt(total)); expect(order.suborders[0].discount).toBe(BigInt(effective));
     await expect(page.getByText(new RegExp(`折扣.*${effective}`))).toBeVisible();
   });
 }
@@ -212,8 +212,8 @@ test('AT-44 SC-02 FR-16 FR-17 FR-20 FR-24 FR-26 creates one atomic two-merchant 
   const fixture = await prepare(data, page, { secondMerchant: true, discount: 10, secondDiscount: 5 });
   await addItem(page, '測試餐', 2); await openMenu(page, 'B 測試店'); await addItem(page, '乙餐'); await readyPickup(page, true); await submit(page);
   const order = await savedOrder(data); expect(order.suborders).toHaveLength(2); expect(await data.db.suborder.count()).toBe(2);
-  expect(order.suborders.find(suborder => suborder.merchantId === fixture.a.id)).toMatchObject({ status: 'PENDING', discount: 10, pickupTime: new Date('2030-01-01T04:30:00Z') });
-  expect(order.suborders.find(suborder => suborder.merchantId === fixture.b!.id)).toMatchObject({ status: 'PENDING', discount: 5, pickupTime: new Date('2030-01-01T05:00:00Z') });
+  expect(order.suborders.find(suborder => suborder.merchantId === fixture.a.id)).toMatchObject({ status: 'PENDING', discount: 10n, pickupTime: new Date('2030-01-01T04:30:00Z') });
+  expect(order.suborders.find(suborder => suborder.merchantId === fixture.b!.id)).toMatchObject({ status: 'PENDING', discount: 5n, pickupTime: new Date('2030-01-01T05:00:00Z') });
   expect((await data.db.item.findUniqueOrThrow({ where: { id: fixture.itemA.id } })).stockQuantity).toBe(18);
   expect((await data.db.item.findUniqueOrThrow({ where: { id: fixture.itemB!.id } })).stockQuantity).toBe(19); await expect(cartLines(page)).toHaveCount(0);
 });
@@ -239,8 +239,8 @@ test('AT-48 SC-06 FR-20 FR-21 permits excessive discounts as zero with whole-ord
   const fixture = await prepare(data, page, { secondMerchant: true, price: 50, surcharge: 10, discount: 10, secondDiscount: 50 });
   await addItem(page, '測試餐', 1, '', ['加料']); await openMenu(page, 'B 測試店'); await addItem(page, '乙餐');
   await expect(cart(page)).toContainText(/總額.*90/); await readyPickup(page, true); await submit(page);
-  const order = await savedOrder(data); expect(order.total).toBe(90);
-  expect(order.suborders.find(suborder => suborder.merchantId === fixture.a.id)).toMatchObject({ discount: 10, total: 50 });
-  expect(order.suborders.find(suborder => suborder.merchantId === fixture.b!.id)).toMatchObject({ discount: 0, total: 40 });
+  const order = await savedOrder(data); expect(order.total).toBe(90n);
+  expect(order.suborders.find(suborder => suborder.merchantId === fixture.a.id)).toMatchObject({ discount: 10n, total: 50n });
+  expect(order.suborders.find(suborder => suborder.merchantId === fixture.b!.id)).toMatchObject({ discount: 0n, total: 40n });
   await expect(page.getByText(/總額.*90/)).toBeVisible();
 });

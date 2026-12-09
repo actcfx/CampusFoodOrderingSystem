@@ -6,11 +6,11 @@ import { App } from '../src/app';
 import { ItemImage } from '../src/catalog-page';
 
 const menu = [{
-  itemId: 'fictional-item', merchantId: 'fictional-merchant', name: '測試餐', basePrice: 50, image: null,
+  itemId: 'fictional-item', merchantId: 'fictional-merchant', name: '測試餐', basePrice: '50', image: null,
   category: null, categoryId: null, listed: true, sellable: true, inventoryMode: 'QUANTITY', stockQuantity: 20, manuallySoldOut: null,
   optionGroups: [
-    { optionGroupId: 'required', minimumSelections: 1, maximumSelections: 1, options: [{ optionId: 'a', name: '必選甲', surcharge: 0 }, { optionId: 'b', name: '必選乙', surcharge: 10 }] },
-    { optionGroupId: 'optional', minimumSelections: 0, maximumSelections: 2, options: [{ optionId: 'c', name: '配料甲', surcharge: 0 }, { optionId: 'd', name: '配料乙', surcharge: 5 }, { optionId: 'e', name: '配料丙', surcharge: 5 }] },
+    { optionGroupId: 'required', minimumSelections: 1, maximumSelections: 1, options: [{ optionId: 'a', name: '必選甲', surcharge: '0' }, { optionId: 'b', name: '必選乙', surcharge: '10' }] },
+    { optionGroupId: 'optional', minimumSelections: 0, maximumSelections: 2, options: [{ optionId: 'c', name: '配料甲', surcharge: '0' }, { optionId: 'd', name: '配料乙', surcharge: '5' }, { optionId: 'e', name: '配料丙', surcharge: '5' }] },
   ],
 }];
 

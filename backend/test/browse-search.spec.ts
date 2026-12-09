@@ -37,10 +37,10 @@ describe('Approved public catalog acceptance', () => {
     const menu = await guest.get(`/api/catalog/merchants/${merchant.id}/menu`);
     accepted(menu);
     expect(menu.body.map((item: { name: string }) => item.name)).toEqual(['B餐', 'a餐', 'C餐', 'D餐', 'A餐']);
-    for (const item of menu.body) expect(item).toEqual(expect.objectContaining({ name: expect.any(String), basePrice: expect.any(Number), image: null, sellable: true }));
-    for (const [priceSort, prices] of [['asc', [10, 30, 50, 70, 90]], ['desc', [90, 70, 50, 30, 10]]] as const) {
+    for (const item of menu.body) expect(item).toEqual(expect.objectContaining({ name: expect.any(String), basePrice: expect.any(String), image: null, sellable: true }));
+    for (const [priceSort, prices] of [['asc', ['10', '30', '50', '70', '90']], ['desc', ['90', '70', '50', '30', '10']]] as const) {
       const sorted = await guest.get(`/api/catalog/merchants/${merchant.id}/menu`).query({ priceSort });
-      accepted(sorted); expect(sorted.body.map((item: { basePrice: number }) => item.basePrice)).toEqual(prices);
+      accepted(sorted); expect(sorted.body.map((item: { basePrice: string }) => item.basePrice)).toEqual(prices);
     }
     accepted(await system.admin.patch(`/api/administration/merchants/${merchant.id}/deactivate`).send());
     const hidden = await guest.get(`/api/catalog/merchants/${merchant.id}/menu`);
@@ -60,12 +60,12 @@ describe('Approved public catalog acceptance', () => {
     await system.item(disabled.agent); await system.item(disabled.agent, itemInput({ name: 'Spicy Noodle Bowl' }));
     accepted(await system.admin.patch(`/api/administration/merchants/${disabled.id}/deactivate`).send());
     const guest = system.agent();
-    for (const [priceSort, prices] of [['asc', [40, 50, 60, 70, 80]], ['desc', [80, 70, 60, 50, 40]]] as const) {
+    for (const [priceSort, prices] of [['asc', ['40', '50', '60', '70', '80']], ['desc', ['80', '70', '60', '50', '40']]] as const) {
       const result = await guest.get('/api/catalog/search').query({ keyword: '測試餐', priceSort });
-      accepted(result); expect(result.body.items.map((item: { basePrice: number }) => item.basePrice)).toEqual(prices);
+      accepted(result); expect(result.body.items.map((item: { basePrice: string }) => item.basePrice)).toEqual(prices);
     }
     const bounded = await guest.get('/api/catalog/search').query({ keyword: '測試餐', minimumPrice: 50, maximumPrice: 70, priceSort: 'asc' });
-    expect(bounded.body.items.map((item: { basePrice: number }) => item.basePrice)).toEqual([50, 60, 70]);
+    expect(bounded.body.items.map((item: { basePrice: string }) => item.basePrice)).toEqual(['50', '60', '70']);
     const merchantName = await guest.get('/api/catalog/search').query({ keyword: 'A 測試店' });
     expect(merchantName.body.merchants.map((merchant: { merchantId: string }) => merchant.merchantId)).toContain(a.id);
     const byItem = await guest.get('/api/catalog/search').query({ keyword: '  nOoDlE  ' });

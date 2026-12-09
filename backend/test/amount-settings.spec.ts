@@ -16,8 +16,8 @@ describe('Approved monetary setting acceptance', () => {
     refused(await merchant.agent.put('/api/merchant/catalog/fixed-discount').send({ amount: 1.5 }));
     accepted(await merchant.agent.put('/api/merchant/catalog/fixed-discount').send({ amount: 10 }));
     refused(await merchant.agent.put('/api/merchant/catalog/fixed-discount').send({ amount: 2.5 }));
-    expect((await system.db.merchant.findUniqueOrThrow({ where: { id: merchant.id } })).fixedDiscount).toBe(10);
-    expect((await system.db.item.findUniqueOrThrow({ where: { id } })).basePrice).toBe(50);
+    expect((await system.db.merchant.findUniqueOrThrow({ where: { id: merchant.id } })).fixedDiscount).toBe(10n);
+    expect((await system.db.item.findUniqueOrThrow({ where: { id } })).basePrice).toBe(50n);
   });
 
   it('AT-24 FR-20 updates a single own fixed discount without modifying another merchant', async () => {
@@ -25,11 +25,11 @@ describe('Approved monetary setting acceptance', () => {
     accepted(await b.agent.put('/api/merchant/catalog/fixed-discount').send({ amount: 25 }));
     for (const amount of [0, 10, 60, 61]) {
       accepted(await a.agent.put('/api/merchant/catalog/fixed-discount').send({ amount }));
-      expect((await system.db.merchant.findUniqueOrThrow({ where: { id: a.id } })).fixedDiscount).toBe(amount);
-      expect((await system.db.merchant.findUniqueOrThrow({ where: { id: b.id } })).fixedDiscount).toBe(25);
+      expect((await system.db.merchant.findUniqueOrThrow({ where: { id: a.id } })).fixedDiscount).toBe(BigInt(amount));
+      expect((await system.db.merchant.findUniqueOrThrow({ where: { id: b.id } })).fixedDiscount).toBe(25n);
     }
     await a.agent.put('/api/merchant/catalog/fixed-discount').send({ amount: 99, merchantId: b.id });
-    expect((await system.db.merchant.findUniqueOrThrow({ where: { id: b.id } })).fixedDiscount).toBe(25);
+    expect((await system.db.merchant.findUniqueOrThrow({ where: { id: b.id } })).fixedDiscount).toBe(25n);
   });
 
   it('AT-50 SC-08 FR-20 refuses negative discount creation and preserves the prior setting on an invalid edit', async () => {
@@ -38,6 +38,6 @@ describe('Approved monetary setting acceptance', () => {
     expect((await system.db.merchant.findUniqueOrThrow({ where: { id: merchant.id } })).fixedDiscount).toBeNull();
     accepted(await merchant.agent.put('/api/merchant/catalog/fixed-discount').send({ amount: 10 }));
     refused(await merchant.agent.put('/api/merchant/catalog/fixed-discount').send({ amount: -1 }));
-    expect((await system.db.merchant.findUniqueOrThrow({ where: { id: merchant.id } })).fixedDiscount).toBe(10);
+    expect((await system.db.merchant.findUniqueOrThrow({ where: { id: merchant.id } })).fixedDiscount).toBe(10n);
   });
 });

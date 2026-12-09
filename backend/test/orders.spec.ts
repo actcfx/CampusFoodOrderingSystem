@@ -69,14 +69,14 @@ describe('Approved existing order acceptance', () => {
     const fixture = await orderFixture(system, ['ACCEPTED', 'PENDING']);
     const before = await fixture.student.agent.get(`/api/student/orders/${fixture.order.orderId}`);
     accepted(before);
-    expect(before.body).toMatchObject({ orderId: fixture.order.orderId, total: fixture.order.total });
+    expect(before.body).toMatchObject({ orderId: fixture.order.orderId, total: fixture.order.total.toString() });
     expect(before.body.suborders).toEqual(expect.arrayContaining(fixture.suborders.map((suborder, index) => expect.objectContaining({
       suborderId: suborder.suborderId, merchant: expect.objectContaining({ merchantId: fixture.merchants[index].id }),
-      pickupTime: suborder.pickupTime.toISOString(), discount: suborder.discount, total: suborder.total,
+      pickupTime: suborder.pickupTime.toISOString(), discount: suborder.discount.toString(), total: suborder.total.toString(),
       lines: [expect.objectContaining({
-        itemNameSnapshot: suborder.lines[0].itemNameSnapshot, basePriceSnapshot: suborder.lines[0].basePriceSnapshot,
+        itemNameSnapshot: suborder.lines[0].itemNameSnapshot, basePriceSnapshot: suborder.lines[0].basePriceSnapshot.toString(),
         quantity: suborder.lines[0].quantity, note: suborder.lines[0].note,
-        selectedOptions: suborder.lines[0].selectedOptions.map(option => ({ optionNameSnapshot: option.optionNameSnapshot, surchargeSnapshot: option.surchargeSnapshot })),
+        selectedOptions: suborder.lines[0].selectedOptions.map(option => ({ optionNameSnapshot: option.optionNameSnapshot, surchargeSnapshot: option.surchargeSnapshot.toString() })),
       })],
     }))));
     const merchant = fixture.merchants[0];
@@ -117,7 +117,7 @@ describe('Approved existing order acceptance', () => {
     const fixture = await orderFixture(system, ['PENDING', 'REJECTED', 'READY']);
     const student = await fixture.student.agent.get(`/api/student/orders/${fixture.order.orderId}`);
     accepted(student);
-    expect(student.body).toMatchObject({ orderId: fixture.order.orderId, total: fixture.order.total, aggregateStatus: 'IN_PREPARATION' });
+    expect(student.body).toMatchObject({ orderId: fixture.order.orderId, total: fixture.order.total.toString(), aggregateStatus: 'IN_PREPARATION' });
     expect(student.body.suborderIdsByStatus).toEqual({ PENDING: [fixture.suborders[0].suborderId], REJECTED: [fixture.suborders[1].suborderId], READY: [fixture.suborders[2].suborderId] });
     for (let index = 0; index < fixture.merchants.length; index += 1) {
       const own = await fixture.merchants[index].agent.get(`/api/merchant/orders/${fixture.order.orderId}`);
@@ -159,7 +159,7 @@ describe('Approved existing order acceptance', () => {
         await system.db.suborder.update({ where: { suborderId: suborder.suborderId }, data: { status: 'ACCEPTED' } });
         accepted(await merchant.agent.delete(`/api/merchant/catalog/items/${merchant.itemId}`));
         expect(await system.db.item.findUnique({ where: { id: merchant.itemId } })).toBeNull();
-        expect(await system.db.orderLine.findUnique({ where: { id: suborder.lines[0].id } })).toMatchObject({ itemNameSnapshot: merchant.details.name, basePriceSnapshot: 50, quantity: 2 });
+        expect(await system.db.orderLine.findUnique({ where: { id: suborder.lines[0].id } })).toMatchObject({ itemNameSnapshot: merchant.details.name, basePriceSnapshot: 50n, quantity: 2 });
       });
     }
   }
@@ -174,7 +174,7 @@ describe('Approved existing order acceptance', () => {
       const result = await fixture.merchants[index].agent.get(`/api/merchant/orders/${fixture.order.orderId}`);
       accepted(result); expect(result.body.orderId).toBe(fixture.order.orderId);
       expect(result.body.suborders).toHaveLength(1);
-      expect(result.body.suborders[0]).toMatchObject({ suborderId: fixture.suborders[index].suborderId, total: index === 0 ? 110 : 40 });
+      expect(result.body.suborders[0]).toMatchObject({ suborderId: fixture.suborders[index].suborderId, total: index === 0 ? '110' : '40' });
       expect(result.body).not.toHaveProperty('total');
     }
   });
@@ -182,8 +182,8 @@ describe('Approved existing order acceptance', () => {
   it('AT-47 SC-05 FR-20 FR-28 preserves transaction prices and totals after later changes', async () => {
     const fixture = await orderFixture(system);
     const before = await fixture.student.agent.get(`/api/student/orders/${fixture.order.orderId}`);
-    accepted(before); expect(before.body).toMatchObject({ orderId: fixture.order.orderId, total: fixture.order.total });
-    expect(before.body.suborders.find((suborder: { suborderId: string }) => suborder.suborderId === fixture.suborders[0].suborderId)).toMatchObject({ discount: 10, total: 110, lines: [expect.objectContaining({ itemNameSnapshot: fixture.merchants[0].details.name, basePriceSnapshot: 50 })] });
+    accepted(before); expect(before.body).toMatchObject({ orderId: fixture.order.orderId, total: fixture.order.total.toString() });
+    expect(before.body.suborders.find((suborder: { suborderId: string }) => suborder.suborderId === fixture.suborders[0].suborderId)).toMatchObject({ discount: '10', total: '110', lines: [expect.objectContaining({ itemNameSnapshot: fixture.merchants[0].details.name, basePriceSnapshot: '50' })] });
     const merchant = fixture.merchants[0];
     accepted(await merchant.agent.put(`/api/merchant/catalog/items/${merchant.itemId}`).send(itemInput({ basePrice: 90 })));
     accepted(await merchant.agent.patch(`/api/merchant/catalog/items/${merchant.itemId}/listing`).send({ listed: false }));
