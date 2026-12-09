@@ -46,9 +46,9 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 | T8 補正 | tester (TESTS)，前端與端對端平行 | 上表版本的 `spec.md`、`acceptance.md`；既有測試 | `frontend/test/interface.spec.tsx`、`e2e/tests/cart.spec.ts` | G6、T8 | AT-16 等候購物車更新，AT-40 定位正確品項，AT-41 精確驗證 600000 ms | done | — |
 | T7 補正（AT-16） | implementer | 上表 G6 版本；第 3 輪程式與 AT-16 測試@`3be51aaa16cbac71a25a6e5098c18e087e47bc30` | `frontend/src/ordering-front.tsx`、`frontend/src/cart.ts` | G6、T7、T8 | 有效選項可儲存；編輯選項後可將無選項品項加入為第二筆 | done | 等待人工指示後開始 T9 |
 | T8 補正（AT-37） | tester (TESTS) | 上表 G6 版本；既有 AT-37 測試@`3be51aaa16cbac71a25a6e5098c18e087e47bc30` | `e2e/tests/checkout.spec.ts` 的 AT-37 | G6、T7、T8 | 分別斷言子訂單總額與整筆訂單總額，保留原驗收預期 | done | 等待人工指示後開始 T9 |
-| T9 | 人類 | 程式與測試@<hash> | 測試結果 | T7、T8 | 全部測試通過，或失敗項目已列出 | todo | — |
-| T10 | critic (CODE) | spec、uml、`acceptance.md`、程式與測試@<hash> | findings | T9 | 報告完成 | todo | — |
-| T11 | tracer (TEST) | 上表版本的 `traceability.md`、`acceptance.md`、測試@<hash> | `traceability.md` 測試案例欄 | T9 | 沒有空白對應或已列出 | todo | G7 |
+| T9 | 人類（由 Claude 代為執行） | 程式與測試@`7955edea54589d884520d85e894b10282b1fce4f` | Node 22：後端 59/59、前端 10/10、端對端 55/56（AT-41 有一項失敗） | T7、T8 | 全部測試通過，或失敗項目已列出 | done | — |
+| T10 | critic (CODE) | 上表 G6 版本的 `spec.md`、`uml/`、`acceptance.md`；程式與測試@`7955edea54589d884520d85e894b10282b1fce4f` | findings（AMBIGUOUS 0、MISSING 1、CONFLICT 5、INVENTED 0） | T9 | 報告完成 | done | — |
+| T11 | tracer (TEST) | 上表版本的 `traceability.md`、`spec.md`、`acceptance.md`；測試@`7955edea54589d884520d85e894b10282b1fce4f`；CR-005 | `traceability.md` 測試案例欄 | T9 | 沒有空白對應或已列出 | done | G7 |
 | T12 | 兩位人類、implementer | 程式@<G7 hash>、`acceptance.md` | `reviews/bolt-02-uat.md`；缺陷修正 | G7 | 每個 AT 都有結果；缺陷已修正並重測，或已延後 | todo | — |
 | T13 | Orchestrator、Reviewer | 本 Bolt 所有紀錄 | 審查紀錄、usage log、transcript、指標 | T12 | 所有紀錄完成 | todo | G8 |
 
@@ -76,7 +76,22 @@ T7 已交付 FR-16、FR-17、FR-22 至 FR-31、FR-33，並完成 FR-13 的商家
 
 第 3 輪前後端建置、Prisma 驗證及後端訂單測試 33/33 通過。因預設後端連接埠已使用，Playwright 使用隔離連接埠及資料庫。限定測試含重測共通過 35/36，最終瀏覽器回歸測試通過 11/11。AT-37 的 `getByText(/總額/)` 同時比對子訂單與整筆訂單總額，查單斷言失敗。Vitest 通過 9/10，AT-16 仍須釐清連續操作與非同步儲存的時序。T9 完整測試等待人工指示，完成後進行 G7 審查所需工作。
 
-AT-16 補正於發送非同步儲存前檢查選項限制。無選項品項可直接加入一份，再視需要調整本次加入的數量及備註。限定 Vitest 及訪客、學生兩個 Playwright 案例皆通過。相關購物車瀏覽器檢查通過 13/14；AT-41 的「最後修改」案例仍在非同步儲存完成前快轉並重新整理，隔離診斷加上儲存完成的等候後通過 2/2。AT-37 僅修正測試，分別斷言子訂單及整筆訂單皆顯示 NT$50，保留送單及付款欄位的檢查；合併補正後限定 Playwright 通過 1/1。T9 等待人工指示。
+AT-16 補正於發送非同步儲存前檢查選項限制。無選項品項可直接加入一份，再視需要調整本次加入的數量及備註。限定 Vitest 及訪客、學生兩個 Playwright 案例皆通過。相關購物車瀏覽器檢查通過 13/14；AT-41 的「最後修改」案例仍在非同步儲存完成前快轉並重新整理，隔離診斷加上儲存完成的等候後通過 2/2。AT-37 僅修正測試，分別斷言子訂單及整筆訂單皆顯示 NT$50，保留送單及付款欄位的檢查；合併補正後限定 Playwright 通過 1/1。完整測試結果見 T9。
+
+T9 由 Claude 代人工在 Node 22 執行。唯一失敗是 AT-41「restarts the guest expiry period at the last modification」；前一次執行通過。本次可能在編輯儲存完成前重新整理，原因尚待確認。
+
+T10 的 CODE 審查以已核准文件及 Orchestrator 提供的指定版本程式與測試摘錄為基礎，需求與案例 ID 註記另以全檔掃描核對。AMBIGUOUS 與 INVENTED 各 0 項，以下 6 項待 G7 處置。
+
+- MISSING F-02（NFR-01、FR-32、AT-38）：`frontend/index.html:2` 的需求註記缺少 AT-38。
+- CONFLICT F-01（FR-15、AT-41）：`e2e/tests/cart.spec.ts:150–152` 未等待編輯結果儲存便快轉並重新整理。
+- CONFLICT F-03（FR-08、AT-13）：`frontend/src/catalog-page.tsx:78–84` 讀取圖片期間可儲存，延後完成的讀取也可能覆蓋較新的選擇或移除。
+- CONFLICT F-04（FR-10、FR-24、AT-15、AT-28）：`backend/src/catalog.ts:235–243` 儲存品項時以表單開啟時的庫存值覆蓋現值，可能加回已售出的庫存。
+- CONFLICT F-05（FR-04、FR-05、AT-08、AT-42）：`frontend/src/ordering-front.tsx:148–152` 切換商家時會保留前一家的品項，先前的請求也可能稍後覆蓋目前菜單。
+- CONFLICT F-06（FR-18、FR-19、FR-24、AT-22、AT-23）：`backend/src/checkout.ts:293` 計算的有效金額可能超出 Prisma `Int` 欄位範圍，送單因無法保存總額而失敗。
+
+T11 已核對 34 項 FR/NFR、8 項 SC 與 50 個 AT。每項需求皆有案例，每個 AT 皆有自動化測試命名對應，沒有孤立案例。`acceptance.md` 的覆蓋索引漏列 FR-10 的 AT-10，追溯表已依案例正文補列。已依 CR-005 為 FR-04、FR-05、FR-08 補上來源。AT-41 已有追溯連結，失敗結果記在 T9。詳見[測試案例追溯](../../specs/001-campus-ordering/traceability.md#測試案例追溯)。
+
+停在 G7，等候人工審查 T9 結果及 T10 findings 的處置。T12 等待 G7 核准。
 
 ## 平行執行
 

@@ -67,6 +67,7 @@
 | 2026-12-09 | Bolt 02 / S9 第 3 輪檢查 | Claude Opus 5.5 | （非 Codex agent） | 檢查寫入範圍；重新產生 Prisma Client；以臨時虛構密碼執行後端、前端與完整 E2E；分析 AT-16、AT-37；關閉第 2 輪 E2E 遺留的測試後端 | AT-16 改判為程式問題（第 2 輪判為測試寫法，判斷不完整）；AT-37 判為測試選擇器問題 | 第 2 輪 E2E 以 `timeout` 中止時未關閉 Playwright 啟動的後端，佔用 port 3000 約 20 小時 | ＋20 | actcfx |
 | 2026-12-09 | Bolt 02 / S9 修正 AT-16、AT-37 | Codex（gpt-6.2-sol，high；implementer、tester gpt-6.1-sol） | 主執行緒、implementer、tester（TESTS） | implementer 修正 AT-16（FR-11），tester 修正 AT-37 選擇器（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 選項上下限改在非同步儲存前檢查，無選項品項可直接加入；AT-37 分別檢查子訂單總額與整筆訂單總額 | Codex 回報 AT-41 偶爾在修改存檔完成前重新整理 | ＋30 | actcfx |
 | 2026-12-09 | Bolt 02 / T9 測試執行 | Claude Opus 5.5 | （非 Codex agent） | 依 PO 選擇（選項 A）代人類執行 T9：Node 22、臨時虛構密碼環境變數，執行後端、前端與完整 E2E，結束後關閉測試伺服器 | 後端 59／59、前端 10／10、E2E 55／56 | AT-41「以最後修改重新計時」失敗（上一輪通過，結果不穩定），列入 G7。T9 計畫執行者為人類，本次由 Claude 代為執行 | ＋20 | actcfx |
+| 2026-12-09 | Bolt 02 / S9 審查（T10、T11） | Codex（gpt-6.2-sol，high；critic gpt-6.1-sol；tracer gpt-6-luna） | 主執行緒、critic（CODE）、tracer（TEST） | 依 `ai/prompts.md`「實作 Bolt / S9」第二段，以 `7955ede` 平行執行 critic（CODE）與 tracer（TEST），並記錄 T9 | critic：MISSING 1（F-02）、CONFLICT 5（F-01、F-03 至 F-06）；tracer：34 條需求、8 個 SC、50 個 AT 皆有對應，補上 FR-10→AT-10，FR-04、FR-05、FR-08 加入 CR-005 來源 | critic 只靜態審查主執行緒轉述的摘錄；tracer 未更新追溯表開頭說明，程式模組欄仍為架構雛形的對應 | ＋30 | actcfx |
 
 ## AI 錯誤案例
 
