@@ -2,6 +2,7 @@
 // UML: Order, Suborder, OrderLine, SelectedOption; student/merchant queries in sequence-suborders.
 import { useEffect, useState } from 'react';
 import { api } from './api';
+import type { Amount } from './amounts';
 
 type Status = 'PENDING' | 'ACCEPTED' | 'READY' | 'PICKED_UP' | 'REJECTED';
 const statusLabels: Record<Status, string> = { PENDING: '待接單', ACCEPTED: '已接單', READY: '可取餐', PICKED_UP: '已取餐', REJECTED: '已拒單' };
@@ -12,19 +13,19 @@ interface Suborder {
   merchant: { merchantId: string; name: string };
   status: Status;
   pickupTime: string;
-  discount: number;
-  total: number;
+  discount: Amount;
+  total: Amount;
   lines: {
-    itemNameSnapshot: string; basePriceSnapshot: number; quantity: number; note: string | null;
-    selectedOptions: { optionNameSnapshot: string; surchargeSnapshot: number }[];
-    addOnAmount: number; subtotal: number;
+    itemNameSnapshot: string; basePriceSnapshot: Amount; quantity: number; note: string | null;
+    selectedOptions: { optionNameSnapshot: string; surchargeSnapshot: Amount }[];
+    addOnAmount: Amount; subtotal: Amount;
   }[];
 }
 interface OrderDetails {
   orderId: string;
   suborders: Suborder[];
   suborderIdsByStatus: Partial<Record<Status, string[]>>;
-  total?: number;
+  total?: Amount;
   aggregateStatus?: string;
 }
 

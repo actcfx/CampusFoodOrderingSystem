@@ -148,7 +148,12 @@ for (const elapsed of [600000, 600001]) {
 test('AT-41 FR-15 restarts the guest expiry period at the last modification', async ({ page, data }) => {
   await prepare(data, page); await page.clock.install({ time: new Date('2030-01-01T03:59:59Z') }); await page.clock.pauseAt(new Date('2030-01-01T04:00:00Z'));
   await addItem(page); await page.clock.fastForward(9 * 60000); await editLine(page, 0, 2, '修改備註');
+  const editedLine = cartLines(page).first();
+  await expect(editedLine.getByText('數量 2', { exact: true })).toBeVisible();
+  await expect(editedLine.getByText('修改備註', { exact: true })).toBeVisible();
   await page.clock.fastForward(2 * 60000); await page.reload(); await expect(cartLines(page)).toHaveCount(1);
+  await expect(editedLine.getByText('數量 2', { exact: true })).toBeVisible();
+  await expect(editedLine.getByText('修改備註', { exact: true })).toBeVisible();
   await page.clock.fastForward(8 * 60000 + 1); await page.reload(); await expect(cartLines(page)).toHaveCount(0);
 });
 

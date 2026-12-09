@@ -1,10 +1,12 @@
-// FR-02, FR-06–FR-11, FR-18, FR-20, FR-26, FR-29, NFR-01 | AT-10–AT-16, AT-22, AT-24, AT-32, AT-38, AT-39, AT-50
+// FR-02, FR-06–FR-11, FR-18, FR-20, FR-24, FR-26, FR-29, NFR-01 | AT-10–AT-16, AT-22, AT-24, AT-28, AT-32, AT-38, AT-39, AT-50
 // UML: Merchant Back Office, Catalog, Item, Category, OptionGroup and CustomOption.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { api } from './api';
+import { amountInput } from './amounts';
+import type { Amount } from './amounts';
 
-export interface CustomOption { optionId?: string; name: string; surcharge: number }
+export interface CustomOption { optionId?: string; name: string; surcharge: Amount }
 export interface OptionGroup {
   optionGroupId?: string;
   minimumSelections: number;
@@ -15,9 +17,9 @@ export interface MenuItem {
   itemId: string;
   merchantId: string;
   merchantName?: string;
-  fixedDiscount?: number | null;
+  fixedDiscount?: Amount | null;
   name: string;
-  basePrice: number;
+  basePrice: Amount;
   image: string | null;
   categoryId: string | null;
   category: string | null;
@@ -29,7 +31,7 @@ export interface MenuItem {
   optionGroups: OptionGroup[];
 }
 interface Category { categoryId: string; name: string }
-interface MerchantCatalog { merchantId: string; name: string; active: boolean; fixedDiscount: number | null; items: MenuItem[]; categories: Category[] }
+interface MerchantCatalog { merchantId: string; name: string; active: boolean; fixedDiscount: Amount | null; items: MenuItem[]; categories: Category[] }
 
 export function ItemImage({ image, name }: { image: string | null; name: string }) {
   const [failed, setFailed] = useState(false);
@@ -52,7 +54,7 @@ function OptionEditor({ groups, onChange }: { groups: OptionGroup[]; onChange: (
     <label>最多可選數<input type="number" min="0" step="1" required value={group.maximumSelections} onChange={(event) => updateGroup(groupIndex, { maximumSelections: event.target.valueAsNumber })} /></label>
     {group.options.map((option, optionIndex) => <div className="option-edit" key={optionIndex}>
       <label>選項名稱<input required value={option.name} onChange={(event) => updateOption(groupIndex, optionIndex, { name: event.target.value })} /></label>
-      <label>加價<input type="number" min="0" step="1" required value={option.surcharge} onChange={(event) => updateOption(groupIndex, optionIndex, { surcharge: event.target.valueAsNumber })} /></label>
+      <label>加價<input inputMode="numeric" required value={option.surcharge} onChange={(event) => updateOption(groupIndex, optionIndex, { surcharge: amountInput(event.target.value) })} /></label>
       <button type="button" onClick={() => updateGroup(groupIndex, { options: group.options.filter((_, index) => index !== optionIndex) })}>移除選項</button>
     </div>)}
     <button type="button" onClick={() => updateGroup(groupIndex, { options: [...group.options, { name: '', surcharge: 0 }] })}>新增選項</button>
@@ -65,24 +67,40 @@ function ItemEditor({ item, categories, onSaved, onCancel }: { item: MenuItem | 
   const [stock, setStock] = useState(item?.stockQuantity?.toString() ?? '');
   const [manual, setManual] = useState(item?.manuallySoldOut === null || item?.manuallySoldOut === undefined ? '' : item.manuallySoldOut ? 'sold-out' : 'sellable');
   const [groups, setGroups] = useState<OptionGroup[]>(item?.optionGroups ?? []);
-  const [image, setImage] = useState<{ mediaType: string; base64Data: string } | null | undefined>(undefined);
+  const image = useRef<{ mediaType: string; base64Data: string } | null | undefined>(undefined);
+  const imageRead = useRef<Promise<void> | null>(null);
+  const imageReadVersion = useRef(0);
+  const imageReadError = useRef('');
+  const inventoryModeChanged = useRef(false);
   const [imagePreview, setImagePreview] = useState(item?.image ?? null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  function changeMode(value: string) { setMode(value); setStock(''); setManual(''); }
+  useEffect(() => () => { imageReadVersion.current++; }, []);
+  function changeMode(value: string) { inventoryModeChanged.current = true; setMode(value); setStock(''); setManual(''); }
   async function upload(file?: File) {
     if (!file) return;
+    const version = ++imageReadVersion.current;
+    imageRead.current = null;
+    imageReadError.current = '';
     if (!['image/jpeg', 'image/png'].includes(file.type) || file.size > 5 * 1024 * 1024) {
       setError('請選擇 5 MB 以下的 JPEG 或 PNG 圖片'); return;
     }
     const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result as string;
-      setImage({ mediaType: file.type, base64Data: result.slice(result.indexOf(',') + 1) });
-      setImagePreview(result); setError('');
-    };
-    reader.onerror = () => setError('圖片讀取失敗');
-    reader.readAsDataURL(file);
+    imageRead.current = new Promise<void>(resolve => {
+      reader.onload = () => {
+        if (version === imageReadVersion.current) {
+          const result = reader.result as string;
+          image.current = { mediaType: file.type, base64Data: result.slice(result.indexOf(',') + 1) };
+          setImagePreview(result); setError('');
+        }
+        resolve();
+      };
+      reader.onerror = () => {
+        if (version === imageReadVersion.current) { imageReadError.current = '圖片讀取失敗'; setError(imageReadError.current); }
+        resolve();
+      };
+      reader.readAsDataURL(file);
+    });
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -90,11 +108,18 @@ function ItemEditor({ item, categories, onSaved, onCancel }: { item: MenuItem | 
     const data = new FormData(form);
     setBusy(true); setError('');
     try {
+      while (imageRead.current) {
+        const pending = imageRead.current;
+        await pending;
+        if (imageRead.current === pending) imageRead.current = null;
+      }
+      if (imageReadError.current) throw new Error(imageReadError.current);
       await api(`/merchant/catalog/items${item ? `/${item.itemId}` : ''}`, item ? 'PUT' : 'POST', {
-        name: data.get('name'), basePrice: Number(data.get('basePrice')), categoryId: data.get('categoryId') || null,
+        name: data.get('name'), basePrice: amountInput(String(data.get('basePrice'))), categoryId: data.get('categoryId') || null,
         inventoryMode: mode, stockQuantity: mode === 'QUANTITY' && stock !== '' ? Number(stock) : undefined,
+        stockQuantityUnchanged: !!item && !inventoryModeChanged.current && mode === item.inventoryMode && Number(stock) === item.stockQuantity,
         manuallySoldOut: mode === 'MANUAL_SOLD_OUT' && manual !== '' ? manual === 'sold-out' : undefined,
-        image, optionGroups: groups,
+        image: image.current, optionGroups: groups,
       });
       form.reset(); await onSaved(); onCancel();
     } catch (error) { setError((error as Error).message); }
@@ -102,16 +127,16 @@ function ItemEditor({ item, categories, onSaved, onCancel }: { item: MenuItem | 
   }
   return <section><h2>{item ? '編輯品項' : '新增品項'}</h2><form onSubmit={submit}>
     <label>品項名稱<input name="name" defaultValue={item?.name} required /></label>
-    <label>基礎單價<input name="basePrice" type="number" min="0" step="1" defaultValue={item?.basePrice} required /></label>
+    <label>基礎單價<input name="basePrice" inputMode="numeric" defaultValue={item?.basePrice} required /></label>
     <label>分類<select name="categoryId" defaultValue={item?.categoryId ?? ''}><option value="">未分類</option>{categories.map((category) => <option key={category.categoryId} value={category.categoryId}>{category.name}</option>)}</select></label>
     <label>庫存模式<select value={mode} onChange={(event) => changeMode(event.target.value)} required><option value="">請選擇</option><option value="QUANTITY">數量模式</option><option value="MANUAL_SOLD_OUT">手動售完模式</option></select></label>
     {mode === 'QUANTITY' && <label>庫存數量<input type="number" min="0" step="1" required value={stock} onChange={(event) => setStock(event.target.value)} /></label>}
     {mode === 'MANUAL_SOLD_OUT' && <label>可售狀態<select value={manual} onChange={(event) => setManual(event.target.value)} required><option value="">請選擇</option><option value="sellable">可售</option><option value="sold-out">售完</option></select></label>}
-    <label>品項圖片<input type="file" accept="image/jpeg,image/png" onChange={(event) => upload(event.target.files?.[0])} /></label>
+    <label>品項圖片<input type="file" accept="image/jpeg,image/png" disabled={busy} onChange={(event) => upload(event.target.files?.[0])} /></label>
     <ItemImage image={imagePreview} name={item?.name ?? '品項'} />
-    <button type="button" onClick={() => { setImage(null); setImagePreview(null); }}>移除圖片</button>
+    <button type="button" disabled={busy} onClick={() => { imageReadVersion.current++; imageRead.current = null; imageReadError.current = ''; image.current = null; setImagePreview(null); }}>移除圖片</button>
     <OptionEditor groups={groups} onChange={setGroups} />
-    <button disabled={busy}>保存品項</button><button type="button" onClick={onCancel}>取消</button>
+    <button disabled={busy}>保存品項</button><button type="button" disabled={busy} onClick={onCancel}>取消</button>
     {error && <p role="alert">{error}</p>}
   </form></section>;
 }
@@ -143,7 +168,7 @@ export function MerchantBackOffice() {
     event.preventDefault();
     const value = new FormData(event.currentTarget).get('discount');
     if (value === '') { setError('固定減額須為非負整數'); return; }
-    await mutate('/merchant/catalog/fixed-discount', 'PUT', { amount: Number(value) });
+    await mutate('/merchant/catalog/fixed-discount', 'PUT', { amount: amountInput(String(value)) });
   }
   if (!catalog) return <main><h1>商家後台</h1>{error ? <p role="alert">{error}</p> : <p role="status">載入中</p>}</main>;
   return <main><h1>{catalog.name} 商家後台</h1><a href="/">點餐前台</a><a href="/merchant/orders">子訂單管理</a>
@@ -165,7 +190,7 @@ export function MerchantBackOffice() {
       <button disabled={!catalog.active} onClick={() => mutate(`/merchant/catalog/categories/${category.categoryId}`, 'DELETE')}>刪除分類</button></article>)}
       {catalog.active && <form key={editingCategory?.categoryId ?? 'new-category'} onSubmit={saveCategory}><label>分類名稱<input name="name" defaultValue={editingCategory?.name} required /></label><button>{editingCategory ? '保存分類' : '新增分類'}</button>{editingCategory && <button type="button" onClick={() => setEditingCategory(null)}>取消</button>}</form>}
     </section><section><h2>固定減額</h2><p>{catalog.fixedDiscount === null ? '未設定' : `NT$${catalog.fixedDiscount}`}</p>
-      {catalog.active && <form key={catalog.fixedDiscount ?? 'unset'} onSubmit={saveDiscount} noValidate><label>固定減額<input name="discount" type="number" step="any" defaultValue={catalog.fixedDiscount ?? ''} /></label><button>保存固定減額</button></form>}
+      {catalog.active && <form key={catalog.fixedDiscount ?? 'unset'} onSubmit={saveDiscount} noValidate><label>固定減額<input name="discount" inputMode="numeric" defaultValue={catalog.fixedDiscount ?? ''} /></label><button>保存固定減額</button></form>}
     </section>
   </main>;
 }

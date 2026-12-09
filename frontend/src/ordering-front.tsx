@@ -9,6 +9,8 @@ import type { MenuItem } from './catalog-page';
 import { cartLifetime, lineAmounts, merchantAmounts, readCart, saveLine, validateInput, validateOptions, writeCart } from './cart';
 import type { CartLine, StoredCart } from './cart';
 import { CheckoutControls } from './checkout-controls';
+import { addAmounts } from './amounts';
+import type { Amount } from './amounts';
 
 interface Merchant { merchantId: string; name: string }
 interface SearchResult { merchants: Merchant[]; items: MenuItem[] }
@@ -70,7 +72,7 @@ function CartView({ lines, editing, onEdit, onRemove, checkout }: { lines: CartL
           <button disabled={editing} onClick={() => onEdit(line)}>修改明細</button><button disabled={editing} onClick={() => onRemove(line.cartLineId)}>移除</button>
         </article>;
       })}<p>折扣前金額 NT${merchant.subtotal} · 實際折扣 NT${merchant.effectiveDiscount} · 子訂單總額 NT${merchant.total}</p>
-    </div>)}<p>整筆訂單總額 NT${amounts.reduce((sum, merchant) => sum + merchant.total, 0)}</p>{checkout}
+    </div>)}<p>整筆訂單總額 NT${amounts.reduce<Amount>((sum, merchant) => addAmounts(sum, merchant.total), 0)}</p>{checkout}
   </section>;
 }
 
@@ -80,6 +82,8 @@ export function OrderingFront() {
   const [merchant, setMerchant] = useState<Merchant | null>(null);
   const [allItems, setAllItems] = useState<MenuItem[]>([]);
   const [items, setItems] = useState<MenuItem[]>([]);
+  const [loadingMenu, setLoadingMenu] = useState(false);
+  const catalogRequest = useRef(0);
   const [keyword, setKeyword] = useState('');
   const [priceSort, setPriceSort] = useState('');
   const [categoryId, setCategoryId] = useState('');
@@ -92,6 +96,8 @@ export function OrderingFront() {
   const [stored, setStored] = useState<StoredCart>(() => readCart());
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [error, setError] = useState('');
+
+  useEffect(() => () => { catalogRequest.current++; }, []);
 
   useEffect(() => {
     api<Merchant[]>(`/catalog/merchants${nameSort === 'asc' ? '' : '?nameSort=desc'}`).then(setMerchants).catch((error: Error) => setError(error.message));
@@ -146,27 +152,37 @@ export function OrderingFront() {
     finally { setLoadingSelection(false); }
   }
   async function showMenu(next: Merchant) {
+    const request = ++catalogRequest.current;
     setError(''); setMerchant(next); setKeyword(''); setCategoryId(''); setPriceSort(''); setResult(null);
+    setAllItems([]); setItems([]); setLoadingMenu(true);
     try {
       const menu = await api<MenuItem[]>(`/catalog/merchants/${next.merchantId}/menu`);
+      if (request !== catalogRequest.current) return;
       setAllItems(menu); setItems(menu);
-    } catch (error) { setAllItems([]); setItems([]); setError((error as Error).message); }
+    } catch (error) {
+      if (request === catalogRequest.current) setError((error as Error).message);
+    } finally { if (request === catalogRequest.current) setLoadingMenu(false); }
   }
   async function search(event: FormEvent) {
-    event.preventDefault(); setError('');
+    event.preventDefault();
+    if (loadingMenu) return;
+    const request = ++catalogRequest.current;
+    setError('');
     const query = new URLSearchParams();
     if (keyword) query.set('keyword', keyword);
     if (priceSort) query.set('priceSort', priceSort);
     try {
       if (merchant) {
         if (categoryId) query.set('categoryId', categoryId);
-        setItems(await api<MenuItem[]>(`/catalog/merchants/${merchant.merchantId}/menu?${query}`));
+        const menu = await api<MenuItem[]>(`/catalog/merchants/${merchant.merchantId}/menu?${query}`);
+        if (request === catalogRequest.current) setItems(menu);
       } else {
         if (minimumPrice) query.set('minimumPrice', minimumPrice);
         if (maximumPrice) query.set('maximumPrice', maximumPrice);
-        setResult(await api<SearchResult>(`/catalog/search?${query}`));
+        const found = await api<SearchResult>(`/catalog/search?${query}`);
+        if (request === catalogRequest.current) setResult(found);
       }
-    } catch (error) { setError((error as Error).message); }
+    } catch (error) { if (request === catalogRequest.current) setError((error as Error).message); }
   }
   async function saveSelection(line: CartLine) {
     const menu = await api<MenuItem[]>(`/catalog/merchants/${line.item.merchantId}/menu`);
@@ -202,14 +218,15 @@ export function OrderingFront() {
       {merchants.length === 0 ? <p>暫無餐點</p> : merchants.map(merchant => <button key={merchant.merchantId} onClick={() => showMenu(merchant)}>{merchant.name}</button>)}
     </section>
     <section><h2>{merchant ? merchant.name : '全站搜尋'}</h2>
-      {merchant && <button onClick={() => { setMerchant(null); setKeyword(''); setCategoryId(''); setResult(null); }}>返回全站</button>}
+      {merchant && <button onClick={() => { catalogRequest.current++; setMerchant(null); setKeyword(''); setCategoryId(''); setResult(null); setAllItems([]); setItems([]); setLoadingMenu(false); }}>返回全站</button>}
       <form onSubmit={search}><label>{merchant ? '店內搜尋' : '搜尋關鍵字'}<input value={keyword} onChange={event => setKeyword(event.target.value)} /></label>
         <label>品項價格排序<select value={priceSort} onChange={event => setPriceSort(event.target.value)}><option value="">預設排序</option><option value="asc">價格升冪</option><option value="desc">價格降冪</option></select></label>
         {merchant ? <label>分類<select value={categoryId} onChange={event => setCategoryId(event.target.value)}><option value="">全部分類</option>{categories.map(([id, name]) => <option key={id} value={id}>{name}</option>)}<option value="uncategorized">未分類</option></select></label>
-          : <><label>金額下限<input type="number" min="0" step="1" value={minimumPrice} onChange={event => setMinimumPrice(event.target.value)} /></label><label>金額上限<input type="number" min="0" step="1" value={maximumPrice} onChange={event => setMaximumPrice(event.target.value)} /></label></>}
-        <button>搜尋</button>
+          : <><label>金額下限<input inputMode="numeric" value={minimumPrice} onChange={event => setMinimumPrice(event.target.value)} /></label><label>金額上限<input inputMode="numeric" value={maximumPrice} onChange={event => setMaximumPrice(event.target.value)} /></label></>}
+        <button disabled={loadingMenu}>搜尋</button>
       </form>
-      {merchant && allItems.length === 0 && <p>該店家已關店</p>}
+      {loadingMenu && <p role="status">載入菜單</p>}
+      {merchant && !loadingMenu && allItems.length === 0 && <p>該店家已關店</p>}
       {(merchant && allItems.length > 0 && items.length === 0 || result && result.items.length === 0 && result.merchants.length === 0) && <p>查無結果</p>}
       {!merchant && result?.merchants.map(value => <button key={value.merchantId} onClick={() => showMenu(value)}>{value.name}</button>)}
       <div className="item-grid">{shown.map(item => <article key={item.itemId}>

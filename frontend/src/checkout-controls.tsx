@@ -4,13 +4,15 @@ import { useRef, useState } from 'react';
 import { api } from './api';
 import { lineAmounts, merchantAmounts } from './cart';
 import type { CartLine } from './cart';
+import { addAmounts } from './amounts';
+import type { Amount } from './amounts';
 
 interface Amounts {
   merchantAmounts: {
-    merchantId: string; fixedDiscount: number | null; subtotal: number; effectiveDiscount: number; total: number;
-    lines: { cartLineId: string; baseUnitPrice: number; addOnAmount: number; subtotal: number; selectedOptions: { optionId: string; surcharge: number }[] }[];
+    merchantId: string; fixedDiscount: Amount | null; subtotal: Amount; effectiveDiscount: Amount; total: Amount;
+    lines: { cartLineId: string; baseUnitPrice: Amount; addOnAmount: Amount; subtotal: Amount; selectedOptions: { optionId: string; surcharge: Amount }[] }[];
   }[];
-  orderTotal: number;
+  orderTotal: Amount;
 }
 interface Submission {
   outcome: 'submitted' | 'failed' | 'requires_confirmation';
@@ -29,7 +31,7 @@ function confirmedAmounts(lines: CartLine[]): Amounts {
         .map(option => ({ optionId: option.optionId!, surcharge: option.surcharge })),
     })),
   }));
-  return { merchantAmounts: merchants, orderTotal: merchants.reduce((sum, merchant) => sum + merchant.total, 0) };
+  return { merchantAmounts: merchants, orderTotal: merchants.reduce<Amount>((sum, merchant) => addAmounts(sum, merchant.total), 0) };
 }
 
 export function CheckoutControls({ lines, editing, onUpdate, onSubmittingChange }: {

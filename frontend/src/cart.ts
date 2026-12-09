@@ -1,6 +1,8 @@
 // FR-11–FR-15, FR-18–FR-21 | AT-16–AT-20, AT-22–AT-24, AT-40, AT-41, AT-43, AT-49
 // UML: Cart, CartLine and browser tab session storage in sequence-order.
 import type { MenuItem } from './catalog-page';
+import { addAmounts, compareAmounts, discountedAmount, multiplyAmount } from './amounts';
+import type { Amount } from './amounts';
 
 export interface CartLine {
   cartLineId: string;
@@ -67,17 +69,17 @@ export function saveLine(lines: CartLine[], line: CartLine, editingId?: string):
 
 export function lineAmounts(line: CartLine) {
   const surcharge = line.item.optionGroups.flatMap(group => group.options)
-    .filter(option => line.selectedOptionIds.includes(option.optionId!)).reduce((sum, option) => sum + option.surcharge, 0);
-  return { baseUnitPrice: line.item.basePrice, addOnAmount: surcharge * line.quantity, subtotal: (line.item.basePrice + surcharge) * line.quantity };
+    .filter(option => line.selectedOptionIds.includes(option.optionId!)).reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0);
+  return { baseUnitPrice: line.item.basePrice, addOnAmount: multiplyAmount(surcharge, line.quantity), subtotal: multiplyAmount(addAmounts(line.item.basePrice, surcharge), line.quantity) };
 }
 
 export function merchantAmounts(lines: CartLine[]) {
   const merchants = [...new Set(lines.map(line => line.item.merchantId))];
   return merchants.map(merchantId => {
     const ownLines = lines.filter(line => line.item.merchantId === merchantId);
-    const subtotal = ownLines.reduce((sum, line) => sum + lineAmounts(line).subtotal, 0);
+    const subtotal = ownLines.reduce<Amount>((sum, line) => addAmounts(sum, lineAmounts(line).subtotal), 0);
     const discount = ownLines[0].item.fixedDiscount;
-    const effectiveDiscount = discount !== undefined && discount !== null && discount <= subtotal ? discount : 0;
-    return { merchantId, name: ownLines[0].item.merchantName ?? '商家', lines: ownLines, subtotal, effectiveDiscount, total: subtotal - effectiveDiscount };
+    const effectiveDiscount = discount !== undefined && discount !== null && compareAmounts(discount, subtotal) <= 0 ? discount : 0;
+    return { merchantId, name: ownLines[0].item.merchantName ?? '商家', lines: ownLines, subtotal, effectiveDiscount, total: discountedAmount(subtotal, effectiveDiscount) };
   });
 }

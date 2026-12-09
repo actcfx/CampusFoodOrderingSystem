@@ -9,6 +9,7 @@ import { AccountsService, SessionRequest } from './accounts';
 import { CatalogService, validateItemOptions } from './catalog';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from './database';
+import { Amount, addAmounts, compareAmounts, discountedAmount, exactAmount, multiplyAmount, readAmount, storeAmount } from './amounts';
 
 interface CartLineSelection {
   quantity: number;
@@ -27,22 +28,22 @@ export interface Cart {
 }
 
 interface LineAmount {
-  baseUnitPrice: number;
-  addOnAmount: number;
-  subtotal: number;
-  selectedOptions?: { optionId: string; surcharge: number }[];
+  baseUnitPrice: Amount;
+  addOnAmount: Amount;
+  subtotal: Amount;
+  selectedOptions?: { optionId: string; surcharge: Amount }[];
 }
 
 interface AmountBreakdown {
   merchantAmounts: {
     merchantId: string;
-    fixedDiscount?: number | null;
+    fixedDiscount?: Amount | null;
     lines: ({ cartLineId: string } & LineAmount)[];
-    subtotal: number;
-    effectiveDiscount: number;
-    total: number;
+    subtotal: Amount;
+    effectiveDiscount: Amount;
+    total: Amount;
   }[];
-  orderTotal: number;
+  orderTotal: Amount;
 }
 
 interface CartContents extends Cart {
@@ -101,22 +102,22 @@ export class CartService {
         throw new BadRequestException('數量超過可用庫存');
       }
       const surcharge = item.optionGroups.flatMap(group => group.options)
-        .filter(option => line.selectedOptionIds.includes(option.optionId)).reduce((sum, option) => sum + option.surcharge, 0);
+        .filter(option => line.selectedOptionIds.includes(option.optionId)).reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0);
       let merchant = merchantAmounts.find(value => value.merchantId === item.merchantId);
       if (!merchant) {
         merchant = { merchantId: item.merchantId, fixedDiscount: item.fixedDiscount, lines: [], subtotal: 0, effectiveDiscount: 0, total: 0 };
         merchantAmounts.push(merchant);
       }
-      const subtotal = (item.basePrice + surcharge) * line.quantity;
-      merchant.lines.push({ cartLineId: line.cartLineId, baseUnitPrice: item.basePrice, addOnAmount: surcharge * line.quantity, subtotal,
+      const subtotal = multiplyAmount(addAmounts(item.basePrice, surcharge), line.quantity);
+      merchant.lines.push({ cartLineId: line.cartLineId, baseUnitPrice: item.basePrice, addOnAmount: multiplyAmount(surcharge, line.quantity), subtotal,
         selectedOptions: item.optionGroups.flatMap(group => group.options).filter(option => line.selectedOptionIds.includes(option.optionId))
           .map(option => ({ optionId: option.optionId, surcharge: option.surcharge })),
       });
-      merchant.subtotal += subtotal;
-      merchant.effectiveDiscount = item.fixedDiscount !== null && item.fixedDiscount <= merchant.subtotal ? item.fixedDiscount : 0;
-      merchant.total = merchant.subtotal - merchant.effectiveDiscount;
+      merchant.subtotal = addAmounts(merchant.subtotal, subtotal);
+      merchant.effectiveDiscount = item.fixedDiscount !== null && compareAmounts(item.fixedDiscount, merchant.subtotal) <= 0 ? item.fixedDiscount : 0;
+      merchant.total = discountedAmount(merchant.subtotal, merchant.effectiveDiscount);
     }
-    return { lines, amounts: { merchantAmounts, orderTotal: merchantAmounts.reduce((sum, merchant) => sum + merchant.total, 0) } };
+    return { lines, amounts: { merchantAmounts, orderTotal: merchantAmounts.reduce<Amount>((sum, merchant) => addAmounts(sum, merchant.total), 0) } };
   }
 
   private validateLine(line: CartLineSelection) {
@@ -255,7 +256,10 @@ export class OrderSubmissionService {
         if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
         for (const line of merchant.lines) {
           if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
-          if (line.selectedOptions.some(option => !option || typeof option.optionId !== 'string' || !Number.isSafeInteger(option.surcharge))) return fail('確認選項金額資料無效');
+          for (const option of line.selectedOptions) {
+            if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
+            try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
+          }
         }
       }
     }
@@ -283,16 +287,19 @@ export class OrderSubmissionService {
       if (item.inventoryMode === 'QUANTITY') stock.set(item.id, (stock.get(item.id) ?? 0) + line.quantity);
       const selectedOptions = item.optionGroups.flatMap(group => group.options)
         .filter(option => line.selectedOptionIds.includes(option.id))
-        .map(option => ({ optionId: option.id, surcharge: option.surcharge })).sort((a, b) => a.optionId.localeCompare(b.optionId));
-      const surcharge = selectedOptions.reduce((sum, option) => sum + option.surcharge, 0);
+        .map(option => ({ optionId: option.id, surcharge: readAmount(option.surcharge, option.surchargeExact) })).sort((a, b) => a.optionId.localeCompare(b.optionId));
+      const surcharge = selectedOptions.reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0);
       let merchant = amounts.merchantAmounts.find(value => value.merchantId === item.merchantId);
       if (!merchant) {
-        merchant = { merchantId: item.merchantId, fixedDiscount: item.merchant.fixedDiscount, lines: [], subtotal: 0, effectiveDiscount: 0, total: 0 };
+        merchant = { merchantId: item.merchantId,
+          fixedDiscount: item.merchant.fixedDiscount === null ? null : readAmount(item.merchant.fixedDiscount, item.merchant.fixedDiscountExact),
+          lines: [], subtotal: 0, effectiveDiscount: 0, total: 0 };
         amounts.merchantAmounts.push(merchant);
       }
-      const subtotal = (item.basePrice + surcharge) * line.quantity;
-      merchant.lines.push({ cartLineId: line.cartLineId, baseUnitPrice: item.basePrice, selectedOptions, addOnAmount: surcharge * line.quantity, subtotal });
-      merchant.subtotal += subtotal;
+      const basePrice = readAmount(item.basePrice, item.basePriceExact);
+      const subtotal = multiplyAmount(addAmounts(basePrice, surcharge), line.quantity);
+      merchant.lines.push({ cartLineId: line.cartLineId, baseUnitPrice: basePrice, selectedOptions, addOnAmount: multiplyAmount(surcharge, line.quantity), subtotal });
+      merchant.subtotal = addAmounts(merchant.subtotal, subtotal);
     }
     for (const [itemId, quantity] of stock) {
       if (quantity > (itemById.get(itemId)!.stockQuantity ?? 0)) return fail('同品項合計數量超過可用庫存，庫存不足');
@@ -305,9 +312,9 @@ export class OrderSubmissionService {
       if (!pickup) return fail('每家商家的取餐時間須為台北時區當日且仍在未來');
       pickupTimes.set(merchant.merchantId, pickup);
       const discount = merchant.fixedDiscount;
-      merchant.effectiveDiscount = discount !== null && discount !== undefined && discount <= merchant.subtotal ? discount : 0;
-      merchant.total = merchant.subtotal - merchant.effectiveDiscount;
-      amounts.orderTotal += merchant.total;
+      merchant.effectiveDiscount = discount !== null && discount !== undefined && compareAmounts(discount, merchant.subtotal) <= 0 ? discount : 0;
+      merchant.total = discountedAmount(merchant.subtotal, merchant.effectiveDiscount);
+      amounts.orderTotal = addAmounts(amounts.orderTotal, merchant.total);
     }
     // Compare every selected price and the configured discount, even if the final total is unchanged.
     const confirmed = confirmation.confirmedAmounts;
@@ -333,20 +340,31 @@ export class OrderSubmissionService {
       }, data: { stockQuantity: { decrement: quantity } } });
       if (deducted.count !== 1) throw new BadRequestException('庫存不足，請調整購物車後重新確認');
     }
+    const orderTotal = storeAmount(amounts.orderTotal);
     const order = await transaction.order.create({ data: {
-      studentAccountId, total: amounts.orderTotal,
-      suborders: { create: amounts.merchantAmounts.map(merchant => ({
-        merchantId: merchant.merchantId, pickupTime: pickupTimes.get(merchant.merchantId)!, discount: merchant.effectiveDiscount, total: merchant.total,
-        lines: { create: lines.filter(line => itemById.get(line.itemId)!.merchantId === merchant.merchantId).map(line => {
-          const item = itemById.get(line.itemId)!;
-          return { itemId: item.id, itemNameSnapshot: item.name, basePriceSnapshot: item.basePrice,
-            quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: item.inventoryMode === 'QUANTITY' ? line.quantity : 0,
-            selectedOptions: { create: item.optionGroups.flatMap(group => group.options)
-              .filter(option => line.selectedOptionIds.includes(option.id))
-              .map(option => ({ optionNameSnapshot: option.name, surchargeSnapshot: option.surcharge })) },
-          };
-        }) },
-      })) },
+      studentAccountId, total: orderTotal.legacy, totalExact: orderTotal.exact,
+      suborders: { create: amounts.merchantAmounts.map(merchant => {
+        const discount = storeAmount(merchant.effectiveDiscount);
+        const total = storeAmount(merchant.total);
+        return {
+          merchantId: merchant.merchantId, pickupTime: pickupTimes.get(merchant.merchantId)!,
+          discount: discount.legacy, discountExact: discount.exact, total: total.legacy, totalExact: total.exact,
+          lines: { create: lines.filter(line => itemById.get(line.itemId)!.merchantId === merchant.merchantId).map(line => {
+            const item = itemById.get(line.itemId)!;
+            const price = storeAmount(readAmount(item.basePrice, item.basePriceExact));
+            return { itemId: item.id, itemNameSnapshot: item.name,
+              basePriceSnapshot: price.legacy, basePriceSnapshotExact: price.exact,
+              quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: item.inventoryMode === 'QUANTITY' ? line.quantity : 0,
+              selectedOptions: { create: item.optionGroups.flatMap(group => group.options)
+                .filter(option => line.selectedOptionIds.includes(option.id))
+                .map(option => {
+                  const surcharge = storeAmount(readAmount(option.surcharge, option.surchargeExact));
+                  return { optionNameSnapshot: option.name, surchargeSnapshot: surcharge.legacy, surchargeSnapshotExact: surcharge.exact };
+                }) },
+            };
+          }) },
+        };
+      }) },
     } });
     return { outcome: 'submitted', orderId: order.orderId };
   }

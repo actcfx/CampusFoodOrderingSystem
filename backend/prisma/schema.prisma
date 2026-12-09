@@ -3,7 +3,7 @@
 // FR-30, FR-32 | UML: domain-class StudentAccount, MerchantAccount, AdministratorAccount,
 // Merchant, Category, Item, OptionGroup, CustomOption, Order, Suborder, OrderLine and SelectedOption;
 // Merchant Account Store and Administrator Account Store in sequence-admin.
-// AT-01–AT-05, AT-10–AT-16, AT-32, AT-33, AT-39.
+// AT-01–AT-05, AT-10–AT-16, AT-22–AT-24, AT-27, AT-32, AT-33, AT-39, AT-43, AT-48, AT-50.
 
 generator client {
   provider = "prisma-client-js"
@@ -43,6 +43,8 @@ model Merchant {
   description   String            @default("")
   active        Boolean
   fixedDiscount Int?
+  // FR-18–FR-21: canonical decimal text for amounts beyond the legacy Int range.
+  fixedDiscountExact String?
   accounts      MerchantAccount[]
   categories    Category[]
   items         Item[]
@@ -66,6 +68,7 @@ model Item {
   id              String        @id @default(cuid())
   name            String
   basePrice       Int
+  basePriceExact  String?
   image           String?
   listed          Boolean
   inventoryMode   InventoryMode
@@ -92,6 +95,7 @@ model CustomOption {
   id            String      @id @default(cuid())
   name          String
   surcharge     Int
+  surchargeExact String?
   optionGroupId String
   optionGroup   OptionGroup @relation(fields: [optionGroupId], references: [id], onDelete: Cascade)
 }
@@ -99,6 +103,7 @@ model CustomOption {
 model Order {
   orderId          String          @id @default(cuid())
   total            Int
+  totalExact       String?
   studentAccountId String
   student          StudentAccount @relation(fields: [studentAccountId], references: [id])
   suborders        Suborder[]
@@ -118,7 +123,9 @@ model Suborder {
   status     SuborderStatus @default(PENDING)
   pickupTime DateTime
   discount   Int
+  discountExact String?
   total      Int
+  totalExact String?
   orderId    String
   order      Order          @relation(fields: [orderId], references: [orderId])
   merchantId String
@@ -130,6 +137,7 @@ model OrderLine {
   id                String           @id @default(cuid())
   itemNameSnapshot  String
   basePriceSnapshot Int
+  basePriceSnapshotExact String?
   quantity          Int
   note              String?
   deductedStockQuantity Int         @default(0)
@@ -144,6 +152,7 @@ model SelectedOption {
   id                 String    @id @default(cuid())
   optionNameSnapshot String
   surchargeSnapshot  Int
+  surchargeSnapshotExact String?
   orderLineId         String
   orderLine           OrderLine @relation(fields: [orderLineId], references: [id])
 }

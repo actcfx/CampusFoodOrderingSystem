@@ -5,6 +5,7 @@ import { BadRequestException, Body, Controller, Get, Injectable, NotFoundExcepti
 import { Prisma, SuborderStatus } from '@prisma/client';
 import { AccountsService, SessionRequest } from './accounts';
 import { PrismaService } from './database';
+import { Amount, addAmounts, multiplyAmount, readAmount } from './amounts';
 
 type AggregateStatus = 'SUBMITTED' | 'IN_PREPARATION' | 'COMPLETE' | 'PICKED_UP' | 'REJECTED';
 type SuborderStatusGroups = Partial<Record<SuborderStatus, string[]>>;
@@ -27,14 +28,16 @@ function visibleSuborder(suborder: StoredSuborder) {
   return {
     suborderId: suborder.suborderId,
     merchant: { merchantId: suborder.merchantId, name: suborder.merchant.name },
-    status: suborder.status, pickupTime: suborder.pickupTime.toISOString(), discount: suborder.discount, total: suborder.total,
+    status: suborder.status, pickupTime: suborder.pickupTime.toISOString(),
+    discount: readAmount(suborder.discount, suborder.discountExact), total: readAmount(suborder.total, suborder.totalExact),
     lines: suborder.lines.map(line => {
-      const surcharge = line.selectedOptions.reduce((sum, option) => sum + option.surchargeSnapshot, 0);
+      const price = readAmount(line.basePriceSnapshot, line.basePriceSnapshotExact);
+      const surcharge = line.selectedOptions.reduce<Amount>((sum, option) => addAmounts(sum, readAmount(option.surchargeSnapshot, option.surchargeSnapshotExact)), 0);
       return {
-        itemNameSnapshot: line.itemNameSnapshot, basePriceSnapshot: line.basePriceSnapshot,
+        itemNameSnapshot: line.itemNameSnapshot, basePriceSnapshot: price,
         quantity: line.quantity, note: line.note,
-        selectedOptions: line.selectedOptions.map(option => ({ optionNameSnapshot: option.optionNameSnapshot, surchargeSnapshot: option.surchargeSnapshot })),
-        addOnAmount: surcharge * line.quantity, subtotal: (line.basePriceSnapshot + surcharge) * line.quantity,
+        selectedOptions: line.selectedOptions.map(option => ({ optionNameSnapshot: option.optionNameSnapshot, surchargeSnapshot: readAmount(option.surchargeSnapshot, option.surchargeSnapshotExact) })),
+        addOnAmount: multiplyAmount(surcharge, line.quantity), subtotal: multiplyAmount(addAmounts(price, surcharge), line.quantity),
       };
     }),
   };
@@ -85,7 +88,7 @@ export class SuborderService {
     if (!order) throw new NotFoundException('找不到本人訂單');
     return {
       orderId: order.orderId, suborders: order.suborders.map(visibleSuborder), suborderIdsByStatus: groupSuborders(order.suborders),
-      total: order.total, aggregateStatus: aggregateOrderStatus(order.suborders.map(suborder => suborder.status)),
+      total: readAmount(order.total, order.totalExact), aggregateStatus: aggregateOrderStatus(order.suborders.map(suborder => suborder.status)),
     };
   }
 

@@ -49,6 +49,8 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 | T9 | 人類（由 Claude 代為執行） | 程式與測試@`7955edea54589d884520d85e894b10282b1fce4f` | Node 22：後端 59/59、前端 10/10、端對端 55/56（AT-41 有一項失敗） | T7、T8 | 全部測試通過，或失敗項目已列出 | done | — |
 | T10 | critic (CODE) | 上表 G6 版本的 `spec.md`、`uml/`、`acceptance.md`；程式與測試@`7955edea54589d884520d85e894b10282b1fce4f` | findings（AMBIGUOUS 0、MISSING 1、CONFLICT 5、INVENTED 0） | T9 | 報告完成 | done | — |
 | T11 | tracer (TEST) | 上表版本的 `traceability.md`、`spec.md`、`acceptance.md`；測試@`7955edea54589d884520d85e894b10282b1fce4f`；CR-005 | `traceability.md` 測試案例欄 | T9 | 沒有空白對應或已列出 | done | G7 |
+| G7 程式補正 | implementer | 上表 G6 版本；程式@`c97bfcc9f8755e3c8e014d3dc73dabdf4087b2a5` | `frontend/src/`、`backend/src/`、`backend/prisma/` 的指定補正 | T10、人工指定處置 | F-03、F-04、F-05、F-06 | done | G7 |
+| G7 測試補正 | tester (TESTS) | 上表 G6 版本；測試@`c97bfcc9f8755e3c8e014d3dc73dabdf4087b2a5` | `e2e/tests/cart.spec.ts`、`backend/test/` 的測試設定 | T10、人工指定處置 | F-01、G7-09 | done | G7 |
 | T12 | 兩位人類、implementer | 程式@<G7 hash>、`acceptance.md` | `reviews/bolt-02-uat.md`；缺陷修正 | G7 | 每個 AT 都有結果；缺陷已修正並重測，或已延後 | todo | — |
 | T13 | Orchestrator、Reviewer | 本 Bolt 所有紀錄 | 審查紀錄、usage log、transcript、指標 | T12 | 所有紀錄完成 | todo | G8 |
 
@@ -91,7 +93,13 @@ T10 的 CODE 審查以已核准文件及 Orchestrator 提供的指定版本程�
 
 T11 已核對 34 項 FR/NFR、8 項 SC 與 50 個 AT。每項需求皆有案例，每個 AT 皆有自動化測試命名對應，沒有孤立案例。`acceptance.md` 的覆蓋索引漏列 FR-10 的 AT-10，追溯表已依案例正文補列。已依 CR-005 為 FR-04、FR-05、FR-08 補上來源。AT-41 已有追溯連結，失敗結果記在 T9。詳見[測試案例追溯](../../specs/001-campus-ordering/traceability.md#測試案例追溯)。
 
-停在 G7，等候人工審查 T9 結果及 T10 findings 的處置。T12 等待 G7 核准。
+G7 測試補正已完成。F-01 在快轉前及首次重新整理後確認 AT-41 的修改數量與備註，沿用原逾時預期。G7-09 在 `backend/test/tsconfig.json` 啟用 `isolatedModules`。Node 22.23.4 限定驗證通過 AT-41 三次重複執行（3/3）與後端測試（3/3），未再出現 ts-jest 警告。測試補正無需新增套件或 npm script。
+
+G7 程式補正已完成。F-03 等候目前的圖片讀取完成再送出，忽略已被取代的讀取回呼。F-04 保存未修改庫存的品項時沿用資料庫現值。F-05 載入新商家的菜單時清空前一家的品項，僅套用目前菜單或搜尋請求的回應。F-06 以 `BigInt` 精確計算金額，超過 SQLite Prisma `Int` 欄位範圍的金額保存為十進位文字。超過 JavaScript 安全整數範圍的 API 金額以十進位字串傳遞，原有金額可繼續讀取。
+
+G7 補正後在 Node 22 的完整測試通過後端 59/59、前端 10/10、端對端 56/56，前後端建置通過。隔離驗證確認大額送單與明細查詢保有精度，原有資料庫推送新 schema 後仍保留既有金額與庫存。無需新增套件或 npm script。使用中的資料庫須以後端現有 `npm run db:push` 更新欄位，並使用 `npm run db:generate` 重新產生 Prisma Client。
+
+停在 G7，等待人工核准。T12 等待 G7 核准，追溯工作等待人工指示。
 
 ## 平行執行
 
