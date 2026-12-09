@@ -72,6 +72,7 @@
 | 2026-12-09 | Bolt 02 / G7 修正（F-06 第 2 次） | Codex（gpt-6.2-sol，high；implementer gpt-6.1-sol） | 主執行緒、implementer | 依 PO 選項 A，把金額改為每個金額一個 BigInt 欄位（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 8 個金額欄位改為 BigInt，刪除 `…Exact` 欄位與舊資料相容邏輯；後端以 bigint 計算，API 與前端一律以十進位字串表示金額 | 未修改測試，既有測試因型態改變而失敗（後端 45／59、E2E 47／56），須交 tester 調整 | ＋15 | actcfx |
 | 2026-12-09 | Bolt 02 / G7 測試型態調整 | Codex（gpt-6.2-sol，high；tester gpt-6.1-sol） | 主執行緒、tester（TESTS） | 依 F-06 第 2 次的型態改變，調整 7 個測試檔的金額型態檢查（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | Prisma 檢查改為 bigint，HTTP 與前端改為十進位字串，AT-20 序列化前轉換 bigint；預期數值與行為不變 | 無 | ＋10 | actcfx |
 | 2026-12-09 | Bolt 02 / G7 審查與 T9 重跑 | Claude Opus 5.5 | （非 Codex agent） | 整理 G7 的 10 項處置；撰寫 G7 修正、F-06、tester 與 tracer 指令；檢查 F-06 第 1 次做法；比對 tester 修改前後的數值；代人類重跑 T9 | F-06 改為單一 BigInt 欄位（PO 選項 A）；確認測試數值未變；T9：後端 59／59、前端 10／10、E2E 56／56 | G7 修正第 1 次未計時（PO 補登 30 分鐘）；F-04 未採用 critic「偵測衝突」的建議，因 spec 未定義衝突行為 | ＋30 | actcfx |
+| 2026-12-09 | Bolt 02 / G7 再審 | Codex（gpt-6.2-sol，high；tracer gpt-6-luna；critic gpt-6.1-sol） | 主執行緒、tracer（CODE）、critic（CODE，限定範圍） | 以 `762b4be` 更新追溯表程式模組欄與開頭說明，並再審 F-01、F-03 至 F-06、G7-09（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 追溯表：34 條需求皆對應目前程式，所有程式模組皆有需求 ID；F-01、F-03、F-04、F-05、G7-09 已解決 | F-06 部分解決：確認後總額超過 SQLite 有號 64 位元上限時回傳 HTTP 500（交易回復，不建立訂單） | ＋15 | actcfx |
 
 ## AI 錯誤案例
 

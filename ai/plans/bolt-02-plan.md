@@ -46,7 +46,7 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 | T8 補正 | tester (TESTS)，前端與端對端平行 | 上表版本的 `spec.md`、`acceptance.md`；既有測試 | `frontend/test/interface.spec.tsx`、`e2e/tests/cart.spec.ts` | G6、T8 | AT-16 等候購物車更新，AT-40 定位正確品項，AT-41 精確驗證 600000 ms | done | — |
 | T7 補正（AT-16） | implementer | 上表 G6 版本；第 3 輪程式與 AT-16 測試@`3be51aaa16cbac71a25a6e5098c18e087e47bc30` | `frontend/src/ordering-front.tsx`、`frontend/src/cart.ts` | G6、T7、T8 | 有效選項可儲存；編輯選項後可將無選項品項加入為第二筆 | done | 等待人工指示後開始 T9 |
 | T8 補正（AT-37） | tester (TESTS) | 上表 G6 版本；既有 AT-37 測試@`3be51aaa16cbac71a25a6e5098c18e087e47bc30` | `e2e/tests/checkout.spec.ts` 的 AT-37 | G6、T7、T8 | 分別斷言子訂單總額與整筆訂單總額，保留原驗收預期 | done | 等待人工指示後開始 T9 |
-| T9 | 人類（由 Claude 代為執行） | 程式與測試@`7955edea54589d884520d85e894b10282b1fce4f` | Node 22：後端 59/59、前端 10/10、端對端 55/56（AT-41 有一項失敗） | T7、T8 | 全部測試通過，或失敗項目已列出 | done | — |
+| T9 | 人類（由 Claude 代為執行） | G7 補正後的程式與測試@`762b4be1bb215aad59be8b4694494d2dae3ab834` | Node 22 重跑：後端 59/59、前端 10/10、端對端 56/56 | T7、T8 | 全部測試通過，或失敗項目已列出 | done | — |
 | T10 | critic (CODE) | 上表 G6 版本的 `spec.md`、`uml/`、`acceptance.md`；程式與測試@`7955edea54589d884520d85e894b10282b1fce4f` | findings（AMBIGUOUS 0、MISSING 1、CONFLICT 5、INVENTED 0） | T9 | 報告完成 | done | — |
 | T11 | tracer (TEST) | 上表版本的 `traceability.md`、`spec.md`、`acceptance.md`；測試@`7955edea54589d884520d85e894b10282b1fce4f`；CR-005 | `traceability.md` 測試案例欄 | T9 | 沒有空白對應或已列出 | done | G7 |
 | G7 程式補正 | implementer | 上表 G6 版本；程式@`c97bfcc9f8755e3c8e014d3dc73dabdf4087b2a5` | `frontend/src/`、`backend/src/`、`backend/prisma/` 的指定補正 | T10、人工指定處置 | F-03、F-04、F-05、F-06 | done | G7 |
@@ -81,7 +81,7 @@ T7 已交付 FR-16、FR-17、FR-22 至 FR-31、FR-33，並完成 FR-13 的商家
 
 AT-16 補正於發送非同步儲存前檢查選項限制。無選項品項可直接加入一份，再視需要調整本次加入的數量及備註。限定 Vitest 及訪客、學生兩個 Playwright 案例皆通過。相關購物車瀏覽器檢查通過 13/14；AT-41 的「最後修改」案例仍在非同步儲存完成前快轉並重新整理，隔離診斷加上儲存完成的等候後通過 2/2。AT-37 僅修正測試，分別斷言子訂單及整筆訂單皆顯示 NT$50，保留送單及付款欄位的檢查；合併補正後限定 Playwright 通過 1/1。完整測試結果見 T9。
 
-T9 由 Claude 代人工在 Node 22 執行。唯一失敗是 AT-41「restarts the guest expiry period at the last modification」；前一次執行通過。本次可能在編輯儲存完成前重新整理，原因尚待確認。
+T9 初次記錄的版本為 `7955edea54589d884520d85e894b10282b1fce4f`，後端 59/59、前端 10/10、端對端 55/56。唯一失敗為 AT-41「restarts the guest expiry period at the last modification」，當時懷疑重新整理早於編輯儲存完成。G7 補正後，Claude 代人工以 Node 22 重跑 `762b4be1bb215aad59be8b4694494d2dae3ab834`，後端 59/59、前端 10/10、端對端 56/56 全數通過。
 
 T10 的 CODE 審查以已核准文件及 Orchestrator 提供的指定版本程式與測試摘錄為基礎，需求與案例 ID 註記另以全檔掃描核對。AMBIGUOUS 與 INVENTED 各 0 項，以下 6 項待 G7 處置。
 
