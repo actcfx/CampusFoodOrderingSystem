@@ -40,3 +40,15 @@
 2026-12-06	02	G6	審查	actcfx			7	G6 審查 21:05–21:12（依 reviews/bolt-02-g6.md）
 2026-12-06	02	S8	審查	actcfx			10	actcfx 審查 S8 驗收案例；依 usage-log 工時表補登
 2026-12-06	02	CR-005	審查	actcfx			15	actcfx 審查 CR-005；依 usage-log 工時表補登
+2026-12-07	02	G6	審查	BSugarSweet			10	審查 PR #19（2026-12-07 合併）；依 usage-log 工時表補登
+2026-12-07	02	S9-R1	AI	actcfx	22:00	22:28	28	Codex implementer 第 1 輪與 tester TESTS
+2026-12-08	02	S9-R2	AI	actcfx	05:44	06:07	22	Codex implementer 第 2 輪
+2026-12-09	02	S9-R3	AI	actcfx	02:00	02:08	8	Codex implementer 第 3 輪與 tester 修正 AT-16、40、41
+2026-12-09	02	S9-R3	AI	actcfx	02:09	02:13	4	Codex implementer 第 3 輪（續）
+2026-12-09	02	S9-FIX	AI	actcfx	02:21	02:31	11	Codex implementer 修正 AT-16、tester 修正 AT-37
+2026-12-09	02	S9-REVIEW	AI	actcfx	14:27	15:01	34	Codex critic CODE 與 tracer TEST
+2026-12-09	02	G7	AI	actcfx			30	Codex implementer F-03 至 F-06、tester F-01、G7-09；當時未計時，依 PO 提供的時間補登
+2026-12-09	02	G7	AI	actcfx	15:24	15:31	7	Codex implementer F-06 改為單一 BigInt 欄位
+2026-12-09	02	G7	AI	actcfx	20:04	20:10	6	Codex tester 調整金額型態的測試
+2026-12-09	02	G7	AI	actcfx	20:14	20:18	4	Codex tracer CODE 與 critic CODE 限定範圍再審
+2026-12-09	02	G7	審查	actcfx			6	G7 審查 20:22–20:28（依 reviews/bolt-02-g7.md）

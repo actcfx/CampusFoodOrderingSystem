@@ -1,85 +1,28 @@
-// FR-01, FR-02, FR-03, FR-12, FR-18, FR-21, FR-31, FR-32, NFR-01
-// UML: UC_Browse, UC_Register, UC_Login, UC_Cart, web application boundary;
-// Student UI in sequence-order, Merchant Back Office in sequence-catalog and Administration System in sequence-admin.
-import type { ReactNode } from 'react';
-
-function StudentSignIn() {
-  return (
-    <main>
-      <h1>學生登入</h1>
-      <form onSubmit={(event) => event.preventDefault()}>
-        <label>學號 <input name="studentNumber" autoComplete="username" /></label>
-        <label>密碼 <input name="password" type="password" autoComplete="current-password" /></label>
-        <button type="button" disabled>登入</button>
-      </form>
-      <p><a href="/student/register">註冊學生帳號</a></p>
-    </main>
-  );
-}
-
-function StudentRegistration() {
-  return (
-    <main>
-      <h1>註冊學生帳號</h1>
-      <form onSubmit={(event) => event.preventDefault()}>
-        <label>學號 <input name="studentNumber" autoComplete="username" /></label>
-        <label>暱稱 <input name="nickname" autoComplete="nickname" /></label>
-        <label>密碼 <input name="password" type="password" autoComplete="new-password" /></label>
-        <button type="button" disabled>註冊</button>
-      </form>
-      <p><a href="/student/sign-in">學生登入</a></p>
-    </main>
-  );
-}
-
-function MerchantSignIn() {
-  return (
-    <main>
-      <h1>商家後台登入</h1>
-      <form onSubmit={(event) => event.preventDefault()}>
-        <label>帳號 <input name="account" autoComplete="username" /></label>
-        <label>密碼 <input name="password" type="password" autoComplete="current-password" /></label>
-        <button type="button" disabled>登入</button>
-      </form>
-    </main>
-  );
-}
-
-function AdministratorSignIn() {
-  return <main><h1>後台管理系統登入</h1></main>;
-}
-
-function OrderingFront() {
-  return (
-    <main>
-      <h1>校園點餐系統</h1>
-      <nav aria-label="登入">
-        <ul>
-          <li><a href="/student/sign-in">學生登入</a></li>
-          <li><a href="/merchant/sign-in">商家後台登入</a></li>
-          <li><a href="/administration/sign-in">後台管理系統登入</a></li>
-        </ul>
-      </nav>
-      <section aria-labelledby="merchants">
-        <h2 id="merchants">商家</h2>
-        <p>暫無餐點</p>
-      </section>
-      <section aria-labelledby="cart">
-        <h2 id="cart">購物車</h2>
-        <p>整筆總額 NT$0</p>
-      </section>
-    </main>
-  );
-}
-
-const screens = new Map<string, ReactNode>([
-  ['/', <OrderingFront />],
-  ['/student/sign-in', <StudentSignIn />],
-  ['/student/register', <StudentRegistration />],
-  ['/merchant/sign-in', <MerchantSignIn />],
-  ['/administration/sign-in', <AdministratorSignIn />],
-]);
+// FR-01–FR-33, NFR-01
+// AT-01–AT-50
+// UML: Student UI, Merchant Back Office, Administration System, UC_Login, UC_Register, CartLine.
+import { Administration, RoleGate, SignIn, StudentRegistration } from './account-pages';
+import { MerchantBackOffice } from './catalog-page';
+import { OrderingFront } from './ordering-front';
+import { OrderList, OrderPage } from './order-pages';
+import './styles.css';
 
 export function App() {
-  return screens.get(window.location.pathname) ?? <main><a href="/">返回點餐前台</a></main>;
+  const details = window.location.pathname.match(/^\/(student|merchant)\/orders\/([^/]+)$/);
+  if (details) {
+    const role = details[1] as 'student' | 'merchant';
+    return <RoleGate role={role}><OrderPage orderId={decodeURIComponent(details[2])} merchant={role === 'merchant'} result={role === 'student' && new URLSearchParams(window.location.search).get('result') === '1'} /></RoleGate>;
+  }
+  switch (window.location.pathname) {
+    case '/': return <OrderingFront />;
+    case '/student/orders': return <RoleGate role="student"><OrderList /></RoleGate>;
+    case '/merchant/orders': return <RoleGate role="merchant"><OrderList merchant /></RoleGate>;
+    case '/student/sign-in': return <SignIn role="student" />;
+    case '/student/register': return <StudentRegistration />;
+    case '/merchant/sign-in': return <SignIn role="merchant" />;
+    case '/administration/sign-in': return <SignIn role="administrator" />;
+    case '/merchant': return <RoleGate role="merchant"><MerchantBackOffice /></RoleGate>;
+    case '/administration': return <RoleGate role="administrator"><Administration /></RoleGate>;
+    default: return <main><a href="/">返回點餐前台</a></main>;
+  }
 }

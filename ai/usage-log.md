@@ -59,6 +59,22 @@
 | 2026-12-06 | Bolt 02 / G6 修正 | Codex（gpt-6.2-sol，high；tester gpt-6.1-sol） | 主執行緒、tester（CASES） | 依 G6-01 修正 `acceptance.md` 第 4 行（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 需求基準改為 `880ab49`，並註明 G1 輸入 `a682b91` | 無 | ＋2 | actcfx |
 | 2026-12-06 | Bolt 02 / G6 審查 | Claude Opus 5.5 | （非 Codex agent） | 開啟並起草 `reviews/bolt-02-g6.md`；整理 F-01 至 F-07 與 CR-005 的處置；撰寫 G6-01 修正指令 | G6 紀錄草稿；G6-01 | 無 | ＋15 | actcfx |
 | 2026-12-06 | Bolt 02 / G6 結案與 PR | Claude Opus 5.5 | （非 Codex agent） | 關閉 G6 並更新審查版本 hash；記錄 G6 審查時間與工時表 S8、CR-005、G6 三列；記錄 CR-005 的 PO 重新核准；起草 G6 PR 說明 | G6 紀錄、CR-005 結案紀錄、工時表、PR 說明 | 漏記：`44d9f3e` commit 前未加本列，PO 提醒後補上 | ＋10 | actcfx |
+| 2026-12-07 | Bolt 02 / PR #18、#19、#20 | Claude Opus 5.5 | （非 Codex agent） | 查出 PR #18 由提出者在 G6 核准前合併；說明 revert 與 force push 的差異、指令與風險；確認 force push 結果與 GitHub「Revert」按鈕留下的分支；確認 PR #19、#20；修正工時表 G6 列並補登 timelog | 改用 force push 讓 `main` 回到 `150cac0`（PO 選擇，由人類執行）；修正工時表 G6 列少一欄 | 第一次建議以 revert 處理：PO 改用 force push。本列原應於 `75f4101` 加入但漏寫，2026-12-09 補上 | ＋15 | actcfx |
+| 2026-12-07 | Bolt 02 / S9 第 1 輪 | Codex（gpt-6.2-sol，high；implementer、tester gpt-6.1-sol） | 主執行緒、implementer、tester（TESTS） | 依 `ai/prompts.md`「實作 Bolt / S9」，以 `e939194` 實作 FR-01、FR-02、FR-06 至 FR-11、FR-32、NFR-01，並平行撰寫 AT-01 至 AT-50 的自動化測試 | 後端、前端建置通過；寫入位置皆在允許範圍；無寫死的密碼；新增 `backend/prisma/seed.js` 與 `.env.example` | 後端測試 31 通過、28 失敗，失敗案例皆屬第 2、3 輪需求（AT-06、08、09、22、24、30 至 36、42、46、47、50） | ＋120 | actcfx |
+| 2026-12-07 | Bolt 02 / S9 第 1 輪檢查 | Claude Opus 5.5 | （非 Codex agent） | 檢查寫入範圍、密碼與 FR/AT 標註；以臨時虛構密碼環境變數執行後端與前端測試，對照失敗案例與輪次 | 後端 31／59、前端 10／10 通過；失敗案例皆屬後續輪次 | 未執行 E2E（需要啟動前後端） | ＋15 | actcfx |
+| 2026-12-08 | Bolt 02 / S9 第 2 輪 | Codex（gpt-6.2-sol，high；implementer gpt-6.1-sol） | 主執行緒、implementer | 依 `ai/prompts.md`「實作 Bolt / S9」實作第 2 輪：FR-03 至 FR-05、FR-12 至 FR-15、FR-18 至 FR-21 | 後端第 2 輪案例全部通過（後端 38／59）；同分頁購物車 `frontend/src/cart.ts` | 前端 AT-16 由通過變失敗；E2E AT-40、AT-41（600000 ms）失敗，Codex 判斷為測試寫法問題，交 tester 修正 | ＋90 | actcfx |
+| 2026-12-08 | Bolt 02 / S9 第 2 輪檢查 | Claude Opus 5.5 | （非 Codex agent） | 檢查寫入範圍；以臨時虛構密碼執行後端、前端與 E2E 測試；分析 AT-16、40、41；撰寫 tester 修正指令（`ai/prompts.md` 沒有對應指令） | AT-16 確認為測試未等待畫面更新；建議第 3 輪時平行修正測試（PO 回答「是」） | E2E 在 15 分鐘上限時中止，只跑 39 個；AT-40、AT-41 的原因未驗證 | ＋20 | actcfx |
+| 2026-12-09 | Bolt 02 / S9 第 3 輪 | Codex（gpt-6.2-sol，high；implementer、tester gpt-6.1-sol） | 主執行緒、implementer、tester（TESTS） | 依 `ai/prompts.md`「實作 Bolt / S9」實作第 3 輪：FR-16、FR-17、FR-22 至 FR-31、FR-33；tester 平行修正 AT-16、40、41（修正指令由 Claude 撰寫） | 後端 59／59 通過；E2E 53／56；AT-40、AT-41 修正後通過；新增 `OrderConfirmation` 供重試取得原結果 | AT-16（前端與 E2E）仍失敗，判斷為程式問題；AT-37 選擇器同時找到兩個總額 | ＋120 | actcfx |
+| 2026-12-09 | Bolt 02 / S9 第 3 輪檢查 | Claude Opus 5.5 | （非 Codex agent） | 檢查寫入範圍；重新產生 Prisma Client；以臨時虛構密碼執行後端、前端與完整 E2E；分析 AT-16、AT-37；關閉第 2 輪 E2E 遺留的測試後端 | AT-16 改判為程式問題（第 2 輪判為測試寫法，判斷不完整）；AT-37 判為測試選擇器問題 | 第 2 輪 E2E 以 `timeout` 中止時未關閉 Playwright 啟動的後端，佔用 port 3000 約 20 小時 | ＋20 | actcfx |
+| 2026-12-09 | Bolt 02 / S9 修正 AT-16、AT-37 | Codex（gpt-6.2-sol，high；implementer、tester gpt-6.1-sol） | 主執行緒、implementer、tester（TESTS） | implementer 修正 AT-16（FR-11），tester 修正 AT-37 選擇器（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 選項上下限改在非同步儲存前檢查，無選項品項可直接加入；AT-37 分別檢查子訂單總額與整筆訂單總額 | Codex 回報 AT-41 偶爾在修改存檔完成前重新整理 | ＋30 | actcfx |
+| 2026-12-09 | Bolt 02 / T9 測試執行 | Claude Opus 5.5 | （非 Codex agent） | 依 PO 選擇（選項 A）代人類執行 T9：Node 22、臨時虛構密碼環境變數，執行後端、前端與完整 E2E，結束後關閉測試伺服器 | 後端 59／59、前端 10／10、E2E 55／56 | AT-41「以最後修改重新計時」失敗（上一輪通過，結果不穩定），列入 G7。T9 計畫執行者為人類，本次由 Claude 代為執行 | ＋20 | actcfx |
+| 2026-12-09 | Bolt 02 / S9 審查（T10、T11） | Codex（gpt-6.2-sol，high；critic gpt-6.1-sol；tracer gpt-6-luna） | 主執行緒、critic（CODE）、tracer（TEST） | 依 `ai/prompts.md`「實作 Bolt / S9」第二段，以 `7955ede` 平行執行 critic（CODE）與 tracer（TEST），並記錄 T9 | critic：MISSING 1（F-02）、CONFLICT 5（F-01、F-03 至 F-06）；tracer：34 條需求、8 個 SC、50 個 AT 皆有對應，補上 FR-10→AT-10，FR-04、FR-05、FR-08 加入 CR-005 來源 | critic 只靜態審查主執行緒轉述的摘錄；tracer 未更新追溯表開頭說明，程式模組欄仍為架構雛形的對應 | ＋30 | actcfx |
+| 2026-12-09 | Bolt 02 / G7 修正（第 1 次） | Codex（gpt-6.2-sol，high；implementer、tester gpt-6.1-sol） | 主執行緒、implementer、tester（TESTS） | 依 G7 處置修正 F-03 至 F-06、F-01、G7-09（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | F-03、F-04、F-05、F-01、G7-09 的修正；Codex 回報後端 59／59、前端 10／10、E2E 56／56 | F-06 以 8 個 `…Exact String?` 欄位與原 Int 欄位並存、API 回傳數字或字串：PO 拒絕（選項 A），改為單一 BigInt 欄位 | ＋20 | actcfx |
+| 2026-12-09 | Bolt 02 / G7 修正（F-06 第 2 次） | Codex（gpt-6.2-sol，high；implementer gpt-6.1-sol） | 主執行緒、implementer | 依 PO 選項 A，把金額改為每個金額一個 BigInt 欄位（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 8 個金額欄位改為 BigInt，刪除 `…Exact` 欄位與舊資料相容邏輯；後端以 bigint 計算，API 與前端一律以十進位字串表示金額 | 未修改測試，既有測試因型態改變而失敗（後端 45／59、E2E 47／56），須交 tester 調整 | ＋15 | actcfx |
+| 2026-12-09 | Bolt 02 / G7 測試型態調整 | Codex（gpt-6.2-sol，high；tester gpt-6.1-sol） | 主執行緒、tester（TESTS） | 依 F-06 第 2 次的型態改變，調整 7 個測試檔的金額型態檢查（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | Prisma 檢查改為 bigint，HTTP 與前端改為十進位字串，AT-20 序列化前轉換 bigint；預期數值與行為不變 | 無 | ＋10 | actcfx |
+| 2026-12-09 | Bolt 02 / G7 審查與 T9 重跑 | Claude Opus 5.5 | （非 Codex agent） | 整理 G7 的 10 項處置；撰寫 G7 修正、F-06、tester 與 tracer 指令；檢查 F-06 第 1 次做法；比對 tester 修改前後的數值；代人類重跑 T9 | F-06 改為單一 BigInt 欄位（PO 選項 A）；確認測試數值未變；T9：後端 59／59、前端 10／10、E2E 56／56 | G7 修正第 1 次未計時（PO 補登 30 分鐘）；F-04 未採用 critic「偵測衝突」的建議，因 spec 未定義衝突行為 | ＋30 | actcfx |
+| 2026-12-09 | Bolt 02 / G7 再審 | Codex（gpt-6.2-sol，high；tracer gpt-6-luna；critic gpt-6.1-sol） | 主執行緒、tracer（CODE）、critic（CODE，限定範圍） | 以 `762b4be` 更新追溯表程式模組欄與開頭說明，並再審 F-01、F-03 至 F-06、G7-09（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 追溯表：34 條需求皆對應目前程式，所有程式模組皆有需求 ID；F-01、F-03、F-04、F-05、G7-09 已解決 | F-06 部分解決：確認後總額超過 SQLite 有號 64 位元上限時回傳 HTTP 500（交易回復，不建立訂單） | ＋15 | actcfx |
+| 2026-12-09 | Bolt 02 / G7 紀錄與結案 | Claude Opus 5.5 | （非 Codex agent） | 開啟並起草 G7 紀錄；紀錄被刪除後依 PO 要求重新產生並保留原開始時間；檢查人類修改並依 PO 同意還原 `index.html` 的自動格式化；關閉 G7（結束時間記為 PO 說「結束」的 20:28）；記錄工時表 S9、G7 各列 | G7 紀錄與工時表 | `gate.sh close` 須先 commit 審查對象，自動填入的結束時間 20:29 改回 20:28 | ＋15 | actcfx |
 
 ## AI 錯誤案例
 
@@ -99,4 +115,10 @@
 | 02 | G1 核准範圍與輸入 | 0 | 6（actcfx）+ 20 (BSugarSweet) | 20 | 0 |
 | 02 | S8 驗收案例 | 0 | 10（actcfx） | 20 | 0 |
 | 02 | CR-005 搜尋、排序與圖片上限 | 0 | 15（actcfx） | 22 | 0 |
-| 02 | G6 核准驗收案例 | 0 | 7（actcfx）；10 (BSugarSweet)| 0 |
+| 02 | G6 核准驗收案例 | 0 | 7（actcfx）＋ 10（BSugarSweet） | 2 | 0 |
+| 02 | S9 第 1 輪 | 0 | 0 | 28 | 0 |
+| 02 | S9 第 2 輪 | 0 | 0 | 22 | 0 |
+| 02 | S9 第 3 輪 | 0 | 0 | 12 | 0 |
+| 02 | S9 修正 AT-16、AT-37 | 0 | 0 | 11 | 0 |
+| 02 | S9 審查（T10、T11） | 0 | 0 | 34 | 0 |
+| 02 | G7 核准程式與測試結果 | 0 | 6（actcfx）；BSugarSweet 待補登 | 47（含依審查修正，其中 30 分鐘為 PO 補登） | 0 |

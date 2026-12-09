@@ -3,6 +3,7 @@
 // FR-30, FR-32 | UML: domain-class StudentAccount, MerchantAccount, AdministratorAccount,
 // Merchant, Category, Item, OptionGroup, CustomOption, Order, Suborder, OrderLine and SelectedOption;
 // Merchant Account Store and Administrator Account Store in sequence-admin.
+// AT-01–AT-05, AT-10–AT-16, AT-22–AT-24, AT-27, AT-32, AT-33, AT-39, AT-43, AT-48, AT-50.
 
 generator client {
   provider = "prisma-client-js"
@@ -19,6 +20,7 @@ model StudentAccount {
   nickname           String
   passwordCredential String
   orders             Order[]
+  confirmations      OrderConfirmation[]
 }
 
 model MerchantAccount {
@@ -30,14 +32,17 @@ model MerchantAccount {
 }
 
 model AdministratorAccount {
-  id String @id @default(cuid())
+  id                 String @id @default(cuid())
+  account            String @unique
+  passwordCredential String
 }
 
 model Merchant {
   id            String            @id @default(cuid())
   name          String            @unique
+  description   String            @default("")
   active        Boolean
-  fixedDiscount Int?
+  fixedDiscount BigInt?
   accounts      MerchantAccount[]
   categories    Category[]
   items         Item[]
@@ -60,7 +65,7 @@ enum InventoryMode {
 model Item {
   id              String        @id @default(cuid())
   name            String
-  basePrice       Int
+  basePrice       BigInt
   image           String?
   listed          Boolean
   inventoryMode   InventoryMode
@@ -71,6 +76,7 @@ model Item {
   categoryId      String?
   category        Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   optionGroups    OptionGroup[]
+  orderLines      OrderLine[]
 }
 
 model OptionGroup {
@@ -85,14 +91,14 @@ model OptionGroup {
 model CustomOption {
   id            String      @id @default(cuid())
   name          String
-  surcharge     Int
+  surcharge     BigInt
   optionGroupId String
   optionGroup   OptionGroup @relation(fields: [optionGroupId], references: [id], onDelete: Cascade)
 }
 
 model Order {
   orderId          String          @id @default(cuid())
-  total            Int
+  total            BigInt
   studentAccountId String
   student          StudentAccount @relation(fields: [studentAccountId], references: [id])
   suborders        Suborder[]
@@ -111,8 +117,8 @@ model Suborder {
   suborderId String         @id @default(cuid())
   status     SuborderStatus @default(PENDING)
   pickupTime DateTime
-  discount   Int
-  total      Int
+  discount   BigInt
+  total      BigInt
   orderId    String
   order      Order          @relation(fields: [orderId], references: [orderId])
   merchantId String
@@ -123,9 +129,12 @@ model Suborder {
 model OrderLine {
   id                String           @id @default(cuid())
   itemNameSnapshot  String
-  basePriceSnapshot Int
+  basePriceSnapshot BigInt
   quantity          Int
   note              String?
+  deductedStockQuantity Int         @default(0)
+  itemId            String?
+  item              Item?            @relation(fields: [itemId], references: [id], onDelete: SetNull)
   suborderId        String
   suborder          Suborder         @relation(fields: [suborderId], references: [suborderId])
   selectedOptions   SelectedOption[]
@@ -134,7 +143,18 @@ model OrderLine {
 model SelectedOption {
   id                 String    @id @default(cuid())
   optionNameSnapshot String
-  surchargeSnapshot  Int
+  surchargeSnapshot  BigInt
   orderLineId         String
   orderLine           OrderLine @relation(fields: [orderLineId], references: [id])
+}
+
+// FR-25 | AT-29, AT-45 | UML: Order Service confirmation lookup in sequence-order.
+model OrderConfirmation {
+  studentAccountId String
+  confirmationId   String
+  requestHash      String
+  result           String
+  student          StudentAccount @relation(fields: [studentAccountId], references: [id], onDelete: Cascade)
+
+  @@id([studentAccountId, confirmationId])
 }
