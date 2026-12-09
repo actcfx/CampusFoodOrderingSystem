@@ -44,6 +44,8 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 | T7 | implementer（第 3 輪） | 上表版本的 `spec.md`、`uml/` 及 `acceptance.md`；第 2 輪程式@`2314ad05295f066988c6ba0c1e47023dfe8ccc65` | `frontend/src/`、`backend/src/`、`backend/prisma/`、`backend/.env.example` | G6、T6 | 本輪需求完成 | done | 等待人工指示後開始 T9 |
 | T8 | tester (TESTS) | 上表版本的 `spec.md`、`acceptance.md` | `backend/test/`、`frontend/test/`、`e2e/` | G6 | 每個 AUTO 的 AT 都有測試 | done | — |
 | T8 補正 | tester (TESTS)，前端與端對端平行 | 上表版本的 `spec.md`、`acceptance.md`；既有測試 | `frontend/test/interface.spec.tsx`、`e2e/tests/cart.spec.ts` | G6、T8 | AT-16 等候購物車更新，AT-40 定位正確品項，AT-41 精確驗證 600000 ms | done | — |
+| T7 補正（AT-16） | implementer | 上表 G6 版本；第 3 輪程式與 AT-16 測試@`3be51aaa16cbac71a25a6e5098c18e087e47bc30` | `frontend/src/ordering-front.tsx`、`frontend/src/cart.ts` | G6、T7、T8 | 有效選項可儲存；編輯選項後可將無選項品項加入為第二筆 | done | 等待人工指示後開始 T9 |
+| T8 補正（AT-37） | tester (TESTS) | 上表 G6 版本；既有 AT-37 測試@`3be51aaa16cbac71a25a6e5098c18e087e47bc30` | `e2e/tests/checkout.spec.ts` 的 AT-37 | G6、T7、T8 | 分別斷言子訂單總額與整筆訂單總額，保留原驗收預期 | done | 等待人工指示後開始 T9 |
 | T9 | 人類 | 程式與測試@<hash> | 測試結果 | T7、T8 | 全部測試通過，或失敗項目已列出 | todo | — |
 | T10 | critic (CODE) | spec、uml、`acceptance.md`、程式與測試@<hash> | findings | T9 | 報告完成 | todo | — |
 | T11 | tracer (TEST) | 上表版本的 `traceability.md`、`acceptance.md`、測試@<hash> | `traceability.md` 測試案例欄 | T9 | 沒有空白對應或已列出 | todo | G7 |
@@ -74,9 +76,12 @@ T7 已交付 FR-16、FR-17、FR-22 至 FR-31、FR-33，並完成 FR-13 的商家
 
 第 3 輪前後端建置、Prisma 驗證及後端訂單測試 33/33 通過。因預設後端連接埠已使用，Playwright 使用隔離連接埠及資料庫。限定測試含重測共通過 35/36，最終瀏覽器回歸測試通過 11/11。AT-37 的 `getByText(/總額/)` 同時比對子訂單與整筆訂單總額，查單斷言失敗。Vitest 通過 9/10，AT-16 仍須釐清連續操作與非同步儲存的時序。T9 完整測試等待人工指示，完成後進行 G7 審查所需工作。
 
+AT-16 補正於發送非同步儲存前檢查選項限制。無選項品項可直接加入一份，再視需要調整本次加入的數量及備註。限定 Vitest 及訪客、學生兩個 Playwright 案例皆通過。相關購物車瀏覽器檢查通過 13/14；AT-41 的「最後修改」案例仍在非同步儲存完成前快轉並重新整理，隔離診斷加上儲存完成的等候後通過 2/2。AT-37 僅修正測試，分別斷言子訂單及整筆訂單皆顯示 NT$50，保留送單及付款欄位的檢查；合併補正後限定 Playwright 通過 1/1。T9 等待人工指示。
+
 ## 平行執行
 
 - T8 於第 1 輪與 T5 平行執行，兩者使用已核准的 `acceptance.md`，並寫入不同位置。
+- T7 補正（AT-16）與 T8 補正（AT-37）平行執行，前者修改程式，後者僅修改 AT-37 測試。
 - T10 與 T11 可以平行。
 - 其他任務循序執行。
 

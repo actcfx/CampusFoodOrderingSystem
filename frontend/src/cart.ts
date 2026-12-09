@@ -32,10 +32,7 @@ export function validateInput(quantity: number, note: string, selected: string[]
   if (new Set(selected).size !== selected.length) throw new Error('每個選項至多選一次');
 }
 
-export function validateLine(item: MenuItem, quantity: number, note: string, selected: string[]) {
-  validateInput(quantity, note, selected);
-  if (!item.listed || !item.sellable) throw new Error('品項目前不可選購');
-  if (item.inventoryMode === 'QUANTITY' && quantity > (item.stockQuantity ?? 0)) throw new Error('數量超過可用庫存');
+export function validateOptions(item: MenuItem, selected: string[]) {
   const options = item.optionGroups.flatMap(group => group.options);
   if (selected.some(id => !options.some(option => option.optionId === id))) throw new Error('選項無效');
   for (const group of item.optionGroups) {
@@ -44,6 +41,13 @@ export function validateLine(item: MenuItem, quantity: number, note: string, sel
       throw new Error(`每組須選 ${group.minimumSelections} 至 ${group.maximumSelections} 項`);
     }
   }
+}
+
+export function validateLine(item: MenuItem, quantity: number, note: string, selected: string[]) {
+  validateInput(quantity, note, selected);
+  validateOptions(item, selected);
+  if (!item.listed || !item.sellable) throw new Error('品項目前不可選購');
+  if (item.inventoryMode === 'QUANTITY' && quantity > (item.stockQuantity ?? 0)) throw new Error('數量超過可用庫存');
 }
 
 export function saveLine(lines: CartLine[], line: CartLine, editingId?: string): CartLine[] {

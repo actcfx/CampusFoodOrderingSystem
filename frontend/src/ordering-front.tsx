@@ -6,44 +6,55 @@ import { api } from './api';
 import type { Session } from './api';
 import { ItemImage } from './catalog-page';
 import type { MenuItem } from './catalog-page';
-import { cartLifetime, lineAmounts, merchantAmounts, readCart, saveLine, validateInput, writeCart } from './cart';
+import { cartLifetime, lineAmounts, merchantAmounts, readCart, saveLine, validateInput, validateOptions, writeCart } from './cart';
 import type { CartLine, StoredCart } from './cart';
 import { CheckoutControls } from './checkout-controls';
 
 interface Merchant { merchantId: string; name: string }
 interface SearchResult { merchants: Merchant[]; items: MenuItem[] }
+interface Selection {
+  item: MenuItem;
+  existing?: CartLine;
+  error?: string;
+  beforeDirectAddition?: StoredCart;
+}
 
-function LineEditor({ item, existing, onSave, onCancel }: {
-  item: MenuItem; existing?: CartLine; onSave: (line: CartLine) => Promise<void>; onCancel: () => void;
+function LineEditor({ item, existing, initialError, directlyAdded, disabled, onAdjust, onSave, onCancel }: {
+  item: MenuItem; existing?: CartLine; initialError?: string; directlyAdded: boolean; disabled: boolean; onAdjust: () => void;
+  onSave: (line: CartLine) => Promise<void>; onCancel: () => void;
 }) {
   const [selected, setSelected] = useState(existing?.selectedOptionIds ?? []);
   const initialItem = useRef(item);
   const [quantity, setQuantity] = useState(String(existing?.quantity ?? 1));
   const [note, setNote] = useState(existing?.note ?? '');
-  const [error, setError] = useState('');
+  const [error, setError] = useState(initialError ?? '');
   const [busy, setBusy] = useState(false);
   async function save(event: FormEvent) {
     event.preventDefault();
-    setBusy(true); setError('');
+    if (directlyAdded) { onCancel(); return; }
+    setError('');
     try {
       const count = quantity.trim() === '' ? NaN : Number(quantity);
       validateInput(count, note, selected);
+      validateOptions(item, selected);
+      setBusy(true);
       await onSave({ cartLineId: existing?.cartLineId ?? crypto.randomUUID(), item, selectedOptionIds: selected, quantity: count, note });
     } catch (error) { setError((error as Error).message); }
     finally { setBusy(false); }
   }
   return <section><h2>{item.name} 客製化選項</h2><form onSubmit={save} noValidate>
-    <label>數量<input type="number" step="any" value={quantity} onChange={event => setQuantity(event.target.value)} /></label>
-    <label htmlFor="cart-line-note">備註</label><textarea id="cart-line-note" value={note} onChange={event => setNote(event.target.value)} />
+    {directlyAdded && <p role="status">已加入 1 份，可調整此次加入的數量與備註。</p>}
+    <label>數量<input type="number" step="any" disabled={busy || disabled} value={quantity} onChange={event => { onAdjust(); setQuantity(event.target.value); }} /></label>
+    <label htmlFor="cart-line-note">備註</label><textarea id="cart-line-note" disabled={busy || disabled} value={note} onChange={event => { onAdjust(); setNote(event.target.value); }} />
     {item.optionGroups.map((group, index) => <fieldset key={group.optionGroupId}>
       <legend>選項群組 {index + 1}，可選 {group.minimumSelections} 至 {group.maximumSelections} 項</legend>
-      {group.options.map(option => <label className="choice" key={option.optionId}><input type="checkbox" checked={selected.includes(option.optionId!)} onChange={event => setSelected(event.target.checked ? [...selected, option.optionId!] : selected.filter(id => id !== option.optionId))} />{option.name} +NT${option.surcharge}</label>)}
+      {group.options.map(option => <label className="choice" key={option.optionId}><input type="checkbox" disabled={busy || disabled} checked={selected.includes(option.optionId!)} onChange={event => setSelected(event.target.checked ? [...selected, option.optionId!] : selected.filter(id => id !== option.optionId))} />{option.name} +NT${option.surcharge}</label>)}
     </fieldset>)}
     {initialItem.current.optionGroups.flatMap(group => group.options)
       .filter(option => selected.includes(option.optionId!) && !item.optionGroups.some(group => group.options.some(current => current.optionId === option.optionId)))
-      .map(option => <label className="choice" key={option.optionId}><input type="checkbox" checked onChange={() => setSelected(selected.filter(id => id !== option.optionId))} />{option.name}（選項已失效，請移除）</label>)}
+      .map(option => <label className="choice" key={option.optionId}><input type="checkbox" disabled={busy || disabled} checked onChange={() => setSelected(selected.filter(id => id !== option.optionId))} />{option.name}（選項已失效，請移除）</label>)}
     {error && <p role="alert">{error}</p>}
-    <button disabled={busy}>保存選擇</button><button type="button" disabled={busy} onClick={onCancel}>取消</button>
+    <button disabled={busy || disabled}>保存選擇</button><button type="button" disabled={busy || disabled} onClick={onCancel}>{directlyAdded ? '完成' : '取消'}</button>
   </form></section>;
 }
 
@@ -75,7 +86,7 @@ export function OrderingFront() {
   const [minimumPrice, setMinimumPrice] = useState('');
   const [maximumPrice, setMaximumPrice] = useState('');
   const [result, setResult] = useState<SearchResult | null>(null);
-  const [selection, setSelection] = useState<{ item: MenuItem; existing?: CartLine } | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(null);
   const [loadingSelection, setLoadingSelection] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [stored, setStored] = useState<StoredCart>(() => readCart());
@@ -103,6 +114,36 @@ export function OrderingFront() {
   function updateCart(lines: CartLine[]) {
     const next = { lines, modifiedAt: Date.now() };
     writeCart(next); setStored(next);
+  }
+  function beginAdjustment() {
+    if (!selection?.beforeDirectAddition) return;
+    // The default one-item addition becomes a draft when its quantity or note is adjusted.
+    const before = selection.beforeDirectAddition;
+    writeCart(before); setStored(before);
+    setSelection({ ...selection, beforeDirectAddition: undefined });
+  }
+  async function selectItem(shownItem: MenuItem) {
+    const item = { ...shownItem, merchantName: shownItem.merchantName ?? merchant?.name };
+    setSelection(null); setError('');
+    if (item.optionGroups.length > 0) { setSelection({ item }); return; }
+    setLoadingSelection(true);
+    try {
+      const menu = await api<MenuItem[]>(`/catalog/merchants/${item.merchantId}/menu`);
+      const current = menu.find(value => value.itemId === item.itemId);
+      if (!current) throw new Error('品項目前不可選購');
+      const latestItem = { ...current, image: null, merchantName: current.merchantName ?? item.merchantName };
+      if (latestItem.optionGroups.length > 0) { setSelection({ item: latestItem }); return; }
+      const latest = readCart();
+      const before = signedIn === false && Date.now() - latest.modifiedAt > cartLifetime
+        ? { lines: [], modifiedAt: Date.now() } : latest;
+      const line = { cartLineId: crypto.randomUUID(), item: latestItem, selectedOptionIds: [], quantity: 1, note: '' };
+      try {
+        updateCart(saveLine(before.lines, line).map(value => value.item.merchantId === latestItem.merchantId
+          ? { ...value, item: { ...value.item, fixedDiscount: latestItem.fixedDiscount } } : value));
+        setSelection({ item: latestItem, beforeDirectAddition: before });
+      } catch (error) { setSelection({ item: latestItem, error: (error as Error).message }); }
+    } catch (error) { setError((error as Error).message); }
+    finally { setLoadingSelection(false); }
   }
   async function showMenu(next: Merchant) {
     setError(''); setMerchant(next); setKeyword(''); setCategoryId(''); setPriceSort(''); setResult(null);
@@ -154,6 +195,7 @@ export function OrderingFront() {
   }
   const categories = [...new Map(allItems.filter(item => item.categoryId).map(item => [item.categoryId!, item.category!])).entries()];
   const shown = merchant ? items : result?.items ?? [];
+  const editing = selection !== null && !selection.beforeDirectAddition || loadingSelection || submitting;
   return <main><header><h1>校園點餐系統</h1><nav aria-label="登入"><a href="/student/sign-in">學生登入</a><a href="/student/orders">我的訂單</a><a href="/merchant/sign-in">商家後台登入</a><a href="/administration/sign-in">後台管理系統登入</a></nav></header>
     {error && <p role="alert">{error}</p>}
     <section><h2>商家</h2><label>商家名稱排序<select value={nameSort} onChange={event => setNameSort(event.target.value)}><option value="asc">名稱升冪</option><option value="desc">名稱降冪</option></select></label>
@@ -172,12 +214,14 @@ export function OrderingFront() {
       {!merchant && result?.merchants.map(value => <button key={value.merchantId} onClick={() => showMenu(value)}>{value.name}</button>)}
       <div className="item-grid">{shown.map(item => <article key={item.itemId}>
         <ItemImage image={item.image} name={item.name} /><h3>{item.name}</h3><p>NT${item.basePrice} · {item.category ?? '未分類'}</p><p>{item.sellable ? '可售' : '售罄'}</p>
-        <button disabled={!item.sellable || selection !== null || loadingSelection || submitting} onClick={() => setSelection({ item: { ...item, merchantName: item.merchantName ?? merchant?.name } })}>加入購物車</button>
+        <button disabled={!item.sellable || editing} onClick={() => selectItem(item)}>加入購物車</button>
       </article>)}</div>
     </section>
-    {selection && <LineEditor key={selection.existing?.cartLineId ?? selection.item.itemId} item={selection.item} existing={selection.existing} onSave={saveSelection} onCancel={() => setSelection(null)} />}
+    {selection && <LineEditor key={selection.existing?.cartLineId ?? selection.item.itemId} item={selection.item} existing={selection.existing}
+      initialError={selection.error} directlyAdded={selection.beforeDirectAddition !== undefined} disabled={submitting || loadingSelection} onAdjust={beginAdjustment}
+      onSave={saveSelection} onCancel={() => setSelection(null)} />}
     {loadingSelection && <p role="status">載入目前品項選項</p>}
-    <CartView lines={stored.lines} editing={selection !== null || loadingSelection || submitting} onEdit={editSelection} onRemove={id => updateCart(stored.lines.filter(line => line.cartLineId !== id))}
-      checkout={<CheckoutControls lines={stored.lines} editing={selection !== null || loadingSelection || submitting} onUpdate={updateCart} onSubmittingChange={setSubmitting} />} />
+    <CartView lines={stored.lines} editing={editing} onEdit={editSelection} onRemove={id => { setSelection(null); updateCart(stored.lines.filter(line => line.cartLineId !== id)); }}
+      checkout={<CheckoutControls lines={stored.lines} editing={editing} onUpdate={lines => { setSelection(null); updateCart(lines); }} onSubmittingChange={setSubmitting} />} />
   </main>;
 }

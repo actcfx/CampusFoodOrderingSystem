@@ -202,7 +202,10 @@ test('AT-37 FR-21 FR-31 completes checkout/query while requesting only displayed
   const paymentFields = page.getByLabel(/信用卡|卡號|付款方式|付款狀態|支付/);
   await expect(paymentFields).toHaveCount(0); await submit(page); const order = await savedOrder(data);
   await expect(page.getByText(new RegExp(order.orderId))).toBeVisible(); await expect(paymentFields).toHaveCount(0);
-  await page.getByRole('link', { name: /查看訂單|訂單明細|查詢訂單/ }).click(); await expect(page.getByText(/總額/)).toBeVisible(); await expect(paymentFields).toHaveCount(0);
+  await page.getByRole('link', { name: /查看訂單|訂單明細|查詢訂單/ }).click();
+  await expect(page.getByText(/子訂單總額\s+NT\$50$/)).toBeVisible();
+  await expect(page.getByText(/^整筆訂單總額\s+NT\$50$/)).toBeVisible();
+  await expect(paymentFields).toHaveCount(0);
 });
 
 test('AT-44 SC-02 FR-16 FR-17 FR-20 FR-24 FR-26 creates one atomic two-merchant order', async ({ page, data }) => {
