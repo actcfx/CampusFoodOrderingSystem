@@ -51,3 +51,4 @@
 2026-12-09	02	G7	AI	actcfx	15:24	15:31	7	Codex implementer F-06 改為單一 BigInt 欄位
 2026-12-09	02	G7	AI	actcfx	20:04	20:10	6	Codex tester 調整金額型態的測試
 2026-12-09	02	G7	AI	actcfx	20:14	20:18	4	Codex tracer CODE 與 critic CODE 限定範圍再審
+2026-12-09	02	G7	審查	actcfx			6	G7 審查 20:22–20:28（依 reviews/bolt-02-g7.md）

@@ -1,11 +1,11 @@
 # Bolt 02 — Gate G7 審查紀錄
 
 - 關卡：G7（核准程式與測試結果）
-- 審查對象與版本（commit hash）：`specs/001-campus-ordering/traceability.md`、`frontend/`、`backend/`、`e2e/`（`b99b5ac96499aeffda65478d43b5845a1d6c9093`）
+- 審查對象與版本（commit hash）：`specs/001-campus-ordering/traceability.md`、`frontend/`、`backend/`、`e2e/`（`063e9dcdab91d03d974f9db6f7b096cfa94d29fc`）
 - 審查人：actcfx
 - 核准人：
 - 開始時間：2026/12/09 20:22
-- 結束時間：
+- 結束時間：2026/12/09 20:28
 
 ## 審查結果
 
@@ -18,7 +18,7 @@ T9（計畫執行者為人類，依 PO 選擇由 Claude 代為執行，Node 22�
 | Finding / 項目 | 來源（critic / 人類） | 類型 | 處置（接受 / 拒絕 / 延後） | 理由 |
 |---|---|---|---|---|
 | F-01 AT-41 在修改存檔完成前前進時間並重新整理 | critic（CODE） | CONFLICT | 接受，已解決 | tester 改為確認修改後的數量與備註出現再前進時間（`4c1d8cd`）；再審確認解決，T9 通過 |
-| F-02 `frontend/index.html` 缺少 AT-38 | critic（CODE） | MISSING | 接受，由人類處理 | 此檔不在 implementer 的寫入範圍（`frontend/src/`），由人類在註解加上 AT-38 |
+| F-02 `frontend/index.html` 缺少 AT-38 | critic（CODE） | MISSING | 接受，已完成 | 此檔不在 implementer 的寫入範圍（`frontend/src/`），由人類在註解加上 AT-38（`063e9dc`） |
 | F-03 圖片讀取中儲存會存成舊圖，較晚的讀取會覆蓋新選擇 | critic（CODE） | CONFLICT | 接受，已解決 | implementer 等待目前的讀取並忽略過時的回呼（`4c1d8cd`）；再審確認解決 |
 | F-04 編輯品項其他欄位時寫回開表單時的庫存，造成賣出數量被加回 | critic（CODE） | CONFLICT | 接受，已解決 | 未修改庫存時保留資料庫目前的庫存（`4c1d8cd`）。未採用 critic「明確修改庫存時偵測衝突」的建議，因 spec 未定義衝突時的行為，加入會成為 INVENTED |
 | F-05 切換商家時殘留前一家品項，較晚的回應覆蓋目前菜單 | critic（CODE） | CONFLICT | 接受，已解決 | 載入時清除前一家品項並忽略過時的回應（`4c1d8cd`）；再審確認解決 |
@@ -26,7 +26,7 @@ T9（計畫執行者為人類，依 PO 選擇由 Claude 代為執行，Node 22�
 | G7-07 追溯表開頭說明過時，程式模組欄仍為架構雛形 | AI（Claude） | CONFLICT | 接受，已解決 | tracer（CODE）對應至 `762b4be` 並更新開頭的各項基準（`b99b5ac`） |
 | G7-08 `acceptance.md` 需求覆蓋表缺 FR-10 → AT-10 | tracer（TEST） | MISSING | 不修正，記錄 | `acceptance.md` 已於 G6 核准，修改須走 CR；AT-10 內文已列 FR-10，追溯表已正確對應 |
 | G7-09 ts-jest 要求 `isolatedModules` | AI（Claude） | 其他 | 接受，已解決 | tester 於 `backend/test/tsconfig.json` 設定（`4c1d8cd`），T9 無警告 |
-| G7-10 `backend/package.json` 缺少 `db:seed` script | AI（Claude） | 其他 | 接受，由人類處理 | S10 人工驗收須以 seed 建立管理者帳號；`package.json` 由人類修改 |
+| G7-10 `backend/package.json` 缺少 `db:seed` script | AI（Claude） | 其他 | 接受，已完成 | S10 人工驗收須以 seed 建立管理者帳號；`package.json` 由人類修改（`063e9dc`） |
 
 ## AI 產出的處置
 
