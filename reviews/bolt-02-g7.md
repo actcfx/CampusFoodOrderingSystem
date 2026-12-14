@@ -3,7 +3,7 @@
 - 關卡：G7（核准程式與測試結果）
 - 審查對象與版本（commit hash）：`specs/001-campus-ordering/traceability.md`、`frontend/`、`backend/`、`e2e/`（`063e9dcdab91d03d974f9db6f7b096cfa94d29fc`）
 - 審查人：actcfx
-- 核准人：
+- 核准人：BSugarSweet
 - 開始時間：2026/12/09 20:22
 - 結束時間：2026/12/09 20:28
 
@@ -41,7 +41,7 @@ T9（計畫執行者為人類，依 PO 選擇由 Claude 代為執行，Node 22�
 
 ## 決定
 
-- [ ] 核准，可以進入下一步
+- [x] 核准，可以進入下一步
 - [ ] 退回，需要修訂（寫明要修訂的項目）
 
-核准人簽名與日期：
+核准人簽名與日期：BSugarSweet 2026/12/10
