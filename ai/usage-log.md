@@ -79,6 +79,7 @@
 | 2026-12-18 | Bolt 02 / S10 AI 輔助驗收 | Codex（另一台 macOS 電腦，gpt-6.2-sol，high；tester gpt-6.1-sol） | 主執行緒、tester | 依 PO 決定以 Playwright 執行 AT-01 至 AT-50 並截圖，再以 computer use 重跑四個使用者故事（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 40 通過、0 失敗、10 個未以畫面完整執行（由自動化測試涵蓋）；182 張截圖；computer use 發現 UAT-D02 | computer use 登入時使用輔助腳本；偏離 METHOD.md §5.3（由 AI 操作） | ＋180 | actcfx |
 | 2026-12-18 | Bolt 02 / S10 缺陷修正 | Codex（gpt-6.2-sol，high；implementer gpt-6.1-sol） | 主執行緒、implementer | 依 `ai/prompts.md`「S10 人工驗收的缺陷修正」修正 UAT-D02 | 結果頁只在訂單成功載入時顯示「送單成功」 | 修改的那一行縮排與前後不一致（未處理） | ＋10 | actcfx |
 | 2026-12-18 | Bolt 02 / S10 整理與 T9 | Claude Opus 5.5 | （非 Codex agent） | 規劃 AI 輔助驗收與指令；處理 macOS 安裝與 push 問題；讀取 Codex 報告與證據並檢查密碼；整理 UAT 紀錄與缺陷；代人類跑 T9（後端 59／59、前端 10／10、E2E 56／56） | UAT 紀錄、UAT-D01（延後）、UAT-D02（修正）、UAT-N01、N02 | S10 計時從 12/14 18:11 未停止，PO 決定作廢後重新計時；建議把 macOS 上 `npm ci` 失敗記為缺陷：PO 決定只支援 Linux，改記為 UAT-N01 | ＋30 | actcfx |
+| 2026-12-18 | Bolt 02 / README | Claude Opus 5.5 | （非 Codex agent） | 依 PO 要求撰寫專案根目錄的 `README.md`：支援環境、安裝、資料庫與管理者、啟動、port 被佔用時的做法、測試與文件索引 | `README.md` | 無 | ＋20 | actcfx |
 
 ## AI 錯誤案例
 
