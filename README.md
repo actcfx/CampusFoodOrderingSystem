@@ -72,6 +72,7 @@ npm run dev
 後端程式固定使用 port 3000，前端在 port 5173 時也固定連到 port 3000。如果 port 3000 已被其他程式佔用，可以不修改程式，改用 port 3100 與 5174：
 
 ```bash
+REPO="$(git rev-parse --show-toplevel)"
 mkdir -p ~/campus-demo
 cat > ~/campus-demo/port-3100.cjs <<'EOF'
 const net = require('node:net');
@@ -79,11 +80,11 @@ const listen = net.Server.prototype.listen;
 net.Server.prototype.listen = function (...args) { if (args[0] === 3000) args[0] = 3100; return listen.apply(this, args); };
 EOF
 cat > ~/campus-demo/vite.demo.config.mjs <<EOF
-export default { root: '$(pwd)/frontend', server: { host: '127.0.0.1', port: 5174, strictPort: true, proxy: { '/api': 'http://127.0.0.1:3100' } } };
+export default { root: '$REPO/frontend', server: { host: '127.0.0.1', port: 5174, strictPort: true, proxy: { '/api': 'http://127.0.0.1:3100' } } };
 EOF
 ```
 
-以上在專案根目錄執行一次即可。之後：
+以上在專案內任一資料夾執行一次即可（`REPO` 會自動取得專案根目錄）。若要讓同一網路的手機連線，把 `host` 改成 `'0.0.0.0'`，再用這台電腦的區域網路 IP 開啟；測試完請改回 `'127.0.0.1'`。之後：
 
 - 分頁 A：`cd backend && node --require ~/campus-demo/port-3100.cjs dist/main.js`
 - 分頁 B：`cd frontend && node node_modules/vite/bin/vite.js --config ~/campus-demo/vite.demo.config.mjs`

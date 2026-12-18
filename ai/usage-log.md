@@ -80,6 +80,7 @@
 | 2026-12-18 | Bolt 02 / S10 缺陷修正 | Codex（gpt-6.2-sol，high；implementer gpt-6.1-sol） | 主執行緒、implementer | 依 `ai/prompts.md`「S10 人工驗收的缺陷修正」修正 UAT-D02 | 結果頁只在訂單成功載入時顯示「送單成功」 | 修改的那一行縮排與前後不一致（未處理） | ＋10 | actcfx |
 | 2026-12-18 | Bolt 02 / S10 整理與 T9 | Claude Opus 5.5 | （非 Codex agent） | 規劃 AI 輔助驗收與指令；處理 macOS 安裝與 push 問題；讀取 Codex 報告與證據並檢查密碼；整理 UAT 紀錄與缺陷；代人類跑 T9（後端 59／59、前端 10／10、E2E 56／56） | UAT 紀錄、UAT-D01（延後）、UAT-D02（修正）、UAT-N01、N02 | S10 計時從 12/14 18:11 未停止，PO 決定作廢後重新計時；建議把 macOS 上 `npm ci` 失敗記為缺陷：PO 決定只支援 Linux，改記為 UAT-N01 | ＋30 | actcfx |
 | 2026-12-18 | Bolt 02 / README | Claude Opus 5.5 | （非 Codex agent） | 依 PO 要求撰寫專案根目錄的 `README.md`：支援環境、安裝、資料庫與管理者、啟動、port 被佔用時的做法、測試與文件索引 | `README.md` | 無 | ＋20 | actcfx |
+| 2026-12-18 | Bolt 02 / S10 結案與 PR | Claude Opus 5.5 | （非 Codex agent） | 協助 actcfx 啟動系統（修正 Vite 設定路徑、資料庫與手機連線）；指出 AT-34 重測網址缺少 `?result=1`；記錄截圖審查、故事 1 與 AT-34 重測結果；修正 README 的路徑寫法；記錄工時表 S10；起草 S10 PR 說明 | UAT 紀錄、README、工時表與 PR 說明 | 先前 README 與指令以 `$(pwd)` 產生設定檔，在 `backend` 執行時路徑錯誤，已改用 `git rev-parse --show-toplevel` | ＋20 | actcfx |
 
 ## AI 錯誤案例
 
@@ -127,3 +128,4 @@
 | 02 | S9 修正 AT-16、AT-37 | 0 | 0 | 11 | 0 |
 | 02 | S9 審查（T10、T11） | 0 | 0 | 34 | 0 |
 | 02 | G7 核准程式與測試結果 | 0 | 6（actcfx）；20 (BSugarSweet)  | 47（含依審查修正，其中 30 分鐘為 PO 補登） | 0 |
+| 02 | S10 人工驗收（AI 輔助） | 0 | 65（actcfx） | 29（Codex 驗收 27＋修正 UAT-D02 2） | 0 |
