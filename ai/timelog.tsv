@@ -52,3 +52,7 @@
 2026-12-09	02	G7	AI	actcfx	20:04	20:10	6	Codex tester 調整金額型態的測試
 2026-12-09	02	G7	AI	actcfx	20:14	20:18	4	Codex tracer CODE 與 critic CODE 限定範圍再審
 2026-12-09	02	G7	審查	actcfx			6	G7 審查 20:22–20:28（依 reviews/bolt-02-g7.md）
+2026-12-14	02	G7	審查	BSugarSweet			20	審查 PR #21（2026-12-10 合併）；依 usage-log 工時表補登
+2026-12-18	02	S10	審查	actcfx	13:57	14:34	38	人工驗收 UAT（actcfx）
+2026-12-18	02	S10	AI	actcfx	14:34	15:01	27	Codex（另一台電腦）Playwright AT-01 至 AT-50 與 computer use 四個故事
+2026-12-18	02	S10-FIX	AI	actcfx	15:33	15:34	2	Codex implementer 修正 UAT-D02

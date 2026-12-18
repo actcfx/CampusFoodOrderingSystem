@@ -66,7 +66,7 @@ export function OrderPage({ orderId, merchant = false, result = false }: { order
     catch (error) { setError((error as Error).message); }
     finally { setBusy(false); }
   }
-  return <main><h1>{result ? '送單成功' : '訂單明細'}</h1>
+    return <main><h1>{result && order ? '送單成功' : '訂單明細'}</h1>
     {result ? <a href={`/student/orders/${encodeURIComponent(orderId)}`}>查看訂單</a> : <a href={merchant ? '/merchant/orders' : '/student/orders'}>訂單清單</a>}
     <button onClick={load} disabled={busy}>重新整理</button><a href="/">點餐前台</a>
     {error && <p role="alert">{error}</p>}
