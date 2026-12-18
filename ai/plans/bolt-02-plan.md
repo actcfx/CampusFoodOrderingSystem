@@ -52,10 +52,12 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 | G7 程式補正 | implementer | 上表 G6 版本；程式@`c97bfcc9f8755e3c8e014d3dc73dabdf4087b2a5` | `frontend/src/`、`backend/src/`、`backend/prisma/` 的指定補正 | T10、人工指定處置 | F-03、F-04、F-05、F-06 | done | G7 |
 | G7 測試補正 | tester (TESTS) | 上表 G6 版本；測試@`c97bfcc9f8755e3c8e014d3dc73dabdf4087b2a5` | `e2e/tests/cart.spec.ts`、`backend/test/` 的測試設定 | T10、人工指定處置 | F-01、G7-09 | done | G7 |
 | G7 F-06 修訂 | implementer、Orchestrator | 上表 G6 版本；程式與測試@`4c1d8cd617afe8506bbb1980a2edc656f2b5d978` | 金額欄位與金額處理；既有測試執行結果 | PO 指定單一 `BigInt` 欄位 | 同一 API 型別、建置與測試結果已記錄 | done | G7 |
-| T12 | 兩位人類、implementer | 程式@<G7 hash>、`acceptance.md` | `reviews/bolt-02-uat.md`；缺陷修正 | G7 | 每個 AT 都有結果；缺陷已修正並重測，或已延後 | todo | — |
+| T12 | tester、兩位人類 | 程式@063e9dcd、`acceptance.md`@e9391946 | `e2e/uat-evidence/`、`reviews/bolt-02-uat.md` | G7 已核准 | 每個 AT 都有結果；缺陷已修正並重測，或已延後 | doing | — |
 | T13 | Orchestrator、Reviewer | 本 Bolt 所有紀錄 | 審查紀錄、usage log、transcript、指標 | T12 | 所有紀錄完成 | todo | G8 |
 
 狀態值：todo / doing / blocked / done / rejected
+
+T12 依 PO 決議調整 METHOD.md §5.3，以減少人工測試時間。tester 用 Playwright 執行 AT-01 至 AT-50 並截圖，再以電腦操作重跑四個故事。actcfx 檢視全部截圖並手動執行故事 1，BSugarSweet 複核結果並簽核。後端 3100、前端 5174 已確認可用，Playwright 已完成 50 案，40 案通過、0 案失敗、10 案無法完整透過 UI 執行。已用電腦操作重跑四個故事的主要流程，待人工複核、手動操作故事 1 及簽核。
 
 T1 已確認後端 Jest、supertest，前端 Vitest，以及端對端 Playwright 均已安裝，三個專案皆已定義 `npm test`。測試設定由 T8 交付，完整測試由 T9 執行。
 
