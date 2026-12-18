@@ -1,0 +1,181 @@
+Prisma schema loaded from ../../../../../tmp/campus-s10-keeLmw/schema.prisma
+Datasource "db": SQLite database "acceptance.db" at "file:/tmp/campus-s10-keeLmw/acceptance.db"
+
+🚀  Your database is now in sync with your Prisma schema. Done in 18ms
+
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [InstanceLoader] AppModule dependencies initialized +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] AccountsController {/api/accounts}: +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/accounts/session, GET} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/accounts/students, POST} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/accounts/students/sign-in, POST} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/accounts/merchants/sign-in, POST} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/accounts/administrators/sign-in, POST} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] AdministrationController {/api/administration}: +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/administration/merchants, GET} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/administration/merchants, POST} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/administration/merchants/:merchantId, PATCH} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/administration/merchants/:merchantId/deactivate, PATCH} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/administration/administrators, POST} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] CatalogController {/api/catalog}: +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/catalog/merchants, GET} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/catalog/merchants/:merchantId/menu, GET} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/catalog/search, GET} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] MerchantCatalogController {/api/merchant/catalog}: +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog, GET} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/items, POST} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/items/:itemId, PUT} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/items/:itemId/listing, PATCH} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/items/:itemId, DELETE} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/categories, POST} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/categories/:categoryId, PUT} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/categories/:categoryId, DELETE} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/fixed-discount, PUT} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] CartController {/api/cart}: +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/cart, GET} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/cart/lines, POST} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/cart/lines/:cartLineId, PUT} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/cart/lines/:cartLineId, DELETE} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] OrderSubmissionController {/api/student/orders}: +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/student/orders, POST} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] OrderQueryController {/api/student/orders}: +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/student/orders, GET} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/student/orders/:orderId, GET} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] SuborderController {/api/merchant}: +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/suborders, GET} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/suborders/:suborderId/status, PATCH} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/orders/:orderId, GET} route +0ms
+[Nest] 49109  - 01/01/2030, 12:00:00 PM     LOG [NestApplication] Nest application successfully started +0ms
+
+Running 104 tests using 1 worker
+
+  ✓    1 e2e/uat-evidence/cart.spec.ts:26:3 › AT-17 FR-12 guest enforces quantity bounds, sold-out state and unchanged stock (1.3s)
+  ✓    2 e2e/uat-evidence/cart.spec.ts:49:3 › AT-19 FR-12 FR-14 guest merges only identical additions and keeps equal edited lines separate (1.2s)
+  ✓    3 e2e/uat-evidence/cart.spec.ts:26:3 › AT-17 FR-12 student enforces quantity bounds, sold-out state and unchanged stock (1.4s)
+  ✓    4 e2e/uat-evidence/cart.spec.ts:49:3 › AT-19 FR-12 FR-14 student merges only identical additions and keeps equal edited lines separate (1.3s)
+  ✓    5 e2e/uat-evidence/cart.spec.ts:66:1 › AT-18 FR-13 accepts empty/200-character notes and rejects 201 characters as plain text (1.4s)
+  ✓    6 e2e/uat-evidence/cart.spec.ts:80:1 › AT-20 FR-15 preserves only the same tab cart across refresh/login and keeps other tabs separate (1.5s)
+  ✓    7 e2e/uat-evidence/cart.spec.ts:106:1 › AT-40 FR-12 FR-14 rejects merge/edit limits without changing valid lines or reducing the input (1.4s)
+  ✓    8 e2e/uat-evidence/cart.spec.ts:134:3 › AT-41 FR-15 guest cart at 600000ms uses the inclusive ten-minute boundary (584ms)
+  ✓    9 e2e/uat-evidence/cart.spec.ts:134:3 › AT-41 FR-15 guest cart at 600001ms uses the inclusive ten-minute boundary (536ms)
+  ✓   10 e2e/uat-evidence/cart.spec.ts:148:1 › AT-41 FR-15 restarts the guest expiry period at the last modification (770ms)
+  ✓   11 e2e/uat-evidence/cart.spec.ts:160:1 › AT-43 SC-01 FR-18 FR-19 counts the option amount once for P50 A10 q2 (745ms)
+  ✓   12 e2e/uat-evidence/cart.spec.ts:167:1 › AT-49 SC-07 FR-12 FR-14 merges into the first equal line and never skips an over-limit first match (1.1s)
+  ✓   13 e2e/uat-evidence/checkout.spec.ts:33:1 › AT-18 FR-13 saves literal line notes and makes them available to the owning merchant (814ms)
+  ✓   14 e2e/uat-evidence/checkout.spec.ts:47:3 › AT-21 FR-17 rejects a missing pickup time for either merchant atomically (1.0s)
+  ✓   15 e2e/uat-evidence/checkout.spec.ts:47:3 › AT-21 FR-17 rejects a past pickup time for either merchant atomically (927ms)
+  ✓   16 e2e/uat-evidence/checkout.spec.ts:47:3 › AT-21 FR-17 rejects a equal to submission pickup time for either merchant atomically (918ms)
+  ✓   17 e2e/uat-evidence/checkout.spec.ts:47:3 › AT-21 FR-17 rejects a next day pickup time for either merchant atomically (1.0s)
+  ✓   18 e2e/uat-evidence/checkout.spec.ts:57:1 › AT-21 FR-17 revalidates a formerly future time at submission (667ms)
+  ✓   19 e2e/uat-evidence/checkout.spec.ts:63:1 › AT-21 FR-17 uses the Taipei date across midnight and accepts the same-day future (825ms)
+  ✓   20 e2e/uat-evidence/checkout.spec.ts:71:1 › AT-23 FR-16 FR-18 FR-19 FR-21 displays integer line, merchant and whole-order totals on cart/result/query (1.3s)
+  ✓   21 e2e/uat-evidence/checkout.spec.ts:96:3 › AT-24 FR-20 computes S60 with Dnull as discount 0 and total 60 (788ms)
+  ✓   22 e2e/uat-evidence/checkout.spec.ts:96:3 › AT-24 FR-20 computes S60 with D0 as discount 0 and total 60 (943ms)
+  ✓   23 e2e/uat-evidence/checkout.spec.ts:96:3 › AT-24 FR-20 computes S60 with D10 as discount 10 and total 50 (809ms)
+  ✓   24 e2e/uat-evidence/checkout.spec.ts:96:3 › AT-24 FR-20 computes S60 with D60 as discount 60 and total 0 (785ms)
+  ✓   25 e2e/uat-evidence/checkout.spec.ts:96:3 › AT-24 FR-20 computes S60 with D61 as discount 0 and total 60 (780ms)
+  ✓   26 e2e/uat-evidence/checkout.spec.ts:104:1 › AT-25 FR-01 FR-24 blocks guest checkout then submits the preserved cart using only the student identity (909ms)
+  ✓   27 e2e/uat-evidence/checkout.spec.ts:116:3 › AT-26 FR-17 FR-22 FR-24 rejects the whole checkout for disabled merchant and preserves all stock and lines (1.0s)
+  ✓   28 e2e/uat-evidence/checkout.spec.ts:116:3 › AT-26 FR-17 FR-22 FR-24 rejects the whole checkout for unlisted item and preserves all stock and lines (971ms)
+  ✓   29 e2e/uat-evidence/checkout.spec.ts:116:3 › AT-26 FR-17 FR-22 FR-24 rejects the whole checkout for zero stock and preserves all stock and lines (1.1s)
+  ✓   30 e2e/uat-evidence/checkout.spec.ts:116:3 › AT-26 FR-17 FR-22 FR-24 rejects the whole checkout for manual sold out and preserves all stock and lines (1.0s)
+  ✓   31 e2e/uat-evidence/checkout.spec.ts:116:3 › AT-26 FR-17 FR-22 FR-24 rejects the whole checkout for deleted item and preserves all stock and lines (1.4s)
+  ✓   32 e2e/uat-evidence/checkout.spec.ts:116:3 › AT-26 FR-17 FR-22 FR-24 rejects the whole checkout for invalid option and preserves all stock and lines (1.2s)
+  ✓   33 e2e/uat-evidence/checkout.spec.ts:116:3 › AT-26 FR-17 FR-22 FR-24 rejects the whole checkout for insufficient stock and preserves all stock and lines (1.2s)
+  ✓   34 e2e/uat-evidence/checkout.spec.ts:116:3 › AT-26 FR-17 FR-22 FR-24 rejects the whole checkout for expired pickup and preserves all stock and lines (1.2s)
+  ✓   35 e2e/uat-evidence/checkout.spec.ts:135:1 › AT-26 FR-22 permits a manually available item without quantity-mode stock (911ms)
+  ✓   36 e2e/uat-evidence/checkout.spec.ts:141:3 › AT-27 FR-20 FR-23 waits for a new confirmation after changing base price (815ms)
+  ✓   37 e2e/uat-evidence/checkout.spec.ts:141:3 › AT-27 FR-20 FR-23 waits for a new confirmation after changing selected surcharge (923ms)
+  ✓   38 e2e/uat-evidence/checkout.spec.ts:141:3 › AT-27 FR-20 FR-23 waits for a new confirmation after changing discount (922ms)
+  ✓   39 e2e/uat-evidence/checkout.spec.ts:141:3 › AT-27 FR-20 FR-23 waits for a new confirmation after changing overlarge discount still ineffective (842ms)
+  ✓   40 e2e/uat-evidence/checkout.spec.ts:157:1 › AT-28 FR-24 concurrent students compete for exactly one final stock unit (1.4s)
+  ✓   41 e2e/uat-evidence/checkout.spec.ts:173:1 › AT-29 FR-25 parallel retries, response loss and changed-content reconfirmation preserve one result per confirmation (1.0s)
+  ✓   42 e2e/uat-evidence/checkout.spec.ts:193:1 › AT-32 FR-02 FR-03 FR-04 FR-05 FR-22 hides disabled merchants and preserves an invalid cart (850ms)
+  ✓   43 e2e/uat-evidence/checkout.spec.ts:201:1 › AT-37 FR-21 FR-31 completes checkout/query while requesting only displayed amounts (794ms)
+  ✓   44 e2e/uat-evidence/checkout.spec.ts:212:1 › AT-44 SC-02 FR-16 FR-17 FR-20 FR-24 FR-26 creates one atomic two-merchant order (971ms)
+  ✓   45 e2e/uat-evidence/checkout.spec.ts:222:1 › AT-44 SC-02 FR-24 aggregates repeated-item quantities across different notes before any write (952ms)
+  ✓   46 e2e/uat-evidence/checkout.spec.ts:230:1 › AT-45 SC-03 FR-25 returns the same saved order for a successful confirmation retry (762ms)
+  ✓   47 e2e/uat-evidence/checkout.spec.ts:239:1 › AT-48 SC-06 FR-20 FR-21 permits excessive discounts as zero with whole-order total90 (1.0s)
+  ✓   48 e2e/uat-evidence/coverage.spec.ts:11:1 › AT-01 duplicate registration and original sign-in (947ms)
+  ✓   49 e2e/uat-evidence/coverage.spec.ts:25:1 › AT-03 administration access by role (1.3s)
+  ✓   50 e2e/uat-evidence/coverage.spec.ts:57:1 › AT-09 full search and closed interval (1.6s)
+  ✓   51 e2e/uat-evidence/coverage.spec.ts:93:1 › AT-42 local names and categories (1.7s)
+  ✓   52 e2e/uat-evidence/coverage.spec.ts:115:1 › AT-24 discount edit and merchant isolation (694ms)
+  ✓   53 e2e/uat-evidence/option-selection.spec.ts:6:3 › AT-16 FR-11 guest enforces option limits on add/edit and includes each option once (1.3s)
+  ✓   54 e2e/uat-evidence/option-selection.spec.ts:6:3 › AT-16 FR-11 student enforces option limits on add/edit and includes each option once (1.4s)
+  ✓   55 e2e/uat-evidence/order-extra.spec.ts:35:1 › AT-30 legal owned state transitions and terminal UI (1.5s)
+  ✓   56 e2e/uat-evidence/order-extra.spec.ts:60:5 › AT-31 refusal stock restoration table row 1 (734ms)
+  ✓   57 e2e/uat-evidence/order-extra.spec.ts:60:5 › AT-31 refusal stock restoration table row 2 (768ms)
+  ✓   58 e2e/uat-evidence/order-extra.spec.ts:60:5 › AT-31 refusal stock restoration table row 3 (680ms)
+  ✓   59 e2e/uat-evidence/order-extra.spec.ts:60:5 › AT-31 refusal stock restoration table row 4 (719ms)
+  ✓   60 e2e/uat-evidence/order-extra.spec.ts:60:5 › AT-31 refusal stock restoration table row 5 (811ms)
+  ✓   61 e2e/uat-evidence/order-extra.spec.ts:77:1 › AT-33 AT-47 preserved transaction after catalog edit unlisting discount and deletion (1.5s)
+  ✓   62 e2e/uat-evidence/order-extra.spec.ts:116:1 › AT-34 own order queries and known identifier restrictions (1.6s)
+  ✓   63 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 1 REJECTED-REJECTED (679ms)
+  ✓   64 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 2 PENDING-PENDING (658ms)
+  ✓   65 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 3 PENDING-REJECTED (644ms)
+  ✓   66 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 4 ACCEPTED-ACCEPTED (690ms)
+  ✓   67 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 5 PENDING-ACCEPTED (712ms)
+  ✓   68 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 6 PENDING-READY (647ms)
+  ✓   69 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 7 PENDING-PICKED_UP (642ms)
+  ✓   70 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 8 ACCEPTED-READY (673ms)
+  ✓   71 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 9 ACCEPTED-PICKED_UP (669ms)
+  ✓   72 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 10 ACCEPTED-REJECTED (624ms)
+  ✓   73 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 11 READY-READY (646ms)
+  ✓   74 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 12 READY-PICKED_UP (641ms)
+  ✓   75 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 13 READY-REJECTED (688ms)
+  ✓   76 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 14 PICKED_UP-PICKED_UP (638ms)
+  ✓   77 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 15 PICKED_UP-REJECTED (774ms)
+  ✓   78 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 16 PENDING-READY-REJECTED (738ms)
+  ✓   79 e2e/uat-evidence/order-extra.spec.ts:144:5 › AT-36 aggregate table row 17 READY-PICKED_UP-REJECTED (816ms)
+  ✓   80 e2e/uat-evidence/order-extra.spec.ts:155:9 › AT-39 pending deletion QUANTITY to QUANTITY (853ms)
+  ✓   81 e2e/uat-evidence/order-extra.spec.ts:155:9 › AT-39 pending deletion QUANTITY to MANUAL_SOLD_OUT (821ms)
+  ✓   82 e2e/uat-evidence/order-extra.spec.ts:155:9 › AT-39 pending deletion MANUAL_SOLD_OUT to QUANTITY (847ms)
+  ✓   83 e2e/uat-evidence/order-extra.spec.ts:155:9 › AT-39 pending deletion MANUAL_SOLD_OUT to MANUAL_SOLD_OUT (1.0s)
+  ✓   84 e2e/uat-evidence/order-extra.spec.ts:176:1 › AT-46 one suborder update and merchant monetary isolation (1.2s)
+  ✓   85 e2e/uat-evidence/order-extra.spec.ts:192:1 › AT-32 disabled merchant management read only and existing order completion (845ms)
+  ✓   86 e2e/uat-evidence/query.spec.ts:5:1 › AT-35 FR-21 FR-30 FR-33 renders identifiers, snapshots and current-status groups for each role (1.3s)
+  ✓   87 e2e/uat-evidence/supplemental.spec.ts:22:1 › AT-04 administrator merchant creation boundaries (1.5s)
+  ✓   88 e2e/uat-evidence/supplemental.spec.ts:57:1 › AT-05 merchant editing deactivation and new administrator (853ms)
+  ✓   89 e2e/uat-evidence/supplemental.spec.ts:77:1 › AT-06 guest merchant ordering with unlisted shops last (549ms)
+  ✓   90 e2e/uat-evidence/supplemental.spec.ts:90:1 › AT-08 guest menu Unicode and price ordering (559ms)
+  ✓   91 e2e/uat-evidence/supplemental.spec.ts:117:1 › AT-10 item create edit listing deletion and zero stock (1.0s)
+  ✓   92 e2e/uat-evidence/supplemental.spec.ts:147:1 › AT-11 foreign item and option controls are inaccessible in UI (973ms)
+  ✓   93 e2e/uat-evidence/supplemental.spec.ts:173:1 › AT-12 name and base price create and edit boundaries (1.5s)
+  ✓   94 e2e/uat-evidence/supplemental.spec.ts:197:1 › AT-13 exact JPEG PNG image boundaries replacement GIF removal (4.4s)
+  ✘   95 e2e/uat-evidence/supplemental.spec.ts:244:1 › AT-14 category ownership single selection and deletion (784ms)
+  ✓   96 e2e/uat-evidence/supplemental.spec.ts:273:1 › AT-15 explicit inventory mode and target value boundaries (1.4s)
+  ✓   97 e2e/uat-evidence/supplemental.spec.ts:316:1 › AT-22 decimal price surcharge and discount rejection (1.2s)
+  ✓   98 e2e/uat-evidence/supplemental.spec.ts:343:1 › AT-50 negative discounts rejected on initial and subsequent setting (716ms)
+  ✓   99 e2e/uat-evidence/web-entry.spec.ts:5:1 › AT-01 FR-01 registers with exactly the three approved fields and can sign in (578ms)
+  ✓  100 e2e/uat-evidence/web-entry.spec.ts:18:1 › AT-02 FR-01 FR-32 gives each role its own working login and interface (797ms)
+  ✓  101 e2e/uat-evidence/web-entry.spec.ts:25:1 › AT-03 FR-02 FR-32 blocks administration in guest, student and merchant browsers (889ms)
+  ✓  102 e2e/uat-evidence/web-entry.spec.ts:38:1 › AT-07 FR-03 FR-04 provides both approved empty messages in the browser (452ms)
+  ✓  103 e2e/uat-evidence/web-entry.spec.ts:44:1 › AT-38 NFR-01 completes an approved function in each role through the web (1.0s)
+  ✓  104 e2e/uat-evidence/web-entry.spec.ts:61:1 › AT-09 AT-42 FR-05 FR-09 shows empty-search feedback and keeps category filtering local (594ms)
+
+
+  1) e2e/uat-evidence/supplemental.spec.ts:244:1 › AT-14 category ownership single selection and deletion 
+
+    Error: locator.getAttribute: Error: strict mode violation: getByLabel('分類') resolved to 2 elements:
+        1) <select name="categoryId">…</select> aka getByLabel('分類未分類自家改自家二')
+        2) <input required="" name="name"/> aka getByRole('textbox', { name: '分類名稱' })
+
+    Call log:
+      - waiting for getByLabel('分類')
+
+
+      259 |     await category.getByRole('button', { name: '編輯分類' }).click();
+      260 |     await page.getByLabel('分類名稱').fill('自家改');
+    > 261 |     await page.getByRole('button', { name: '保存分類' }).click();
+          |                         ^
+      262 |     await article(page, '測試餐').getByRole('button', { name: '編輯品項' }).click();
+      263 |     const select = page.getByLabel('分類', { exact: false });
+      264 |     expect(await select.getAttribute('multiple')).toBeNull();
+        at /Users/actcfx/Documents/DEV/CampusFoodOrderingSystem-agent/e2e/uat-evidence/supplemental.spec.ts:261:25
+
+    Error Context: ../../../../../tmp/campus-s10-playwright-output/supplemental-AT-14-categor-b2601-ngle-selection-and-deletion/error-context.md
+
+  1 failed
+    e2e/uat-evidence/supplemental.spec.ts:244:1 › AT-14 category ownership single selection and deletion 
+  103 passed (1.7m)
