@@ -1,0 +1,59 @@
+Prisma schema loaded from ../../../../../tmp/campus-s10-D4gbu8/schema.prisma
+Datasource "db": SQLite database "acceptance.db" at "file:/tmp/campus-s10-D4gbu8/acceptance.db"
+
+🚀  Your database is now in sync with your Prisma schema. Done in 22ms
+
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [InstanceLoader] AppModule dependencies initialized +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] AccountsController {/api/accounts}: +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/accounts/session, GET} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/accounts/students, POST} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/accounts/students/sign-in, POST} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/accounts/merchants/sign-in, POST} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/accounts/administrators/sign-in, POST} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] AdministrationController {/api/administration}: +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/administration/merchants, GET} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/administration/merchants, POST} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/administration/merchants/:merchantId, PATCH} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/administration/merchants/:merchantId/deactivate, PATCH} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/administration/administrators, POST} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] CatalogController {/api/catalog}: +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/catalog/merchants, GET} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/catalog/merchants/:merchantId/menu, GET} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/catalog/search, GET} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] MerchantCatalogController {/api/merchant/catalog}: +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog, GET} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/items, POST} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/items/:itemId, PUT} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/items/:itemId/listing, PATCH} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/items/:itemId, DELETE} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/categories, POST} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/categories/:categoryId, PUT} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/categories/:categoryId, DELETE} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/catalog/fixed-discount, PUT} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] CartController {/api/cart}: +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/cart, GET} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/cart/lines, POST} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/cart/lines/:cartLineId, PUT} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/cart/lines/:cartLineId, DELETE} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] OrderSubmissionController {/api/student/orders}: +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/student/orders, POST} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] OrderQueryController {/api/student/orders}: +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/student/orders, GET} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/student/orders/:orderId, GET} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RoutesResolver] SuborderController {/api/merchant}: +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/suborders, GET} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/suborders/:suborderId/status, PATCH} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [RouterExplorer] Mapped {/api/merchant/orders/:orderId, GET} route +0ms
+[Nest] 53225  - 01/01/2030, 12:00:00 PM     LOG [NestApplication] Nest application successfully started +0ms
+
+Running 6 tests using 1 worker
+
+  ✓  1 e2e/uat-evidence/checkout.spec.ts:141:3 › AT-27 FR-20 FR-23 waits for a new confirmation after changing base price (1.7s)
+  ✓  2 e2e/uat-evidence/checkout.spec.ts:141:3 › AT-27 FR-20 FR-23 waits for a new confirmation after changing selected surcharge (1.5s)
+  ✓  3 e2e/uat-evidence/checkout.spec.ts:141:3 › AT-27 FR-20 FR-23 waits for a new confirmation after changing discount (1.3s)
+  ✓  4 e2e/uat-evidence/checkout.spec.ts:141:3 › AT-27 FR-20 FR-23 waits for a new confirmation after changing overlarge discount still ineffective (1.4s)
+  ✓  5 e2e/uat-evidence/supplemental.spec.ts:90:1 › AT-08 guest menu Unicode and price ordering (764ms)
+  ✓  6 e2e/uat-evidence/supplemental.spec.ts:247:1 › AT-14 category ownership single selection and deletion (942ms)
+
+  6 passed (8.5s)

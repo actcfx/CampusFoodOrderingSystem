@@ -74,7 +74,13 @@
 | 2026-12-09 | Bolt 02 / G7 測試型態調整 | Codex（gpt-6.2-sol，high；tester gpt-6.1-sol） | 主執行緒、tester（TESTS） | 依 F-06 第 2 次的型態改變，調整 7 個測試檔的金額型態檢查（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | Prisma 檢查改為 bigint，HTTP 與前端改為十進位字串，AT-20 序列化前轉換 bigint；預期數值與行為不變 | 無 | ＋10 | actcfx |
 | 2026-12-09 | Bolt 02 / G7 審查與 T9 重跑 | Claude Opus 5.5 | （非 Codex agent） | 整理 G7 的 10 項處置；撰寫 G7 修正、F-06、tester 與 tracer 指令；檢查 F-06 第 1 次做法；比對 tester 修改前後的數值；代人類重跑 T9 | F-06 改為單一 BigInt 欄位（PO 選項 A）；確認測試數值未變；T9：後端 59／59、前端 10／10、E2E 56／56 | G7 修正第 1 次未計時（PO 補登 30 分鐘）；F-04 未採用 critic「偵測衝突」的建議，因 spec 未定義衝突行為 | ＋30 | actcfx |
 | 2026-12-09 | Bolt 02 / G7 再審 | Codex（gpt-6.2-sol，high；tracer gpt-6-luna；critic gpt-6.1-sol） | 主執行緒、tracer（CODE）、critic（CODE，限定範圍） | 以 `762b4be` 更新追溯表程式模組欄與開頭說明，並再審 F-01、F-03 至 F-06、G7-09（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 追溯表：34 條需求皆對應目前程式，所有程式模組皆有需求 ID；F-01、F-03、F-04、F-05、G7-09 已解決 | F-06 部分解決：確認後總額超過 SQLite 有號 64 位元上限時回傳 HTTP 500（交易回復，不建立訂單） | ＋15 | actcfx |
-| 2026-12-09 | Bolt 02 / G7 紀錄與結案 | Claude Opus 5.5 | （非 Codex agent） | 開啟並起草 G7 紀錄；紀錄被刪除後依 PO 要求重新產生並保留原開始時間；檢查人類修改並依 PO 同意還原 `index.html` 的自動格式化；關閉 G7（結束時間記為 PO 說「結束」的 20:28）；記錄工時表 S9、G7 各列 | G7 紀錄與工時表 | `gate.sh close` 須先 commit 審查對象，自動填入的結束時間 20:29 改回 20:28 | ＋15 | actcfx |
+| 2026-12-09 | Bolt 02 / G7 紀錄與結案 | Claude Opus 5.5 | （非 Codex agent） | 開啟並起草 G7 紀錄；紀錄被刪除後依 PO 要求重新產生並保留原開始時間；檢查人類修改並依 PO 同意還原 `index.html` 的自動格式化；關閉 G7（結束時間記為 PO 說「結束」的 20:28）；記錄工時表 S9、G7 各列；起草 G7 PR 說明（含給 Reviewer 的補登事項） | G7 紀錄、工時表與 PR 說明 | `gate.sh close` 須先 commit 審查對象，自動填入的結束時間 20:29 改回 20:28 | ＋15 | actcfx |
+| 2026-12-14 | Bolt 02 / G7 合併檢查與 S10 準備 | Claude Opus 5.5 | （非 Codex agent） | 檢查 PR #21、#22 的合併與 BSugarSweet 的紀錄；補登 BSugarSweet 的 G7 時間；依 `acceptance.md` 的 50 個案例起草 `reviews/bolt-02-uat.md`；在 TickTick 勾選 G7 | UAT 紀錄範本（建議分工 AT-01 至 25、AT-26 至 50） | 發現 `34c8aa2` 未 push、未進入 PR #21，同步後保留 | ＋15（待確認） | actcfx |
+| 2026-12-18 | Bolt 02 / S10 AI 輔助驗收 | Codex（另一台 macOS 電腦，gpt-6.2-sol，high；tester gpt-6.1-sol） | 主執行緒、tester | 依 PO 決定以 Playwright 執行 AT-01 至 AT-50 並截圖，再以 computer use 重跑四個使用者故事（指令由 Claude 撰寫，`ai/prompts.md` 沒有對應指令） | 40 通過、0 失敗、10 個未以畫面完整執行（由自動化測試涵蓋）；182 張截圖；computer use 發現 UAT-D02 | computer use 登入時使用輔助腳本；偏離 METHOD.md §5.3（由 AI 操作） | ＋180 | actcfx |
+| 2026-12-18 | Bolt 02 / S10 缺陷修正 | Codex（gpt-6.2-sol，high；implementer gpt-6.1-sol） | 主執行緒、implementer | 依 `ai/prompts.md`「S10 人工驗收的缺陷修正」修正 UAT-D02 | 結果頁只在訂單成功載入時顯示「送單成功」 | 修改的那一行縮排與前後不一致（未處理） | ＋10 | actcfx |
+| 2026-12-18 | Bolt 02 / S10 整理與 T9 | Claude Opus 5.5 | （非 Codex agent） | 規劃 AI 輔助驗收與指令；處理 macOS 安裝與 push 問題；讀取 Codex 報告與證據並檢查密碼；整理 UAT 紀錄與缺陷；代人類跑 T9（後端 59／59、前端 10／10、E2E 56／56） | UAT 紀錄、UAT-D01（延後）、UAT-D02（修正）、UAT-N01、N02 | S10 計時從 12/14 18:11 未停止，PO 決定作廢後重新計時；建議把 macOS 上 `npm ci` 失敗記為缺陷：PO 決定只支援 Linux，改記為 UAT-N01 | ＋30 | actcfx |
+| 2026-12-18 | Bolt 02 / README | Claude Opus 5.5 | （非 Codex agent） | 依 PO 要求撰寫專案根目錄的 `README.md`：支援環境、安裝、資料庫與管理者、啟動、port 被佔用時的做法、測試與文件索引 | `README.md` | 無 | ＋20 | actcfx |
+| 2026-12-18 | Bolt 02 / S10 結案與 PR | Claude Opus 5.5 | （非 Codex agent） | 協助 actcfx 啟動系統（修正 Vite 設定路徑、資料庫與手機連線）；指出 AT-34 重測網址缺少 `?result=1`；記錄截圖審查、故事 1 與 AT-34 重測結果；修正 README 的路徑寫法；記錄工時表 S10；起草 S10 PR 說明 | UAT 紀錄、README、工時表與 PR 說明 | 先前 README 與指令以 `$(pwd)` 產生設定檔，在 `backend` 執行時路徑錯誤，已改用 `git rev-parse --show-toplevel` | ＋20 | actcfx |
 
 ## AI 錯誤案例
 
@@ -122,3 +128,4 @@
 | 02 | S9 修正 AT-16、AT-37 | 0 | 0 | 11 | 0 |
 | 02 | S9 審查（T10、T11） | 0 | 0 | 34 | 0 |
 | 02 | G7 核准程式與測試結果 | 0 | 6（actcfx）；20 (BSugarSweet)  | 47（含依審查修正，其中 30 分鐘為 PO 補登） | 0 |
+| 02 | S10 人工驗收（AI 輔助） | 0 | 65（actcfx） | 29（Codex 驗收 27＋修正 UAT-D02 2） | 0 |
