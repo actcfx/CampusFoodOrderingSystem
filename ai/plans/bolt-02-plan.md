@@ -52,12 +52,38 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 | G7 程式補正 | implementer | 上表 G6 版本；程式@`c97bfcc9f8755e3c8e014d3dc73dabdf4087b2a5` | `frontend/src/`、`backend/src/`、`backend/prisma/` 的指定補正 | T10、人工指定處置 | F-03、F-04、F-05、F-06 | done | G7 |
 | G7 測試補正 | tester (TESTS) | 上表 G6 版本；測試@`c97bfcc9f8755e3c8e014d3dc73dabdf4087b2a5` | `e2e/tests/cart.spec.ts`、`backend/test/` 的測試設定 | T10、人工指定處置 | F-01、G7-09 | done | G7 |
 | G7 F-06 修訂 | implementer、Orchestrator | 上表 G6 版本；程式與測試@`4c1d8cd617afe8506bbb1980a2edc656f2b5d978` | 金額欄位與金額處理；既有測試執行結果 | PO 指定單一 `BigInt` 欄位 | 同一 API 型別、建置與測試結果已記錄 | done | G7 |
-| T12 | tester、兩位人類 | 程式@063e9dcd、`acceptance.md`@e9391946 | `e2e/uat-evidence/`、`reviews/bolt-02-uat.md` | G7 已核准 | 每個 AT 都有結果；缺陷已修正並重測，或已延後 | doing | — |
-| T13 | Orchestrator、Reviewer | 本 Bolt 所有紀錄 | 審查紀錄、usage log、transcript、指標 | T12 | 所有紀錄完成 | todo | G8 |
+| T12 | tester、兩位人類 | 程式@063e9dcd、`acceptance.md`@e9391946 | `e2e/uat-evidence/`、`reviews/bolt-02-uat.md` | G7 已核准 | 每個 AT 都有結果；缺陷已修正並重測，或已延後 | done | — |
+| T13 | Orchestrator、Reviewer | G1、G6、G7 審查與已簽核的 S10 紀錄 | 本計畫的結案摘要與指標、審查紀錄、usage log、去敏 transcript | T12 | 所有紀錄完成 | doing | G8 |
 
 狀態值：todo / doing / blocked / done / rejected
 
-T12 依 PO 決議調整 METHOD.md §5.3，以減少人工測試時間。tester 用 Playwright 執行 AT-01 至 AT-50 並截圖，再以電腦操作重跑四個故事。actcfx 檢視全部截圖並手動執行故事 1，BSugarSweet 複核結果並簽核。後端 3100、前端 5174 已確認可用，Playwright 已完成 50 案，40 案通過、0 案失敗、10 案無法完整透過 UI 執行。已用電腦操作重跑四個故事的主要流程，待人工複核、手動操作故事 1 及簽核。
+T12 已完成。依 PO 決議，為縮短人工操作時間，tester 以 Playwright 截圖並重跑四個故事的主要流程。人工審查全部 182 張截圖，手動執行故事 1 通過，另一位審查者於 2026-12-19 簽核。[S10 人工驗收紀錄](../../reviews/bolt-02-uat.md)
+
+## T13 結案摘要（停在 G8，待人工簽核）
+
+Orchestrator 已完成摘要與指標。Reviewer 尚須確認工時、usage log 與審查紀錄，並補齊 Bolt 02 去敏 transcript。
+
+### 測試與審查指標
+
+- [驗收案例](../../specs/001-campus-ordering/acceptance.md)共 50 案（AT-01 至 AT-50）。[S10](../../reviews/bolt-02-uat.md) 畫面操作通過 40 案、失敗 0 案，另 10 案無法從畫面完整執行，由自動化測試涵蓋。
+- UAT-D02 修正後，T9 自動化測試通過 125/125（100%），後端 59/59、前端 10/10、端對端 56/56。各輪重跑不重複計數。
+- [critic（CODE）](../../reviews/bolt-02-g7.md) 共 6 項，CONFLICT 5、MISSING 1、AMBIGUOUS 0、INVENTED 0。F-01 至 F-05 已解決。F-06 部分解決，PO 接受總額超過 SQLite 有號 64 位元上限時回傳 HTTP 500 並回復交易的限制。
+- 人工驗收發現 2 項缺陷。UAT-D01 重新執行 seed 無法重設既有管理者密碼，因只影響開發工具且不屬於需求而延後。UAT-D02 開啟他人訂單時誤顯示「送單成功」，已於 `758b0a7` 修正，AT-34 人工重測通過。
+
+### AI 產出與處置
+
+| 來源 | 處置 | 產出與理由 |
+|---|---|---|
+| [G1](../../reviews/bolt-02-g1.md) | 接受 | 修訂後的計畫將 34 條需求分配到三輪，每條各一次。Prisma 6.12.0 實測執行期漏洞為 0，無須修改程式。測試套件版本符合 NestJS 11 與 Node 20.19 的限制。 |
+| G1 | 拒絕 | PO 要求處理漏洞，因此拒絕維持原版本。另拒絕升級至 Prisma 7.10.1 即可解決的判斷，因實測仍有 3 項高風險漏洞。 |
+| [G6](../../reviews/bolt-02-g6.md) | 接受 | 修訂後的案例完整涵蓋需求，使用規格值與虛構資料。TEST 的 7 項發現中，4 項可依規格修正，另 3 項涉及未確認行為，PO 採納 UC-01 至 UC-03 的建議並核准 CR-005。 |
+| [G7](../../reviews/bolt-02-g7.md) | 接受 | 三輪實作、AT-16 與 G7 修正通過 T9。自動化測試符合驗收案例，修訂後預期數值不變。追溯表涵蓋 34 條需求、8 個 SC、50 個 AT 及現行程式模組。 |
+| G7 | 接受 | CODE 的 6 項發現指出測試時序、註記、圖片、庫存、菜單與金額問題。F-06 改用單一 BigInt 欄位及十進位字串 API，讓金額來源與型別一致。 |
+| G7 | 拒絕 | AT-16 在修正測試後仍失敗，排除只需修改測試的判斷。F-06 初版並存整數與文字欄位，金額來源重複且 API 型別不一，專案也無舊資料相容需求。 |
+| G7 | 部分採納 | F-04 保留未編輯的即時庫存。規格未定義明確修改庫存時的衝突處理，因此未採用額外偵測建議。 |
+| [S10](../../reviews/bolt-02-uat.md) | 接受 | 截圖與故事操作紀錄經人工複核並簽核。UAT-D02 修正後，人工重測確認不再誤報成功，T9 全數通過。 |
+
+## 各階段執行紀錄
 
 T1 已確認後端 Jest、supertest，前端 Vitest，以及端對端 Playwright 均已安裝，三個專案皆已定義 `npm test`。測試設定由 T8 交付，完整測試由 T9 執行。
 
