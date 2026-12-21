@@ -24,6 +24,8 @@
   },
   "devDependencies": {
     "@nestjs/testing": "^11.2.12",
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/jest-runner": "10.2.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.0.0",
     "@types/supertest": "^7.2.1",
