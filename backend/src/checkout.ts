@@ -318,22 +318,7 @@ export class OrderSubmissionService {
     }
     // Compare every selected price and the configured discount, even if the final total is unchanged.
     const confirmed = confirmation.confirmedAmounts;
-    const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
-      && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
-      && amounts.merchantAmounts.every(merchant => {
-        const old = confirmed.merchantAmounts.find(value => value.merchantId === merchant.merchantId);
-        return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
-          && sameAmount(old.subtotal, merchant.subtotal)
-          && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
-          && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
-          && merchant.lines.every(line => {
-            const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
-            return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
-              && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
-              && oldLine.selectedOptions.length === line.selectedOptions!.length
-              && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
-          });
-      });
+    const unchanged = isSameBreakdown(confirmed, amounts);
     if (!unchanged) {
       const confirmedAmounts: AmountBreakdown<string> = JSON.parse(JSON.stringify(amounts, amountJson));
       return { outcome: 'requires_confirmation', amounts: confirmedAmounts };
@@ -379,3 +364,30 @@ export class OrderSubmissionController {
     return this.orders.submit(student.accountId, confirmation);
   }
 }
+function isSameBreakdown(confirmed: AmountBreakdown<string>, amounts: AmountBreakdown<bigint>) {
+  return confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
+    && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
+    && amounts.merchantAmounts.every(merchant => {
+      const old = confirmed.merchantAmounts.find(value => value.merchantId === merchant.merchantId);
+      return isSameMerchantAmount(old, merchant);
+    });
+}
+
+function isSameMerchantAmount(old: { merchantId: string; fixedDiscount?: string | null | undefined; lines: ({ cartLineId: string; } & LineAmount<string>)[]; subtotal: string; effectiveDiscount: string; total: string; } | undefined, merchant: { merchantId: string; fixedDiscount?: bigint | null | undefined; lines: ({ cartLineId: string; } & LineAmount<bigint>)[]; subtotal: bigint; effectiveDiscount: bigint; total: bigint; }): unknown {
+  return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+    && sameAmount(old.subtotal, merchant.subtotal)
+    && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
+    && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
+    && merchant.lines.every(line => {
+      const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
+      return isSameLine(oldLine, line);
+    });
+}
+
+function isSameLine(oldLine: ({ cartLineId: string; } & LineAmount<string>) | undefined, line: { cartLineId: string; } & LineAmount<bigint>): unknown {
+  return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+    && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+    && oldLine.selectedOptions.length === line.selectedOptions!.length
+    && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
+}
+
