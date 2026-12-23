@@ -184,6 +184,36 @@ Spawn implementer to fix only these defects. Wait for it to finish.
 Give one summary: what changed for each defect. Wait for me to test again.
 ```
 
+### S11 測試品質量測
+
+人類先安裝 Stryker。人類的測試寫在 `backend/test/human/`，不貼給 agent。
+
+```
+Measure test quality for the core module <path>. The approved spec.md, uml/ and acceptance.md are at <hash>. The code is at <hash>.
+Spawn tester in mode TESTS. Wait for it to finish.
+- Add Jest tests for the core module in new files in backend/test/. Derive the expected results from acceptance.md, not from the code. Do not edit existing tests. Do not read or write backend/test/human/.
+- Add Stryker config files in backend/test/ that mutate only the core module: one run with only the agent-written tests, one run with only the tests in backend/test/human/.
+Give one summary: tests added with their AT-nn IDs, the exact commands for coverage and for each Stryker run, and tests that fail because of the code.
+Do not change the code. Stop.
+```
+
+### S12 重構
+
+```
+The core module is <path> at <hash>. All tests pass.
+Spawn critic with review target CODE. List at least three code smells in the core module. For each: the smell name, the lines, why it is a problem, and one named refactoring. Do not edit files.
+Give me the list. Stop.
+```
+
+人類先完成自己的重構並 commit，再執行下一段。
+
+```
+Refactor <path> at <hash>. All tests pass.
+Spawn implementer to do only this refactoring: <smell>, <named refactoring>, <lines>.
+Do not change behavior, API responses or error messages. Do not edit, add or delete tests.
+Run the builds and all tests before and after. Give one summary: what moved where, and the test results before and after. Stop.
+```
+
 ### S6 結案
 
 ```

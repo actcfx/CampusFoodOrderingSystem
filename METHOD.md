@@ -44,7 +44,7 @@ Spec Kit 只提供工具與範本。角色、決策點與執行順序由本文�
 | `uml_drafter` | subagent | 已核准版本的 `spec.md` | `uml/` |
 | `tracer` | subagent | intent、questions、已核准 spec、完成的 UML、架構雛形或程式、測試 | `traceability.md` |
 | `scaffolder` | subagent | 全部已核准的 `spec.md` 與 `uml/` | `frontend/`、`backend/` |
-| `tester` | subagent | 已核准的 `spec.md`；寫自動化測試時另讀已核准的 `acceptance.md` | `acceptance.md`、`backend/test/`、`frontend/test/`、`e2e/` |
+| `tester` | subagent | 已核准的 `spec.md`；寫自動化測試時另讀已核准的 `acceptance.md` | `acceptance.md`、`backend/test/`（`backend/test/human/` 除外，CR-006）、`frontend/test/`、`e2e/` |
 | `implementer` | subagent | 已核准的 `spec.md`、`uml/`、`acceptance.md`，以及架構雛形 | `frontend/src/`、`backend/src/`、`backend/prisma/`、`backend/.env.example` |
 
 `checklist.md` 由 Reviewer 執行 `$speckit-checklist` 產生，責任屬於人類。
@@ -68,6 +68,8 @@ agent 不修改 `package.json` 與 lock 檔。Codex sandbox 沒有網路，agent
 | 程式 | `frontend/src/`、`backend/src/`、`backend/prisma/` | `implementer` 起草，兩位人類審查 |
 | 自動化測試 | `backend/test/`、`frontend/test/`、`e2e/` | `tester` 起草，兩位人類審查 |
 | 人工驗收紀錄 | `reviews/bolt-NN-uat.md` | 兩位人類 |
+| 人類撰寫的測試 | `backend/test/human/` | 人類（agent 不可寫入或起草） |
+| 測試品質量測與重構紀錄 | `reviews/bolt-NN-g8.md` | 人類（agent 可起草） |
 | 關卡審查紀錄 | `reviews/bolt-NN-gN.md` | Reviewer |
 | 變更申請 | `changes/CR-NNN.md` | 提出者，PO 決定 |
 | 對話紀錄 | `ai/transcripts/bolt-NN/` | Reviewer 去敏後提交 |
@@ -100,6 +102,7 @@ agent 不修改 `package.json` 與 lock 檔。Codex sandbox 沒有網路，agent
 - S9 的 `implementer` 與 `tester` 可以平行，因為兩者都只讀已核准的 `acceptance.md`，而且寫入不同位置。
 - S9 的 `critic`（CODE）與 `tracer`（TEST）可以平行，在程式與測試都完成後開始。
 - S10 必須在 G7 之後開始。
+- S11 在 S10 之後開始；S12 在 S11 之後開始。S12 的重構一次只做一個，循序執行（CR-006）。
 
 ### 5.2 關卡與 PR
 
@@ -111,7 +114,7 @@ agent 不修改 `package.json` 與 lock 檔。Codex sandbox 沒有網路，agent
 - PR 2：G3（spec、checklist）
 - PR 3：G4 + G5（UML、追溯表、紀錄）
 - 最後一個 Bolt 的 PR 3 分成兩個：PR 3 為 G4（UML、追溯表），PR 4 為 S7 + G5（架構雛形、追溯表「程式模組」欄、紀錄）
-- 實作 Bolt（第 5.3 節）：PR 1 為 G1 + G6（工作計畫、`acceptance.md`）；PR 2 為 G7（程式、測試、追溯表「測試案例」欄）；PR 3 為 G8（人工驗收紀錄、結案紀錄）
+- 實作 Bolt（第 5.3 節）：PR 1 為 G1 + G6（工作計畫、`acceptance.md`）；PR 2 為 G7（程式、測試、追溯表「測試案例」欄）；PR 3 為 G8（人工驗收紀錄、測試品質量測、重構、結案紀錄）
 
 ### 5.3 實作 Bolt（期末，CR-003）
 
@@ -123,7 +126,9 @@ agent 不修改 `package.json` 與 lock 檔。Codex sandbox 沒有網路，agent
 | S8 | `tester` 依已核准 spec 寫驗收案例（AT-nn）→ `critic`（TEST）審查 → `tester` 修訂 | `tester`、`critic` | G1 | **G6** 核准驗收案例 |
 | S9 | `implementer` 分輪實作；`tester` 同時寫自動化測試；完成後執行全部測試，`critic`（CODE）審查，`tracer`（TEST）補「測試案例」欄 | `implementer`、`tester`、`critic`、`tracer` | G6 | **G7** 核准程式與測試結果 |
 | S10 | 兩位人類依 `acceptance.md` 操作系統，結果記在 `reviews/bolt-NN-uat.md`；缺陷由 `implementer` 修正後重測 | 兩位人類、`implementer` | G7 | 無（併入 G8） |
-| S6 | Orchestrator 整理接受與拒絕項目；Reviewer 整理工時、usage log、去敏 transcript、第 9 節的指標 | Orchestrator、Reviewer | S10 完成 | **G8** 驗收簽核、提交、結案 |
+| S11 | 人類安裝量測工具；`tester` 為核心模組補測試，人類另寫一組測試；分別量測兩組測試的 coverage 與 mutation score（CR-006） | 人類、`tester` | S10 | 無（併入 G8） |
+| S12 | `critic`（CODE）列出核心模組至少 3 個 code smell → PO 選定 → 人類用 IDE 重構一個 → `implementer` 重構另一個；前後都執行全部測試（CR-006） | `critic`、人類、`implementer` | S11 | 無（併入 G8） |
+| S6 | Orchestrator 整理接受與拒絕項目；Reviewer 整理工時、usage log、去敏 transcript、第 9 節的指標 | Orchestrator、Reviewer | S12 完成 | **G8** 驗收簽核、提交、結案 |
 
 測試工具：後端 Jest + supertest（`backend/test/`）；前端 Vitest（`frontend/test/`）；端對端 Playwright（`e2e/`）。
 
@@ -138,6 +143,14 @@ agent 不修改 `package.json` 與 lock 檔。Codex sandbox 沒有網路，agent
 - 前一個 Bolt 延後的 finding 已解決，或寫明延後理由。
 
 人工驗收（S10）由兩位人類操作，由提出者以外的人簽核（第 3.1 節）。
+
+測試品質量測與重構規則（S11、S12，CR-006）：
+
+- 核心模組由 PO 在 CR 或工作計畫指定。
+- 人類寫的測試與 agent 寫的測試分開存放。agent 起草的測試即使經人類修改，仍算 agent 寫的測試。
+- 同時回報 coverage 與 mutation score，工具為 Stryker 與 Jest。
+- 每次只做一個具名的重構，各自一個 commit，不改變外部行為。
+- 重構期間不可修改測試。agent 為了通過測試而修改或刪除測試時，還原後重做。
 
 ## 6. 變更管理
 
@@ -189,7 +202,7 @@ AI 提出的變更也必須走這個流程。agent 不可以直接修改已核�
 |---|---|
 | 輸入 | 三組使用同一份 `intent.md`。各組不可以看其他組的產出，直到各自完成 Requirement Analysis。 |
 | 工時 | 分開記錄：人類撰寫、人類審查、AI 執行、重做。單位為分鐘。 |
-| 品質指標 | 需求數量；被拒絕的 AI 產出數量；AMBIGUOUS、MISSING、CONFLICT、INVENTED 各類問題數量；核准後的變更申請數量；追溯表中沒有對應的需求或 UML 元素數量。實作階段另記：驗收案例與自動化測試數量、測試通過率、`critic`（CODE）的 finding 數量、人工驗收發現的缺陷數量 |
+| 品質指標 | 需求數量；被拒絕的 AI 產出數量；AMBIGUOUS、MISSING、CONFLICT、INVENTED 各類問題數量；核准後的變更申請數量；追溯表中沒有對應的需求或 UML 元素數量。實作階段另記：驗收案例與自動化測試數量、測試通過率、`critic`（CODE）的 finding 數量、人工驗收發現的缺陷數量、核心模組的 coverage 與 mutation score（人類寫的測試與 agent 寫的測試分開）、code smell 與重構數量、agent PR 的開啟、合併與拒絕數量 |
 | 共用資料 | 完成後，三組交換需求清單，標出彼此缺少的需求。 |
 | 「AI in our process」表 | 三組使用同一個欄位格式：step / what AI did / who approved / what was rejected |
 

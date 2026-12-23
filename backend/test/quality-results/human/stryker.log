@@ -1,0 +1,3770 @@
+[32m13:34:06 (1915113) INFO ProjectReader[39m Found 1 of 41 file(s) to be mutated.
+[32m13:34:06 (1915113) INFO Instrumenter[39m Instrumented 1 source file(s) with 697 mutant(s)
+[32m13:34:06 (1915113) INFO ConcurrencyTokenProvider[39m Creating 5 test runner process(es).
+[32m13:34:06 (1915113) INFO DryRunExecutor[39m Starting initial test run (jest test runner with "perTest" coverage analysis). This may take a while.
+[32m13:34:11 (1915113) INFO DryRunExecutor[39m Initial test run succeeded. Ran 7 tests in 4 seconds (net 1954 ms, overhead 2132 ms).
+
+All tests/checkout-human.spec.ts
+  ✓ FR-20｜AT-24 小計 60、折扣 10，總額 50 [line 9] (killed 55)
+  ✓ FR-20｜AT-24 小計 60、折扣 60，總額 0 [line 25] (killed 1)
+  ✓ FR-20｜AT-24 小計 60、折扣 61，總額 60 [line 41] (killed 3)
+  ✓ FR-24｜AT-44 送單成功後建立一張訂單並扣庫存 [line 57] (killed 193)
+  ✓ FR-25｜AT-45 重複送出同一次確認只建立一張訂單 [line 82] (killed 3)
+  ✓ FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗 [line 116] (killed 5)
+  ~ FR-22、FR-24｜AT-26、AT-28 兩人搶最後一份時商家下架不會超賣 [line 158] (covered 267)
+
+[NoCoverage] ArrayDeclaration
+src/checkout.ts:92:37
+-     async getCart(lines: CartLine[] = []): Promise<CartContents> {
++     async getCart(lines: CartLine[] = ["Stryker was here"]): Promise<CartContents> {
+
+[NoCoverage] StringLiteral
+src/checkout.ts:93:62
+-       if (!Array.isArray(lines)) throw new BadRequestException('購物車資料無效');
++       if (!Array.isArray(lines)) throw new BadRequestException("");
+
+[NoCoverage] BlockStatement
+src/checkout.ts:97:119
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
+-           throw new BadRequestException('購物車明細識別碼無效');
+-         }
++         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:98:39
+-           throw new BadRequestException('購物車明細識別碼無效');
++           throw new BadRequestException("");
+
+[NoCoverage] BlockStatement
+src/checkout.ts:101:91
+-         if (item.inventoryMode === 'QUANTITY' && line.quantity > (item.stockQuantity ?? 0)) {
+-           throw new BadRequestException('數量超過可用庫存');
+-         }
++         if (item.inventoryMode === 'QUANTITY' && line.quantity > (item.stockQuantity ?? 0)) {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:102:39
+-           throw new BadRequestException('數量超過可用庫存');
++           throw new BadRequestException("");
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:106:52
+-         let merchant = merchantAmounts.find(value => value.merchantId === item.merchantId);
++         let merchant = merchantAmounts.find(value => true);
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:106:52
+-         let merchant = merchantAmounts.find(value => value.merchantId === item.merchantId);
++         let merchant = merchantAmounts.find(value => false);
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:106:52
+-         let merchant = merchantAmounts.find(value => value.merchantId === item.merchantId);
++         let merchant = merchantAmounts.find(value => value.merchantId !== item.merchantId);
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:114:27
+-             .map(option => ({ optionId: option.optionId, surcharge: option.surcharge })),
++             .map(option => ({})),
+
+[NoCoverage] BlockStatement
+src/checkout.ts:124:123
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
+-         throw new BadRequestException('數量須為 1 至 99 的整數');
+-       }
++       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:125:37
+-         throw new BadRequestException('數量須為 1 至 99 的整數');
++         throw new BadRequestException("");
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:127:85
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
++       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => true)) {
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:127:85
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
++       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => false)) {
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:127:85
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
++       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id === 'string')) {
+
+[NoCoverage] StringLiteral
+src/checkout.ts:127:99
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
++       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== "")) {
+
+[NoCoverage] BlockStatement
+src/checkout.ts:127:110
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
+-         throw new BadRequestException('選項資料無效');
+-       }
++       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:128:37
+-         throw new BadRequestException('選項資料無效');
++         throw new BadRequestException("");
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:130:37
+-       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {
++       if (line.note !== undefined && (true)) {
+
+[NoCoverage] LogicalOperator
+src/checkout.ts:130:37
+-       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {
++       if (line.note !== undefined && (typeof line.note !== 'string' && Array.from(line.note).length > 200)) {
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:130:37
+-       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {
++       if (line.note !== undefined && (false || Array.from(line.note).length > 200)) {
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:130:37
+-       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {
++       if (line.note !== undefined && (typeof line.note === 'string' || Array.from(line.note).length > 200)) {
+
+[NoCoverage] StringLiteral
+src/checkout.ts:130:58
+-       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {
++       if (line.note !== undefined && (typeof line.note !== "" || Array.from(line.note).length > 200)) {
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:130:70
+-       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {
++       if (line.note !== undefined && (typeof line.note !== 'string' || false)) {
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:130:70
+-       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {
++       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length >= 200)) {
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:130:70
+-       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {
++       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length <= 200)) {
+
+[NoCoverage] BlockStatement
+src/checkout.ts:130:107
+-       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {
+-         throw new BadRequestException('備註限 200 字純文字');
+-       }
++       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:131:37
+-         throw new BadRequestException('備註限 200 字純文字');
++         throw new BadRequestException("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:137:88
+-       if (typeof line.itemId !== 'string' || !line.itemId) throw new BadRequestException('品項識別碼無效');
++       if (typeof line.itemId !== 'string' || !line.itemId) throw new BadRequestException("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:138:65
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (!Array.isArray(existing)) throw new BadRequestException("");
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:140:42
+-       const lines = existing.map(value => ({ ...value }));
++       const lines = existing.map(value => ({}));
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:141:42
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
+-         && value.selectedOptionIds.length === line.selectedOptionIds.length
+-         && value.selectedOptionIds.every(id => line.selectedOptionIds.includes(id)));
++       const matching = lines.find(value => true);
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:141:42
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
+-         && value.selectedOptionIds.length === line.selectedOptionIds.length
+-         && value.selectedOptionIds.every(id => line.selectedOptionIds.includes(id)));
++       const matching = lines.find(value => false);
+
+[NoCoverage] LogicalOperator
+src/checkout.ts:141:42
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
+-         && value.selectedOptionIds.length === line.selectedOptionIds.length
+-         && value.selectedOptionIds.every(id => line.selectedOptionIds.includes(id)));
++       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '') && value.selectedOptionIds.length === line.selectedOptionIds.length || value.selectedOptionIds.every(id => line.selectedOptionIds.includes(id)));
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:141:42
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
+-         && value.selectedOptionIds.length === line.selectedOptionIds.length
++       const matching = lines.find(value => true
+
+[NoCoverage] LogicalOperator
+src/checkout.ts:141:42
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
+-         && value.selectedOptionIds.length === line.selectedOptionIds.length
++       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '') || value.selectedOptionIds.length === line.selectedOptionIds.length
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:141:42
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => true
+
+[NoCoverage] LogicalOperator
+src/checkout.ts:141:42
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => value.itemId === line.itemId || (value.note ?? '') === (line.note ?? '')
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:141:42
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => true && (value.note ?? '') === (line.note ?? '')
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:141:42
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => value.itemId !== line.itemId && (value.note ?? '') === (line.note ?? '')
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:141:74
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => value.itemId === line.itemId && true
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:141:74
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') !== (line.note ?? '')
+
+[NoCoverage] LogicalOperator
+src/checkout.ts:141:75
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => value.itemId === line.itemId && (value.note && '') === (line.note ?? '')
+
+[NoCoverage] StringLiteral
+src/checkout.ts:141:89
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? "Stryker was here!") === (line.note ?? '')
+
+[NoCoverage] LogicalOperator
+src/checkout.ts:141:98
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note && '')
+
+[NoCoverage] StringLiteral
+src/checkout.ts:141:111
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? "Stryker was here!")
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:142:10
+-         && value.selectedOptionIds.length === line.selectedOptionIds.length
++         && true
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:142:10
+-         && value.selectedOptionIds.length === line.selectedOptionIds.length
++         && value.selectedOptionIds.length !== line.selectedOptionIds.length
+
+[NoCoverage] MethodExpression
+src/checkout.ts:143:10
+-         && value.selectedOptionIds.every(id => line.selectedOptionIds.includes(id)));
++         && value.selectedOptionIds.some(id => line.selectedOptionIds.includes(id)));
+
+[NoCoverage] ArrowFunction
+src/checkout.ts:143:40
+-         && value.selectedOptionIds.every(id => line.selectedOptionIds.includes(id)));
++         && value.selectedOptionIds.every(() => undefined));
+
+[NoCoverage] AssignmentOperator
+src/checkout.ts:144:19
+-       if (matching) matching.quantity += line.quantity;
++       if (matching) matching.quantity -= line.quantity;
+
+[NoCoverage] ArrayDeclaration
+src/checkout.ts:149:91
+-     async editLine(cartLineId: string, selection: CartLineSelection, existing: CartLine[] = []): Promise<CartContents> {
++     async editLine(cartLineId: string, selection: CartLineSelection, existing: CartLine[] = ["Stryker was here"]): Promise<CartContents> {
+
+[NoCoverage] BlockStatement
+src/checkout.ts:149:118
+-     async editLine(cartLineId: string, selection: CartLineSelection, existing: CartLine[] = []): Promise<CartContents> {
+-       this.validateLine(selection);
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
+-       const line = existing.find(value => value.cartLineId === cartLineId);
+-       if (!line) throw new BadRequestException('請提供此分頁的購物車明細');
+-       return this.getCart(existing.map(value => value.cartLineId === cartLineId ? { ...value, ...selection } : value));
+-     }
++     async editLine(cartLineId: string, selection: CartLineSelection, existing: CartLine[] = []): Promise<CartContents> {}
+
+[NoCoverage] CallExpression
+src/checkout.ts:150:5
+-       this.validateLine(selection);
++       ;
+
+[NoCoverage] BooleanLiteral
+src/checkout.ts:151:9
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:151:9
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (true) throw new BadRequestException('購物車資料無效');
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:151:9
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (false) throw new BadRequestException('購物車資料無效');
+
+[NoCoverage] StringLiteral
+src/checkout.ts:151:65
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (!Array.isArray(existing)) throw new BadRequestException("");
+
+[NoCoverage] ArrowFunction
+src/checkout.ts:152:32
+-       const line = existing.find(value => value.cartLineId === cartLineId);
++       const line = existing.find(() => undefined);
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:152:41
+-       const line = existing.find(value => value.cartLineId === cartLineId);
++       const line = existing.find(value => true);
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:152:41
+-       const line = existing.find(value => value.cartLineId === cartLineId);
++       const line = existing.find(value => false);
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:152:41
+-       const line = existing.find(value => value.cartLineId === cartLineId);
++       const line = existing.find(value => value.cartLineId !== cartLineId);
+
+[NoCoverage] BooleanLiteral
+src/checkout.ts:153:9
+-       if (!line) throw new BadRequestException('請提供此分頁的購物車明細');
++       if (line) throw new BadRequestException('請提供此分頁的購物車明細');
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:153:9
+-       if (!line) throw new BadRequestException('請提供此分頁的購物車明細');
++       if (true) throw new BadRequestException('請提供此分頁的購物車明細');
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:153:9
+-       if (!line) throw new BadRequestException('請提供此分頁的購物車明細');
++       if (false) throw new BadRequestException('請提供此分頁的購物車明細');
+
+[NoCoverage] StringLiteral
+src/checkout.ts:153:46
+-       if (!line) throw new BadRequestException('請提供此分頁的購物車明細');
++       if (!line) throw new BadRequestException("");
+
+[NoCoverage] ArrowFunction
+src/checkout.ts:154:38
+-       return this.getCart(existing.map(value => value.cartLineId === cartLineId ? { ...value, ...selection } : value));
++       return this.getCart(existing.map(() => undefined));
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:154:47
+-       return this.getCart(existing.map(value => value.cartLineId === cartLineId ? { ...value, ...selection } : value));
++       return this.getCart(existing.map(value => true ? { ...value, ...selection } : value));
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:154:47
+-       return this.getCart(existing.map(value => value.cartLineId === cartLineId ? { ...value, ...selection } : value));
++       return this.getCart(existing.map(value => false ? { ...value, ...selection } : value));
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:154:47
+-       return this.getCart(existing.map(value => value.cartLineId === cartLineId ? { ...value, ...selection } : value));
++       return this.getCart(existing.map(value => value.cartLineId !== cartLineId ? { ...value, ...selection } : value));
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:154:81
+-       return this.getCart(existing.map(value => value.cartLineId === cartLineId ? { ...value, ...selection } : value));
++       return this.getCart(existing.map(value => value.cartLineId === cartLineId ? {} : value));
+
+[NoCoverage] ArrayDeclaration
+src/checkout.ts:157:57
+-     removeLine(cartLineId: string, existing: CartLine[] = []): Promise<CartContents> {
++     removeLine(cartLineId: string, existing: CartLine[] = ["Stryker was here"]): Promise<CartContents> {
+
+[NoCoverage] BlockStatement
+src/checkout.ts:157:84
+-     removeLine(cartLineId: string, existing: CartLine[] = []): Promise<CartContents> {
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
+-       return this.getCart(existing.filter(value => value.cartLineId !== cartLineId));
+-     }
++     removeLine(cartLineId: string, existing: CartLine[] = []): Promise<CartContents> {}
+
+[NoCoverage] BooleanLiteral
+src/checkout.ts:158:9
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:158:9
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (true) throw new BadRequestException('購物車資料無效');
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:158:9
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (false) throw new BadRequestException('購物車資料無效');
+
+[NoCoverage] StringLiteral
+src/checkout.ts:158:65
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (!Array.isArray(existing)) throw new BadRequestException("");
+
+[NoCoverage] MethodExpression
+src/checkout.ts:159:25
+-       return this.getCart(existing.filter(value => value.cartLineId !== cartLineId));
++       return this.getCart(existing);
+
+[NoCoverage] ArrowFunction
+src/checkout.ts:159:41
+-       return this.getCart(existing.filter(value => value.cartLineId !== cartLineId));
++       return this.getCart(existing.filter(() => undefined));
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:159:50
+-       return this.getCart(existing.filter(value => value.cartLineId !== cartLineId));
++       return this.getCart(existing.filter(value => true));
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:159:50
+-       return this.getCart(existing.filter(value => value.cartLineId !== cartLineId));
++       return this.getCart(existing.filter(value => false));
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:159:50
+-       return this.getCart(existing.filter(value => value.cartLineId !== cartLineId));
++       return this.getCart(existing.filter(value => value.cartLineId === cartLineId));
+
+[NoCoverage] BlockStatement
+src/checkout.ts:172:48
+-     getCart(@Query('lines') serialized?: string) {
+-       let lines: CartLine[] = [];
+-       if (serialized) {
+-         try { lines = JSON.parse(serialized); }
+-         catch { throw new BadRequestException('購物車資料無效'); }
+-       }
+-       return this.cart.getCart(lines);
+-     }
++     getCart(@Query('lines') serialized?: string) {}
+
+[NoCoverage] ArrayDeclaration
+src/checkout.ts:173:29
+-       let lines: CartLine[] = [];
++       let lines: CartLine[] = ["Stryker was here"];
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:174:9
+-       if (serialized) {
++       if (true) {
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:174:9
+-       if (serialized) {
++       if (false) {
+
+[NoCoverage] BlockStatement
+src/checkout.ts:174:21
+-       if (serialized) {
+-         try { lines = JSON.parse(serialized); }
+-         catch { throw new BadRequestException('購物車資料無效'); }
+-       }
++       if (serialized) {}
+
+[NoCoverage] BlockStatement
+src/checkout.ts:175:11
+-         try { lines = JSON.parse(serialized); }
++         try {}
+
+[NoCoverage] BlockStatement
+src/checkout.ts:176:13
+-         catch { throw new BadRequestException('購物車資料無效'); }
++         catch {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:176:45
+-         catch { throw new BadRequestException('購物車資料無效'); }
++         catch { throw new BadRequestException(""); }
+
+[NoCoverage] BlockStatement
+src/checkout.ts:188:116
+-     editLine(@Param('cartLineId') cartLineId: string, @Body() selection: CartLineSelection & { lines?: CartLine[] }) {
+-       const { lines, quantity, selectedOptionIds, note } = selection;
+-       return this.cart.editLine(cartLineId, { quantity, selectedOptionIds, note }, lines);
+-     }
++     editLine(@Param('cartLineId') cartLineId: string, @Body() selection: CartLineSelection & { lines?: CartLine[] }) {}
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:190:43
+-       return this.cart.editLine(cartLineId, { quantity, selectedOptionIds, note }, lines);
++       return this.cart.editLine(cartLineId, {}, lines);
+
+[NoCoverage] BlockStatement
+src/checkout.ts:194:90
+-     removeLine(@Param('cartLineId') cartLineId: string, @Body('lines') lines?: CartLine[]) {
+-       return this.cart.removeLine(cartLineId, lines);
+-     }
++     removeLine(@Param('cartLineId') cartLineId: string, @Body('lines') lines?: CartLine[]) {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:217:82
+-         || confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
++         || confirmation.confirmationId.length > 200) throw new BadRequestException("");
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:224:39
+-         ? JSON.parse(previous.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
++         ? JSON.parse(previous.result) : {};
+
+[NoCoverage] StringLiteral
+src/checkout.ts:224:50
+-         ? JSON.parse(previous.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
++         ? JSON.parse(previous.result) : { outcome: "", reason: '確認內容已變更，請重新確認送單' };
+
+[NoCoverage] StringLiteral
+src/checkout.ts:224:68
+-         ? JSON.parse(previous.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
++         ? JSON.parse(previous.result) : { outcome: 'failed', reason: "" };
+
+[NoCoverage] BlockStatement
+src/checkout.ts:235:21
+-       } catch (error) {
+-         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+-           const saved = await this.prisma.orderConfirmation.findUnique({ where });
+-           if (saved) return saved.requestHash === requestHash
+-             ? JSON.parse(saved.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
+-         }
+-         if (error instanceof BadRequestException) return { outcome: 'failed', reason: error.message };
+-         throw error;
+-       }
++       } catch (error) {}
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:236:11
+-         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
++         if (true) {
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:236:11
+-         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
++         if (false) {
+
+[NoCoverage] LogicalOperator
+src/checkout.ts:236:11
+-         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
++         if (error instanceof Prisma.PrismaClientKnownRequestError || error.code === 'P2002') {
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:236:68
+-         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
++         if (error instanceof Prisma.PrismaClientKnownRequestError && true) {
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:236:68
+-         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
++         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code !== 'P2002') {
+
+[NoCoverage] StringLiteral
+src/checkout.ts:236:83
+-         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
++         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "") {
+
+[NoCoverage] BlockStatement
+src/checkout.ts:236:92
+-         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+-           const saved = await this.prisma.orderConfirmation.findUnique({ where });
+-           if (saved) return saved.requestHash === requestHash
+-             ? JSON.parse(saved.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
+-         }
++         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {}
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:237:70
+-           const saved = await this.prisma.orderConfirmation.findUnique({ where });
++           const saved = await this.prisma.orderConfirmation.findUnique({});
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:238:13
+-           if (saved) return saved.requestHash === requestHash
++           if (true) return saved.requestHash === requestHash
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:238:13
+-           if (saved) return saved.requestHash === requestHash
++           if (false) return saved.requestHash === requestHash
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:238:27
+-           if (saved) return saved.requestHash === requestHash
++           if (saved) return true
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:238:27
+-           if (saved) return saved.requestHash === requestHash
++           if (saved) return false
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:238:27
+-           if (saved) return saved.requestHash === requestHash
++           if (saved) return saved.requestHash !== requestHash
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:239:40
+-             ? JSON.parse(saved.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
++             ? JSON.parse(saved.result) : {};
+
+[NoCoverage] StringLiteral
+src/checkout.ts:239:51
+-             ? JSON.parse(saved.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
++             ? JSON.parse(saved.result) : { outcome: "", reason: '確認內容已變更，請重新確認送單' };
+
+[NoCoverage] StringLiteral
+src/checkout.ts:239:69
+-             ? JSON.parse(saved.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
++             ? JSON.parse(saved.result) : { outcome: 'failed', reason: "" };
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:241:11
+-         if (error instanceof BadRequestException) return { outcome: 'failed', reason: error.message };
++         if (true) return { outcome: 'failed', reason: error.message };
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:241:11
+-         if (error instanceof BadRequestException) return { outcome: 'failed', reason: error.message };
++         if (false) return { outcome: 'failed', reason: error.message };
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:241:56
+-         if (error instanceof BadRequestException) return { outcome: 'failed', reason: error.message };
++         if (error instanceof BadRequestException) return {};
+
+[NoCoverage] StringLiteral
+src/checkout.ts:241:67
+-         if (error instanceof BadRequestException) return { outcome: 'failed', reason: error.message };
++         if (error instanceof BadRequestException) return { outcome: "", reason: error.message };
+
+[NoCoverage] StringLiteral
+src/checkout.ts:248:92
+-       if (!Array.isArray(confirmation.lines) || confirmation.lines.length === 0) return fail('購物車沒有明細');
++       if (!Array.isArray(confirmation.lines) || confirmation.lines.length === 0) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:249:63
+-       if (!Array.isArray(confirmation.pickupTimes)) return fail('請為每家商家填寫取餐時間');
++       if (!Array.isArray(confirmation.pickupTimes)) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:251:149
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:254:90
+-         if (!confirmedInput || !Array.isArray(confirmedInput.merchantAmounts)) return fail('確認金額資料無效');
++         if (!confirmedInput || !Array.isArray(confirmedInput.merchantAmounts)) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:256:113
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
++           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:258:113
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
++             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail("");
+
+[NoCoverage] BlockStatement
+src/checkout.ts:259:54
+-             for (const option of line.selectedOptions) {
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
+-             }
++             for (const option of line.selectedOptions) {}
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:260:17
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
++               if (true) return fail('確認選項金額資料無效');
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:260:17
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
++               if (false) return fail('確認選項金額資料無效');
+
+[NoCoverage] LogicalOperator
+src/checkout.ts:260:17
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
++               if (!option && typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
+
+[NoCoverage] BooleanLiteral
+src/checkout.ts:260:17
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
++               if (option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:260:28
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
++               if (!option || false) return fail('確認選項金額資料無效');
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:260:28
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
++               if (!option || typeof option.optionId === 'string') return fail('確認選項金額資料無效');
+
+[NoCoverage] StringLiteral
+src/checkout.ts:260:55
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
++               if (!option || typeof option.optionId !== "") return fail('確認選項金額資料無效');
+
+[NoCoverage] StringLiteral
+src/checkout.ts:260:77
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
++               if (!option || typeof option.optionId !== 'string') return fail("");
+
+[NoCoverage] BlockStatement
+src/checkout.ts:261:17
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
++               try {} catch { return fail('確認選項金額資料無效'); }
+
+[NoCoverage] CallExpression
+src/checkout.ts:261:19
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
++               try { ; } catch { return fail('確認選項金額資料無效'); }
+
+[NoCoverage] BlockStatement
+src/checkout.ts:261:58
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
++               try { exactAmount(option.surcharge); } catch {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:261:72
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
++               try { exactAmount(option.surcharge); } catch { return fail(""); }
+
+[NoCoverage] StringLiteral
+src/checkout.ts:269:70
+-           || !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
++           || !line.cartLineId || ids.has(line.cartLineId)) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:271:100
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail("");
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:272:39
+-         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
++         if (line.note !== undefined && (true)) return fail('備註限 200 字純文字');
+
+[NoCoverage] LogicalOperator
+src/checkout.ts:272:39
+-         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
++         if (line.note !== undefined && (typeof line.note !== 'string' && Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:272:39
+-         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
++         if (line.note !== undefined && (false || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:272:39
+-         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
++         if (line.note !== undefined && (typeof line.note === 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
+
+[NoCoverage] StringLiteral
+src/checkout.ts:272:60
+-         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
++         if (line.note !== undefined && (typeof line.note !== "" || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:272:72
+-         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
++         if (line.note !== undefined && (typeof line.note !== 'string' || false)) return fail('備註限 200 字純文字');
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:272:72
+-         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
++         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length >= 200)) return fail('備註限 200 字純文字');
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:272:72
+-         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
++         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length <= 200)) return fail('備註限 200 字純文字');
+
+[NoCoverage] StringLiteral
+src/checkout.ts:272:121
+-         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
++         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:281:30
+-         if (!item) return fail('品項已永久刪除');
++         if (!item) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:282:46
+-         if (!item.merchant.active) return fail('商家已停用');
++         if (!item.merchant.active) return fail("");
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:284:55
+-         if (item.inventoryMode === 'MANUAL_SOLD_OUT' && item.manuallySoldOut !== false) return fail('品項已售完');
++         if (item.inventoryMode === 'MANUAL_SOLD_OUT' && true) return fail('品項已售完');
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:284:55
+-         if (item.inventoryMode === 'MANUAL_SOLD_OUT' && item.manuallySoldOut !== false) return fail('品項已售完');
++         if (item.inventoryMode === 'MANUAL_SOLD_OUT' && item.manuallySoldOut === false) return fail('品項已售完');
+
+[NoCoverage] BooleanLiteral
+src/checkout.ts:284:80
+-         if (item.inventoryMode === 'MANUAL_SOLD_OUT' && item.manuallySoldOut !== false) return fail('品項已售完');
++         if (item.inventoryMode === 'MANUAL_SOLD_OUT' && item.manuallySoldOut !== true) return fail('品項已售完');
+
+[NoCoverage] StringLiteral
+src/checkout.ts:284:99
+-         if (item.inventoryMode === 'MANUAL_SOLD_OUT' && item.manuallySoldOut !== false) return fail('品項已售完');
++         if (item.inventoryMode === 'MANUAL_SOLD_OUT' && item.manuallySoldOut !== false) return fail("");
+
+[NoCoverage] BlockStatement
+src/checkout.ts:286:21
+-         catch (error) { if (error instanceof BadRequestException) return fail(error.message); throw error; }
++         catch (error) {}
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:286:27
+-         catch (error) { if (error instanceof BadRequestException) return fail(error.message); throw error; }
++         catch (error) { if (true) return fail(error.message); throw error; }
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:286:27
+-         catch (error) { if (error instanceof BadRequestException) return fail(error.message); throw error; }
++         catch (error) { if (false) return fail(error.message); throw error; }
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:290:25
+-           .map(option => ({ optionId: option.id, surcharge: option.surcharge })).sort((a, b) => a.optionId.localeCompare(b.optionId));
++           .map(option => ({})).sort((a, b) => a.optionId.localeCompare(b.optionId));
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:292:60
+-         let merchant = amounts.merchantAmounts.find(value => value.merchantId === item.merchantId);
++         let merchant = amounts.merchantAmounts.find(value => true);
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:292:60
+-         let merchant = amounts.merchantAmounts.find(value => value.merchantId === item.merchantId);
++         let merchant = amounts.merchantAmounts.find(value => false);
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:292:60
+-         let merchant = amounts.merchantAmounts.find(value => value.merchantId === item.merchantId);
++         let merchant = amounts.merchantAmounts.find(value => value.merchantId !== item.merchantId);
+
+[NoCoverage] StringLiteral
+src/checkout.ts:305:78
+-         if (quantity > (itemById.get(itemId)!.stockQuantity ?? 0)) return fail('同品項合計數量超過可用庫存，庫存不足');
++         if (quantity > (itemById.get(itemId)!.stockQuantity ?? 0)) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:312:32
+-         if (!pickup) return fail('每家商家的取餐時間須為台北時區當日且仍在未來');
++         if (!pickup) return fail("");
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:315:57
+-         merchant.effectiveDiscount = discount !== null && discount !== undefined && compareAmounts(discount, merchant.subtotal) <= 0 ? discount : 0n;
++         merchant.effectiveDiscount = discount !== null && true && compareAmounts(discount, merchant.subtotal) <= 0 ? discount : 0n;
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:315:57
+-         merchant.effectiveDiscount = discount !== null && discount !== undefined && compareAmounts(discount, merchant.subtotal) <= 0 ? discount : 0n;
++         merchant.effectiveDiscount = discount !== null && discount === undefined && compareAmounts(discount, merchant.subtotal) <= 0 ? discount : 0n;
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:315:83
+-         merchant.effectiveDiscount = discount !== null && discount !== undefined && compareAmounts(discount, merchant.subtotal) <= 0 ? discount : 0n;
++         merchant.effectiveDiscount = discount !== null && discount !== undefined && true ? discount : 0n;
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:315:83
+-         merchant.effectiveDiscount = discount !== null && discount !== undefined && compareAmounts(discount, merchant.subtotal) <= 0 ? discount : 0n;
++         merchant.effectiveDiscount = discount !== null && discount !== undefined && compareAmounts(discount, merchant.subtotal) < 0 ? discount : 0n;
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:315:83
+-         merchant.effectiveDiscount = discount !== null && discount !== undefined && compareAmounts(discount, merchant.subtotal) <= 0 ? discount : 0n;
++         merchant.effectiveDiscount = discount !== null && discount !== undefined && compareAmounts(discount, merchant.subtotal) > 0 ? discount : 0n;
+
+[NoCoverage] MethodExpression
+src/checkout.ts:334:56
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.every(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
+
+[NoCoverage] ArrowFunction
+src/checkout.ts:334:86
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(() => undefined));
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:334:95
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => true));
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:334:95
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => false));
+
+[NoCoverage] LogicalOperator
+src/checkout.ts:334:95
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId || sameAmount(value.surcharge, option.surcharge)));
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:334:95
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => true && sameAmount(value.surcharge, option.surcharge)));
+
+[NoCoverage] EqualityOperator
+src/checkout.ts:334:95
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId !== option.optionId && sameAmount(value.surcharge, option.surcharge)));
+
+[NoCoverage] BlockStatement
+src/checkout.ts:337:21
+-       if (!unchanged) {
+-         const confirmedAmounts: AmountBreakdown<string> = JSON.parse(JSON.stringify(amounts, amountJson));
+-         return { outcome: 'requires_confirmation', amounts: confirmedAmounts };
+-       }
++       if (!unchanged) {}
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:339:14
+-         return { outcome: 'requires_confirmation', amounts: confirmedAmounts };
++         return {};
+
+[NoCoverage] StringLiteral
+src/checkout.ts:339:25
+-         return { outcome: 'requires_confirmation', amounts: confirmedAmounts };
++         return { outcome: "", amounts: confirmedAmounts };
+
+[NoCoverage] StringLiteral
+src/checkout.ts:345:63
+-         if (deducted.count !== 1) throw new BadRequestException('庫存不足，請調整購物車後重新確認');
++         if (deducted.count !== 1) throw new BadRequestException("");
+
+[NoCoverage] BlockStatement
+src/checkout.ts:360:32
+-                   .map(option => {
+-                     return { optionNameSnapshot: option.name, surchargeSnapshot: option.surcharge };
+-                   }) },
++                   .map(option => {}) },
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:361:26
+-                     return { optionNameSnapshot: option.name, surchargeSnapshot: option.surcharge };
++                     return {};
+
+[Survived] ConditionalExpression
+src/checkout.ts:93:9
+-       if (!Array.isArray(lines)) throw new BadRequestException('購物車資料無效');
++       if (false) throw new BadRequestException('購物車資料無效');
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] CallExpression
+src/checkout.ts:96:7
+-         this.validateLine(line);
++         ;
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if (false) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if ((typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string') && !line.cartLineId) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if (false || !line.cartLineId) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if (false || typeof line.cartLineId !== 'string' || !line.cartLineId) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if ((typeof line.itemId !== 'string' || !line.itemId) && typeof line.cartLineId !== 'string' || !line.cartLineId) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if (typeof line.itemId !== 'string' && !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if (false || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:97:62
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if (typeof line.itemId !== 'string' || !line.itemId || false || !line.cartLineId) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:101:11
+-         if (item.inventoryMode === 'QUANTITY' && line.quantity > (item.stockQuantity ?? 0)) {
++         if (false) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:101:11
+-         if (item.inventoryMode === 'QUANTITY' && line.quantity > (item.stockQuantity ?? 0)) {
++         if (true && line.quantity > (item.stockQuantity ?? 0)) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] StringLiteral
+src/checkout.ts:101:34
+-         if (item.inventoryMode === 'QUANTITY' && line.quantity > (item.stockQuantity ?? 0)) {
++         if (item.inventoryMode === "" && line.quantity > (item.stockQuantity ?? 0)) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] EqualityOperator
+src/checkout.ts:101:11
+-         if (item.inventoryMode === 'QUANTITY' && line.quantity > (item.stockQuantity ?? 0)) {
++         if (item.inventoryMode !== 'QUANTITY' && line.quantity > (item.stockQuantity ?? 0)) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] MethodExpression
+src/checkout.ts:104:25
+-         const surcharge = item.optionGroups.flatMap(group => group.options)
+-           .filter(option => line.selectedOptionIds.includes(option.optionId)).reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0n);
++         const surcharge = item.optionGroups.flatMap(group => group.options).reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0n);
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:104:51
+-         const surcharge = item.optionGroups.flatMap(group => group.options)
++         const surcharge = item.optionGroups.flatMap(() => undefined)
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:105:17
+-           .filter(option => line.selectedOptionIds.includes(option.optionId)).reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0n);
++           .filter(() => undefined).reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0n);
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:105:92
+-           .filter(option => line.selectedOptionIds.includes(option.optionId)).reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0n);
++           .filter(option => line.selectedOptionIds.includes(option.optionId)).reduce<Amount>(() => undefined, 0n);
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:106:43
+-         let merchant = merchantAmounts.find(value => value.merchantId === item.merchantId);
++         let merchant = merchantAmounts.find(() => undefined);
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:107:11
+-         if (!merchant) {
++         if (true) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] MethodExpression
+src/checkout.ts:113:26
+-           selectedOptions: item.optionGroups.flatMap(group => group.options).filter(option => line.selectedOptionIds.includes(option.optionId))
++           selectedOptions: item.optionGroups.flatMap(group => group.options)
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:113:52
+-           selectedOptions: item.optionGroups.flatMap(group => group.options).filter(option => line.selectedOptionIds.includes(option.optionId))
++           selectedOptions: item.optionGroups.flatMap(() => undefined).filter(option => line.selectedOptionIds.includes(option.optionId))
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:113:83
+-           selectedOptions: item.optionGroups.flatMap(group => group.options).filter(option => line.selectedOptionIds.includes(option.optionId))
++           selectedOptions: item.optionGroups.flatMap(group => group.options).filter(() => undefined)
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:114:16
+-             .map(option => ({ optionId: option.optionId, surcharge: option.surcharge })),
++             .map(() => undefined),
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] BlockStatement
+src/checkout.ts:123:49
+-     private validateLine(line: CartLineSelection) {
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
+-         throw new BadRequestException('數量須為 1 至 99 的整數');
+-       }
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
+-         throw new BadRequestException('選項資料無效');
+-       }
+-       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {
+-         throw new BadRequestException('備註限 200 字純文字');
+-       }
+-     }
++     private validateLine(line: CartLineSelection) {}
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:124:9
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if (false) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:124:9
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if (false || line.quantity > 99) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:124:9
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if ((!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1) && line.quantity > 99) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:124:9
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if (false || line.quantity < 1 || line.quantity > 99) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:124:9
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if ((!line || typeof line !== 'object' || !Number.isInteger(line.quantity)) && line.quantity < 1 || line.quantity > 99) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:124:9
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if ((!line || typeof line !== 'object') && !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:124:9
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if (false || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:124:9
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if (!line && typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:124:18
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if (!line || false || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:124:82
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || false || line.quantity > 99) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:124:103
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || false) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] EqualityOperator
+src/checkout.ts:124:103
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity >= 99) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:127:9
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
++       if (false) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:127:9
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
++       if (!Array.isArray(line.selectedOptionIds) && line.selectedOptionIds.some(id => typeof id !== 'string')) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:127:79
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
++       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(() => undefined)) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:130:9
+-       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {
++       if (false) {
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] CallExpression
+src/checkout.ts:136:5
+-       this.validateLine(line);
++       ;
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:137:9
+-       if (typeof line.itemId !== 'string' || !line.itemId) throw new BadRequestException('品項識別碼無效');
++       if (false) throw new BadRequestException('品項識別碼無效');
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:137:9
+-       if (typeof line.itemId !== 'string' || !line.itemId) throw new BadRequestException('品項識別碼無效');
++       if (typeof line.itemId !== 'string' && !line.itemId) throw new BadRequestException('品項識別碼無效');
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:137:9
+-       if (typeof line.itemId !== 'string' || !line.itemId) throw new BadRequestException('品項識別碼無效');
++       if (false || !line.itemId) throw new BadRequestException('品項識別碼無效');
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:138:9
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (false) throw new BadRequestException('購物車資料無效');
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:140:32
+-       const lines = existing.map(value => ({ ...value }));
++       const lines = existing.map(() => undefined);
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:141:33
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
+-         && value.selectedOptionIds.length === line.selectedOptionIds.length
+-         && value.selectedOptionIds.every(id => line.selectedOptionIds.includes(id)));
++       const matching = lines.find(() => undefined);
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:144:9
+-       if (matching) matching.quantity += line.quantity;
++       if (false) matching.quantity += line.quantity;
+Tests ran:
+    FR-20｜AT-24 小計 60、折扣 10，總額 50
+    FR-20｜AT-24 小計 60、折扣 60，總額 0
+    FR-20｜AT-24 小計 60、折扣 61，總額 60
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:201:7
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (false) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:201:7
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:201:7
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (false || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\D{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3}))?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d)?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\D{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[^+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d:\d{2})?$/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d)?$/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\D{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\D{2})?$/.test(value)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:202:32
+-     const calendar = value.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?/)![0];
++     const calendar = value.match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?/)![0];
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:202:32
+-     const calendar = value.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?/)![0];
++     const calendar = value.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d)?/)![0];
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:202:32
+-     const calendar = value.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?/)![0];
++     const calendar = value.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\D{2})?/)![0];
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:203:36
+-     const calendarTime = new Date(`${calendar.length === 16 ? `${calendar}:00` : calendar}Z`);
++     const calendarTime = new Date(`${true ? `${calendar}:00` : calendar}Z`);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:203:36
+-     const calendarTime = new Date(`${calendar.length === 16 ? `${calendar}:00` : calendar}Z`);
++     const calendarTime = new Date(`${false ? `${calendar}:00` : calendar}Z`);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] EqualityOperator
+src/checkout.ts:203:36
+-     const calendarTime = new Date(`${calendar.length === 16 ? `${calendar}:00` : calendar}Z`);
++     const calendarTime = new Date(`${calendar.length !== 16 ? `${calendar}:00` : calendar}Z`);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:204:7
+-     if (!Number.isFinite(calendarTime.getTime()) || calendarTime.toISOString().slice(0, calendar.length) !== calendar) return null;
++     if (false) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:204:7
+-     if (!Number.isFinite(calendarTime.getTime()) || calendarTime.toISOString().slice(0, calendar.length) !== calendar) return null;
++     if (!Number.isFinite(calendarTime.getTime()) && calendarTime.toISOString().slice(0, calendar.length) !== calendar) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:204:51
+-     if (!Number.isFinite(calendarTime.getTime()) || calendarTime.toISOString().slice(0, calendar.length) !== calendar) return null;
++     if (!Number.isFinite(calendarTime.getTime()) || false) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[^Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[Zz]|[^+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[Zz]|[+-]\d:\d{2}$/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[Zz]|[+-]\D{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[Zz]|[+-]\d{2}:\d$/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[Zz]|[+-]\d{2}:\D{2}$/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArrowFunction
+src/checkout.ts:206:21
+-     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
++     const taipeiDay = () => undefined;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArithmeticOperator
+src/checkout.ts:206:63
+-     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
++     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 * 60 * 60 / 1000).toISOString().slice(0, 10);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArithmeticOperator
+src/checkout.ts:206:63
+-     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
++     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 * 60 / 60 * 1000).toISOString().slice(0, 10);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArithmeticOperator
+src/checkout.ts:206:63
+-     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
++     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 / 60 * 60 * 1000).toISOString().slice(0, 10);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:207:7
+-     if (!Number.isFinite(time.getTime()) || time <= now || taipeiDay(time) !== taipeiDay(now)) return null;
++     if (false) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:207:7
+-     if (!Number.isFinite(time.getTime()) || time <= now || taipeiDay(time) !== taipeiDay(now)) return null;
++     if ((!Number.isFinite(time.getTime()) || time <= now) && taipeiDay(time) !== taipeiDay(now)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:207:7
+-     if (!Number.isFinite(time.getTime()) || time <= now || taipeiDay(time) !== taipeiDay(now)) return null;
++     if (false || taipeiDay(time) !== taipeiDay(now)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:207:7
+-     if (!Number.isFinite(time.getTime()) || time <= now || taipeiDay(time) !== taipeiDay(now)) return null;
++     if (!Number.isFinite(time.getTime()) && time <= now || taipeiDay(time) !== taipeiDay(now)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:207:43
+-     if (!Number.isFinite(time.getTime()) || time <= now || taipeiDay(time) !== taipeiDay(now)) return null;
++     if (!Number.isFinite(time.getTime()) || false || taipeiDay(time) !== taipeiDay(now)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] EqualityOperator
+src/checkout.ts:207:43
+-     if (!Number.isFinite(time.getTime()) || time <= now || taipeiDay(time) !== taipeiDay(now)) return null;
++     if (!Number.isFinite(time.getTime()) || time < now || taipeiDay(time) !== taipeiDay(now)) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:207:58
+-     if (!Number.isFinite(time.getTime()) || time <= now || taipeiDay(time) !== taipeiDay(now)) return null;
++     if (!Number.isFinite(time.getTime()) || time <= now || false) return null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:216:9
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
+-         || confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
++       if (false) throw new BadRequestException('送單確認識別碼無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:216:9
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
+-         || confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
++       if ((!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()) && confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:216:9
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
++       if (false
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:216:9
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
++       if ((!confirmation || typeof confirmation.confirmationId !== 'string') && !confirmation.confirmationId.trim()
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:216:9
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
++       if (false || !confirmation.confirmationId.trim()
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:216:26
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
++       if (!confirmation || false || !confirmation.confirmationId.trim()
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:216:9
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
++       if (!confirmation && typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] MethodExpression
+src/checkout.ts:216:78
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
++       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:217:10
+-         || confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
++         || false) throw new BadRequestException('送單確認識別碼無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+src/checkout.ts:217:10
+-         || confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
++         || confirmation.confirmationId.length >= 200) throw new BadRequestException('送單確認識別碼無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:218:68
+-       const requestHash = createHash('sha256').update(JSON.stringify({
+-         lines: confirmation.lines, pickupTimes: confirmation.pickupTimes, confirmedAmounts: confirmation.confirmedAmounts,
+-       }, amountJson)).digest('hex');
++       const requestHash = createHash('sha256').update(JSON.stringify({}, amountJson)).digest('hex');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:223:9
+-       if (previous) return previous.requestHash === requestHash
++       if (false) return previous.requestHash === requestHash
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:223:26
+-       if (previous) return previous.requestHash === requestHash
++       if (previous) return true
+Tests ran:
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] StringLiteral
+src/checkout.ts:229:95
+-             studentAccountId, confirmationId: confirmation.confirmationId, requestHash, result: '',
++             studentAccountId, confirmationId: confirmation.confirmationId, requestHash, result: "Stryker was here!",
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:234:10
+-         }, { maxWait: 10000, timeout: 10000 });
++         }, {});
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:248:9
+-       if (!Array.isArray(confirmation.lines) || confirmation.lines.length === 0) return fail('購物車沒有明細');
++       if (!Array.isArray(confirmation.lines) && confirmation.lines.length === 0) return fail('購物車沒有明細');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:248:9
+-       if (!Array.isArray(confirmation.lines) || confirmation.lines.length === 0) return fail('購物車沒有明細');
++       if (false) return fail('購物車沒有明細');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:248:47
+-       if (!Array.isArray(confirmation.lines) || confirmation.lines.length === 0) return fail('購物車沒有明細');
++       if (!Array.isArray(confirmation.lines) || false) return fail('購物車沒有明細');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:249:9
+-       if (!Array.isArray(confirmation.pickupTimes)) return fail('請為每家商家填寫取餐時間');
++       if (false) return fail('請為每家商家填寫取餐時間');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:251:9
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (false) return fail('取餐時間資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] MethodExpression
+src/checkout.ts:251:9
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.every(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:251:39
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(() => undefined)) return fail('取餐時間資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:251:48
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => false)) return fail('取餐時間資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:251:48
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => (!value || typeof value.merchantId !== 'string') && typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:251:48
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => false || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:251:48
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => !value && typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:251:58
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => !value || false || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:251:98
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || false)) return fail('取餐時間資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:253:9
+-       if (confirmedInput !== undefined) {
++       if (true) {
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:253:9
+-       if (confirmedInput !== undefined) {
++       if (false) {
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+src/checkout.ts:253:9
+-       if (confirmedInput !== undefined) {
++       if (confirmedInput === undefined) {
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] BlockStatement
+src/checkout.ts:253:39
+-       if (confirmedInput !== undefined) {
+-         if (!confirmedInput || !Array.isArray(confirmedInput.merchantAmounts)) return fail('確認金額資料無效');
+-         for (const merchant of confirmedInput.merchantAmounts) {
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
+-           for (const line of merchant.lines) {
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+-             for (const option of line.selectedOptions) {
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
+-             }
+-           }
+-         }
+-       }
++       if (confirmedInput !== undefined) {}
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:254:11
+-         if (!confirmedInput || !Array.isArray(confirmedInput.merchantAmounts)) return fail('確認金額資料無效');
++         if (false) return fail('確認金額資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:254:11
+-         if (!confirmedInput || !Array.isArray(confirmedInput.merchantAmounts)) return fail('確認金額資料無效');
++         if (!confirmedInput && !Array.isArray(confirmedInput.merchantAmounts)) return fail('確認金額資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] BlockStatement
+src/checkout.ts:255:62
+-         for (const merchant of confirmedInput.merchantAmounts) {
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
+-           for (const line of merchant.lines) {
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+-             for (const option of line.selectedOptions) {
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
+-             }
+-           }
+-         }
++         for (const merchant of confirmedInput.merchantAmounts) {}
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:256:13
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
++           if ((!merchant || typeof merchant.merchantId !== 'string') && !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:256:13
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
++           if (false) return fail('確認金額資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:256:13
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
++           if (false || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:256:13
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
++           if (!merchant && typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:256:26
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
++           if (!merchant || false || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] BlockStatement
+src/checkout.ts:257:44
+-           for (const line of merchant.lines) {
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+-             for (const option of line.selectedOptions) {
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
+-             }
+-           }
++           for (const line of merchant.lines) {}
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:258:15
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
++             if ((!line || typeof line.cartLineId !== 'string') && !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:258:15
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
++             if (false || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:258:15
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
++             if (false) return fail('確認明細金額資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:258:15
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
++             if (!line && typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:258:24
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
++             if (!line || false || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] BlockStatement
+src/checkout.ts:267:31
+-       for (const line of lines) {
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
+-           || !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
+-         ids.add(line.cartLineId);
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
+-         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
+-       }
++       for (const line of lines) {}
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
+-           || !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
++         if (false) return fail('購物車明細識別碼無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
+-           || !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
++         if ((!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) && ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
+-           || !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
++         if (false || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
+-           || !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
++         if ((!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string') && !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if (false
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if ((!line || typeof line.itemId !== 'string' || !line.itemId) && typeof line.cartLineId !== 'string'
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if (false || typeof line.cartLineId !== 'string'
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if ((!line || typeof line.itemId !== 'string') && !line.itemId || typeof line.cartLineId !== 'string'
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if (!line && typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if (false || !line.itemId || typeof line.cartLineId !== 'string'
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:20
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if (!line || false || !line.itemId || typeof line.cartLineId !== 'string'
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:71
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if (!line || typeof line.itemId !== 'string' || !line.itemId || false
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] CallExpression
+src/checkout.ts:270:7
+-         ids.add(line.cartLineId);
++         ;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:271:11
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (false) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:271:11
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if ((!Number.isInteger(line.quantity) || line.quantity < 1) && line.quantity > 99) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:271:11
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (!Number.isInteger(line.quantity) && line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:271:11
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (false || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:271:47
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (!Number.isInteger(line.quantity) || false || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+src/checkout.ts:271:47
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (!Number.isInteger(line.quantity) || line.quantity <= 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:271:68
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (!Number.isInteger(line.quantity) || line.quantity < 1 || false) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+src/checkout.ts:271:68
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity >= 99) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:272:11
+-         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
++         if (false) return fail('備註限 200 字純文字');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:274:66
+-       const items = await transaction.item.findMany({ where: { id: { in: lines.map(line => line.itemId) } },
++       const items = await transaction.item.findMany({ where: { id: {} },
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:274:60
+-       const items = await transaction.item.findMany({ where: { id: { in: lines.map(line => line.itemId) } },
++       const items = await transaction.item.findMany({ where: {},
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:275:59
+-         include: { merchant: true, optionGroups: { include: { options: true } } } });
++         include: { merchant: true, optionGroups: { include: {} } } });
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:275:48
+-         include: { merchant: true, optionGroups: { include: { options: true } } } });
++         include: { merchant: true, optionGroups: {} } });
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] BooleanLiteral
+src/checkout.ts:275:70
+-         include: { merchant: true, optionGroups: { include: { options: true } } } });
++         include: { merchant: true, optionGroups: { include: { options: false } } } });
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:281:11
+-         if (!item) return fail('品項已永久刪除');
++         if (false) return fail('品項已永久刪除');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:282:11
+-         if (!item.merchant.active) return fail('商家已停用');
++         if (false) return fail('商家已停用');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:283:11
+-         if (!item.listed) return fail('品項已下架');
++         if (false) return fail('品項已下架');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+    FR-22、FR-24｜AT-26 品項下架後兩人送單都失敗
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:284:11
+-         if (item.inventoryMode === 'MANUAL_SOLD_OUT' && item.manuallySoldOut !== false) return fail('品項已售完');
++         if (false) return fail('品項已售完');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] StringLiteral
+src/checkout.ts:284:34
+-         if (item.inventoryMode === 'MANUAL_SOLD_OUT' && item.manuallySoldOut !== false) return fail('品項已售完');
++         if (item.inventoryMode === "" && item.manuallySoldOut !== false) return fail('品項已售完');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] BlockStatement
+src/checkout.ts:285:11
+-         try { validateItemOptions(item, line.selectedOptionIds); }
++         try {}
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] CallExpression
+src/checkout.ts:285:13
+-         try { validateItemOptions(item, line.selectedOptionIds); }
++         try { ; }
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:287:11
+-         if (item.inventoryMode === 'QUANTITY') stock.set(item.id, (stock.get(item.id) ?? 0) + line.quantity);
++         if (true) stock.set(item.id, (stock.get(item.id) ?? 0) + line.quantity);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] MethodExpression
+src/checkout.ts:288:31
+-         const selectedOptions = item.optionGroups.flatMap(group => group.options)
+-           .filter(option => line.selectedOptionIds.includes(option.id))
+-           .map(option => ({ optionId: option.id, surcharge: option.surcharge })).sort((a, b) => a.optionId.localeCompare(b.optionId));
++         const selectedOptions = item.optionGroups.flatMap(group => group.options).filter(option => line.selectedOptionIds.includes(option.id)).map(option => ({
++     optionId: option.id,
++     surcharge: option.surcharge
++   }));
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArrowFunction
+src/checkout.ts:288:57
+-         const selectedOptions = item.optionGroups.flatMap(group => group.options)
++         const selectedOptions = item.optionGroups.flatMap(() => undefined)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] MethodExpression
+src/checkout.ts:288:31
+-         const selectedOptions = item.optionGroups.flatMap(group => group.options)
+-           .filter(option => line.selectedOptionIds.includes(option.id))
++         const selectedOptions = item.optionGroups.flatMap(group => group.options)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArrowFunction
+src/checkout.ts:289:17
+-           .filter(option => line.selectedOptionIds.includes(option.id))
++           .filter(() => undefined)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArrowFunction
+src/checkout.ts:290:14
+-           .map(option => ({ optionId: option.id, surcharge: option.surcharge })).sort((a, b) => a.optionId.localeCompare(b.optionId));
++           .map(() => undefined).sort((a, b) => a.optionId.localeCompare(b.optionId));
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArrowFunction
+src/checkout.ts:290:85
+-           .map(option => ({ optionId: option.id, surcharge: option.surcharge })).sort((a, b) => a.optionId.localeCompare(b.optionId));
++           .map(option => ({ optionId: option.id, surcharge: option.surcharge })).sort(() => undefined);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArrowFunction
+src/checkout.ts:291:56
+-         const surcharge = selectedOptions.reduce<Amount>((sum, option) => addAmounts(sum, option.surcharge), 0n);
++         const surcharge = selectedOptions.reduce<Amount>(() => undefined, 0n);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArrowFunction
+src/checkout.ts:292:51
+-         let merchant = amounts.merchantAmounts.find(value => value.merchantId === item.merchantId);
++         let merchant = amounts.merchantAmounts.find(() => undefined);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:293:11
+-         if (!merchant) {
++         if (true) {
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] BlockStatement
+src/checkout.ts:304:45
+-       for (const [itemId, quantity] of stock) {
+-         if (quantity > (itemById.get(itemId)!.stockQuantity ?? 0)) return fail('同品項合計數量超過可用庫存，庫存不足');
+-       }
++       for (const [itemId, quantity] of stock) {}
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:305:11
+-         if (quantity > (itemById.get(itemId)!.stockQuantity ?? 0)) return fail('同品項合計數量超過可用庫存，庫存不足');
++         if (false) return fail('同品項合計數量超過可用庫存，庫存不足');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] EqualityOperator
+src/checkout.ts:305:11
+-         if (quantity > (itemById.get(itemId)!.stockQuantity ?? 0)) return fail('同品項合計數量超過可用庫存，庫存不足');
++         if (quantity >= (itemById.get(itemId)!.stockQuantity ?? 0)) return fail('同品項合計數量超過可用庫存，庫存不足');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] MethodExpression
+src/checkout.ts:310:26
+-         const selections = confirmation.pickupTimes.filter(value => value?.merchantId === merchant.merchantId);
++         const selections = confirmation.pickupTimes;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:310:67
+-         const selections = confirmation.pickupTimes.filter(value => value?.merchantId === merchant.merchantId);
++         const selections = confirmation.pickupTimes.filter(value => true);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] OptionalChaining
+src/checkout.ts:310:67
+-         const selections = confirmation.pickupTimes.filter(value => value?.merchantId === merchant.merchantId);
++         const selections = confirmation.pickupTimes.filter(value => value.merchantId === merchant.merchantId);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:311:22
+-         const pickup = selections.length === 1 ? pickupInstant(selections[0].pickupTime, now) : null;
++         const pickup = true ? pickupInstant(selections[0].pickupTime, now) : null;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:312:11
+-         if (!pickup) return fail('每家商家的取餐時間須為台北時區當日且仍在未來');
++         if (false) return fail('每家商家的取餐時間須為台北時區當日且仍在未來');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:315:36
+-         merchant.effectiveDiscount = discount !== null && discount !== undefined && compareAmounts(discount, merchant.subtotal) <= 0 ? discount : 0n;
++         merchant.effectiveDiscount = false ? discount : 0n;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
+-         && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
+-         && amounts.merchantAmounts.every(merchant => {
+-           const old = confirmed.merchantAmounts.find(value => value.merchantId === merchant.merchantId);
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
+-             && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
+-             && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
+-             && merchant.lines.every(line => {
+-               const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
+-             });
+-         });
++       const unchanged = true;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
+-         && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
+-         && amounts.merchantAmounts.every(merchant => {
+-           const old = confirmed.merchantAmounts.find(value => value.merchantId === merchant.merchantId);
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
+-             && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
+-             && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
+-             && merchant.lines.every(line => {
+-               const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
+-             });
+-         });
++       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal) && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length || amounts.merchantAmounts.every(merchant => {
++     const old = confirmed.merchantAmounts.find(value => value.merchantId === merchant.merchantId);
++     return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!)) && sameAmount(old.subtotal, merchant.subtotal) && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total) && Array.isArray(old.lines) && old.lines.length === merchant.lines.length && merchant.lines.every(line => {
++       const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
++       return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount) && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions) && oldLine.selectedOptions.length === line.selectedOptions!.length && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++     });
++   });
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
+-         && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
++       const unchanged = true
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
+-         && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
++       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal) && Array.isArray(confirmed.merchantAmounts) || confirmed.merchantAmounts.length === amounts.merchantAmounts.length
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
+-         && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
++       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal) || Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
+-         && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
++       const unchanged = true && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
++       const unchanged = true
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
++       const unchanged = confirmed || sameAmount(confirmed.orderTotal, amounts.orderTotal)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:322:54
+-         && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
++         && Array.isArray(confirmed.merchantAmounts) && true
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] MethodExpression
+src/checkout.ts:323:10
+-         && amounts.merchantAmounts.every(merchant => {
+-           const old = confirmed.merchantAmounts.find(value => value.merchantId === merchant.merchantId);
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
+-             && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
+-             && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
+-             && merchant.lines.every(line => {
+-               const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
+-             });
+-         });
++         && amounts.merchantAmounts.some(merchant => {
++     const old = confirmed.merchantAmounts.find(value => value.merchantId === merchant.merchantId);
++     return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!)) && sameAmount(old.subtotal, merchant.subtotal) && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total) && Array.isArray(old.lines) && old.lines.length === merchant.lines.length && merchant.lines.every(line => {
++       const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
++       return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount) && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions) && oldLine.selectedOptions.length === line.selectedOptions!.length && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++     });
++   });
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:324:61
+-           const old = confirmed.merchantAmounts.find(value => value.merchantId === merchant.merchantId);
++           const old = confirmed.merchantAmounts.find(value => true);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
+-             && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
+-             && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
+-             && merchant.lines.every(line => {
+-               const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
+-             });
++           return true;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
+-             && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
+-             && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
+-             && merchant.lines.every(line => {
+-               const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
+-             });
++           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!)) && sameAmount(old.subtotal, merchant.subtotal) && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total) && Array.isArray(old.lines) && old.lines.length === merchant.lines.length || merchant.lines.every(line => {
++     const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
++     return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount) && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions) && oldLine.selectedOptions.length === line.selectedOptions!.length && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++   });
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
+-             && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
+-             && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
++           return true && old.lines.length === merchant.lines.length
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
+-             && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
+-             && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
++           return true
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
+-             && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
+-             && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
++           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!)) && sameAmount(old.subtotal, merchant.subtotal) && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total) && Array.isArray(old.lines) || old.lines.length === merchant.lines.length
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
+-             && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
+-             && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
++           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!)) && sameAmount(old.subtotal, merchant.subtotal) && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total) || Array.isArray(old.lines) && old.lines.length === merchant.lines.length
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
+-             && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
++           return true
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
+-             && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
++           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!)) && sameAmount(old.subtotal, merchant.subtotal) && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) || sameAmount(old.total, merchant.total)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
+-             && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
++           return true && sameAmount(old.total, merchant.total)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
+-             && sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
++           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!)) && sameAmount(old.subtotal, merchant.subtotal) || sameAmount(old.effectiveDiscount, merchant.effectiveDiscount) && sameAmount(old.total, merchant.total)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
++           return true
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+-             && sameAmount(old.subtotal, merchant.subtotal)
++           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!)) || sameAmount(old.subtotal, merchant.subtotal)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
++           return true
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:325:16
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
++           return old || (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:325:24
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
++           return old && (true ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:325:58
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
++           return old && (merchant.fixedDiscount === null ? true : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:328:42
+-             && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
++             && Array.isArray(old.lines) && true
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] MethodExpression
+src/checkout.ts:329:14
+-             && merchant.lines.every(line => {
+-               const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
+-             });
++             && merchant.lines.some(line => {
++     const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
++     return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount) && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions) && oldLine.selectedOptions.length === line.selectedOptions!.length && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++   });
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:330:53
+-               const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
++               const oldLine = old.lines.find(value => true);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++               return true;
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount) && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions) && oldLine.selectedOptions.length === line.selectedOptions!.length || line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
++               return true
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
++               return true
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
++               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount) && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions) || oldLine.selectedOptions.length === line.selectedOptions!.length
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
++               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount) && sameAmount(oldLine.subtotal, line.subtotal) || Array.isArray(oldLine.selectedOptions)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
++               return true && Array.isArray(oldLine.selectedOptions)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
++               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount) || sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
++               return true
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
++               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) || sameAmount(oldLine.addOnAmount, line.addOnAmount)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
++               return true && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
++               return oldLine || sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:333:18
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
++                 && true
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArrowFunction
+src/checkout.ts:334:46
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++                 && line.selectedOptions!.every(() => undefined);
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:337:9
+-       if (!unchanged) {
++       if (false) {
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:342:67
+-         const deducted = await transaction.item.updateMany({ where: {
+-           id: itemId, inventoryMode: 'QUANTITY', listed: true, merchant: { active: true }, stockQuantity: { gte: quantity },
+-         }, data: { stockQuantity: { decrement: quantity } } });
++         const deducted = await transaction.item.updateMany({ where: {}, data: { stockQuantity: { decrement: quantity } } });
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:343:72
+-           id: itemId, inventoryMode: 'QUANTITY', listed: true, merchant: { active: true }, stockQuantity: { gte: quantity },
++           id: itemId, inventoryMode: 'QUANTITY', listed: true, merchant: {}, stockQuantity: { gte: quantity },
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:343:105
+-           id: itemId, inventoryMode: 'QUANTITY', listed: true, merchant: { active: true }, stockQuantity: { gte: quantity },
++           id: itemId, inventoryMode: 'QUANTITY', listed: true, merchant: { active: true }, stockQuantity: {},
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:345:11
+-         if (deducted.count !== 1) throw new BadRequestException('庫存不足，請調整購物車後重新確認');
++         if (false) throw new BadRequestException('庫存不足，請調整購物車後重新確認');
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:349:18
+-         suborders: { create: amounts.merchantAmounts.map(merchant => {
+-           return {
+-             merchantId: merchant.merchantId, pickupTime: pickupTimes.get(merchant.merchantId)!,
+-             discount: merchant.effectiveDiscount, total: merchant.total,
+-             lines: { create: lines.filter(line => itemById.get(line.itemId)!.merchantId === merchant.merchantId).map(line => {
+-               const item = itemById.get(line.itemId)!;
+-               return { itemId: item.id, itemNameSnapshot: item.name,
+-                 basePriceSnapshot: item.basePrice,
+-                 quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: item.inventoryMode === 'QUANTITY' ? line.quantity : 0,
+-                 selectedOptions: { create: item.optionGroups.flatMap(group => group.options)
+-                   .filter(option => line.selectedOptionIds.includes(option.id))
+-                   .map(option => {
+-                     return { optionNameSnapshot: option.name, surchargeSnapshot: option.surcharge };
+-                   }) },
+-               };
+-             }) },
+-           };
+-         }) },
++         suborders: {},
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:353:18
+-             lines: { create: lines.filter(line => itemById.get(line.itemId)!.merchantId === merchant.merchantId).map(line => {
+-               const item = itemById.get(line.itemId)!;
+-               return { itemId: item.id, itemNameSnapshot: item.name,
+-                 basePriceSnapshot: item.basePrice,
+-                 quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: item.inventoryMode === 'QUANTITY' ? line.quantity : 0,
+-                 selectedOptions: { create: item.optionGroups.flatMap(group => group.options)
+-                   .filter(option => line.selectedOptionIds.includes(option.id))
+-                   .map(option => {
+-                     return { optionNameSnapshot: option.name, surchargeSnapshot: option.surcharge };
+-                   }) },
+-               };
+-             }) },
++             lines: {},
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] MethodExpression
+src/checkout.ts:353:28
+-             lines: { create: lines.filter(line => itemById.get(line.itemId)!.merchantId === merchant.merchantId).map(line => {
++             lines: { create: lines.map(line => {
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArrowFunction
+src/checkout.ts:353:41
+-             lines: { create: lines.filter(line => itemById.get(line.itemId)!.merchantId === merchant.merchantId).map(line => {
++             lines: { create: lines.filter(() => undefined).map(line => {
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:353:49
+-             lines: { create: lines.filter(line => itemById.get(line.itemId)!.merchantId === merchant.merchantId).map(line => {
++             lines: { create: lines.filter(line => true).map(line => {
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:353:49
+-             lines: { create: lines.filter(line => itemById.get(line.itemId)!.merchantId === merchant.merchantId).map(line => {
++             lines: { create: lines.filter(line => false).map(line => {
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] EqualityOperator
+src/checkout.ts:353:49
+-             lines: { create: lines.filter(line => itemById.get(line.itemId)!.merchantId === merchant.merchantId).map(line => {
++             lines: { create: lines.filter(line => itemById.get(line.itemId)!.merchantId !== merchant.merchantId).map(line => {
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] LogicalOperator
+src/checkout.ts:357:46
+-                 quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: item.inventoryMode === 'QUANTITY' ? line.quantity : 0,
++                 quantity: line.quantity, note: line.note && null, deductedStockQuantity: item.inventoryMode === 'QUANTITY' ? line.quantity : 0,
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:357:88
+-                 quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: item.inventoryMode === 'QUANTITY' ? line.quantity : 0,
++                 quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: false ? line.quantity : 0,
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:357:88
+-                 quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: item.inventoryMode === 'QUANTITY' ? line.quantity : 0,
++                 quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: true ? line.quantity : 0,
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] EqualityOperator
+src/checkout.ts:357:88
+-                 quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: item.inventoryMode === 'QUANTITY' ? line.quantity : 0,
++                 quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: item.inventoryMode !== 'QUANTITY' ? line.quantity : 0,
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] StringLiteral
+src/checkout.ts:357:111
+-                 quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: item.inventoryMode === 'QUANTITY' ? line.quantity : 0,
++                 quantity: line.quantity, note: line.note ?? null, deductedStockQuantity: item.inventoryMode === "" ? line.quantity : 0,
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:358:32
+-                 selectedOptions: { create: item.optionGroups.flatMap(group => group.options)
+-                   .filter(option => line.selectedOptionIds.includes(option.id))
+-                   .map(option => {
+-                     return { optionNameSnapshot: option.name, surchargeSnapshot: option.surcharge };
+-                   }) },
++                 selectedOptions: {},
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] MethodExpression
+src/checkout.ts:358:42
+-                 selectedOptions: { create: item.optionGroups.flatMap(group => group.options)
+-                   .filter(option => line.selectedOptionIds.includes(option.id))
++                 selectedOptions: { create: item.optionGroups.flatMap(group => group.options)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArrowFunction
+src/checkout.ts:358:68
+-                 selectedOptions: { create: item.optionGroups.flatMap(group => group.options)
++                 selectedOptions: { create: item.optionGroups.flatMap(() => undefined)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+[Survived] ArrowFunction
+src/checkout.ts:359:25
+-                   .filter(option => line.selectedOptionIds.includes(option.id))
++                   .filter(() => undefined)
+Tests ran:
+    FR-24｜AT-44 送單成功後建立一張訂單並扣庫存
+    FR-25｜AT-45 重複送出同一次確認只建立一張訂單
+
+
+Ran 2.71 tests per mutant on average.
+-------------|------------------|----------|-----------|------------|----------|----------|
+             | % Mutation score |          |           |            |          |          |
+File         |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-------------|--------|---------|----------|-----------|------------|----------|----------|
+All files    |  37.30 |   50.39 |      260 |         0 |        256 |      181 |        0 |
+ checkout.ts |  37.30 |   50.39 |      260 |         0 |        256 |      181 |        0 |
+-------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m13:38:51 (1915113) INFO JsonReporter[39m Your report can be found at: file://REPO_ROOT/backend/test/quality-results/human/mutation.json
+[32m13:38:51 (1915113) INFO HtmlReporter[39m Your report can be found at: file://REPO_ROOT/backend/test/quality-results/human/mutation.html
+[32m13:38:51 (1915113) INFO MutationTestExecutor[39m Done in 4 minutes and 45 seconds.

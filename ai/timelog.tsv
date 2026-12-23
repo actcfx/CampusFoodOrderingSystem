@@ -58,3 +58,15 @@
 2026-12-18	02	S10-FIX	AI	actcfx	15:33	15:34	2	Codex implementer 修正 UAT-D02
 2026-12-18	02	S10	審查	actcfx	16:03	16:23	19	審查 Codex 截圖、操作故事 1、重測 AT-34（actcfx）
 2026-12-18	02	S10	審查	actcfx	20:53	21:01	8	審查 Codex 截圖、操作故事 1、重測 AT-34（actcfx）
+2026-12-20	02	S10	審查	BSugarSweet			23	審核 PR #23 與 UAT 簽核（2026-12-19）；依 usage-log 工時表補登
+2026-12-20	02	G8	AI	actcfx	15:55	15:57	2	Codex Orchestrator S6 結案摘要
+2026-12-22	02	S11	AI	actcfx	06:18	06:44	26	Codex tester 補核心模組 Jest 測試與 Stryker 設定
+2026-12-23	02	S11	撰寫	actcfx	12:37	13:32	56	人類測試 checkout-human.spec.ts（actcfx）
+2026-12-23	02	S12	AI	actcfx			5	Codex critic 列出 code smell（actcfx 補登）
+2026-12-23	02	S12	撰寫	actcfx			15	人工重構：Extract Method 拆開 unchanged 條件（actcfx 補登）
+2026-12-23	02	S12	AI	actcfx	17:37	17:39	2	Codex 在錯誤的專案副本啟動，找不到 1baaee8，未開始重構
+2026-12-23	02	S12	AI	actcfx			5	Codex implementer 重構 createOrder，含重構前後測試（actcfx 確認）
+2026-12-23	02	S12	重做	actcfx			1	Codex implementer 依審查把縮排改回 2 格（AI 時間；actcfx 確認）
+2026-12-23	02	G8	AI	actcfx	18:08	18:12	4	Codex Orchestrator 更新 Bolt 02 結案摘要（含 S11、S12）與追溯表
+2026-12-23	02	G8	重做	actcfx			3	Codex tracer 依審查補上追溯表漏標的案例（AI 時間；依 transcript 時間戳）
+2026-12-23	02	G8	審查	actcfx	19:01	19:04	3	actcfx 審查 G8 紀錄

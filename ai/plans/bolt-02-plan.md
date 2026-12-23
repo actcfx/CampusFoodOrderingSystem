@@ -19,7 +19,7 @@
 
 ## 範圍
 
-實作已核准的 FR-01 至 FR-33 與 NFR-01，建立驗收案例與自動化測試，並在 G7 核准後進行人工驗收。SC-01 至 SC-08 各有一個自動化測試。需求來源見上表版本的 `spec.md`。
+實作已核准的 FR-01 至 FR-33 與 NFR-01，建立驗收案例與自動化測試，並在 G7 核准後進行人工驗收。SC-01 至 SC-08 各有一個自動化測試。需求來源見上表版本的 `spec.md`。依 [CR-006](../../changes/CR-006.md)，S10 後量測核心模組 [checkout.ts](../../backend/src/checkout.ts) 的測試品質（S11），再執行兩個具名重構（S12）。結案依據為 `b7a6874`。
 
 Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 管理者登入表單納入第 1 輪（FR-32）。G5-06 `npm audit` 依賴套件問題已於 G1 解決，`prisma` 和 `@prisma/client` 均固定為 6.12.0（commit `70786d6`）。[Bolt 01 G5 審查](../../reviews/bolt-01-g5.md) · [CR-003](../../changes/CR-003.md)
 
@@ -52,12 +52,62 @@ Bolt 01 的兩項延後事項須在本 Bolt 解決或記錄延後理由。G5-03 
 | G7 程式補正 | implementer | 上表 G6 版本；程式@`c97bfcc9f8755e3c8e014d3dc73dabdf4087b2a5` | `frontend/src/`、`backend/src/`、`backend/prisma/` 的指定補正 | T10、人工指定處置 | F-03、F-04、F-05、F-06 | done | G7 |
 | G7 測試補正 | tester (TESTS) | 上表 G6 版本；測試@`c97bfcc9f8755e3c8e014d3dc73dabdf4087b2a5` | `e2e/tests/cart.spec.ts`、`backend/test/` 的測試設定 | T10、人工指定處置 | F-01、G7-09 | done | G7 |
 | G7 F-06 修訂 | implementer、Orchestrator | 上表 G6 版本；程式與測試@`4c1d8cd617afe8506bbb1980a2edc656f2b5d978` | 金額欄位與金額處理；既有測試執行結果 | PO 指定單一 `BigInt` 欄位 | 同一 API 型別、建置與測試結果已記錄 | done | G7 |
-| T12 | tester、兩位人類 | 程式@063e9dcd、`acceptance.md`@e9391946 | `e2e/uat-evidence/`、`reviews/bolt-02-uat.md` | G7 已核准 | 每個 AT 都有結果；缺陷已修正並重測，或已延後 | doing | — |
-| T13 | Orchestrator、Reviewer | 本 Bolt 所有紀錄 | 審查紀錄、usage log、transcript、指標 | T12 | 所有紀錄完成 | todo | G8 |
+| T12 | tester、兩位人類 | 程式@063e9dcd、`acceptance.md`@e9391946 | `e2e/uat-evidence/`、`reviews/bolt-02-uat.md` | G7 已核准 | 每個 AT 都有結果；缺陷已修正並重測，或已延後 | done | — |
+| T14（S11） | 人類、tester (TESTS) | CR-006、核心模組與測試@ `cb48fc5`；量測紀錄@ `b7a6874` | Jest 與 Stryker 設定、agent 45 項與人類 7 項測試、兩組量測報告 | T12 | 分別記錄敘述與分支覆蓋率及 mutation score | done | — |
+| T15（S12） | critic (CODE)、PO | CR-006、`checkout.ts`@ `f620a5e`（與 `98fbdba` 的檔案相同） | 3 項 code smell；PO 選定人工與 agent 各一項 | T14 | 記錄問題與 PO 決定 | done | — |
+| T16（S12） | 人類 | T15 的 Complicated Conditional；`checkout.ts`@ `cb48fc5` | 以 IDE 執行 Decompose Conditional（`1baaee8`） | T15 | 行為及測試檔維持原樣，記錄重構前後測試結果 | done | — |
+| T17（S12） | implementer、人類 | T15 的 Long Method；`checkout.ts`@ `1baaee8` | 對 `createOrder` 執行 Extract Method（`9833ab3`）及重構後量測 | T16 | 行為及測試檔維持原樣，全部測試通過，記錄兩組 mutation score | done | — |
+| T18（G8 前追溯） | tracer (TEST) | S11 兩個測試檔、既有追溯表及 CR-006 @ `b7a6874`；`acceptance.md` @ `e9391946` | `traceability.md` 的測試案例欄 | T14、T17 | 兩個新增測試檔皆可從對應案例追溯 | done | — |
+| T13（S6） | Orchestrator、Reviewer | 已簽核的 S10 紀錄、S11 與 S12 結果、usage log @ `b7a6874` | 本計畫的結案摘要與指標 | T12、T14 至 T18 | 摘要與指標備妥供 Reviewer 簽核 | done | G8 |
 
 狀態值：todo / doing / blocked / done / rejected
 
-T12 依 PO 決議調整 METHOD.md §5.3，以減少人工測試時間。tester 用 Playwright 執行 AT-01 至 AT-50 並截圖，再以電腦操作重跑四個故事。actcfx 檢視全部截圖並手動執行故事 1，BSugarSweet 複核結果並簽核。後端 3100、前端 5174 已確認可用，Playwright 已完成 50 案，40 案通過、0 案失敗、10 案無法完整透過 UI 執行。已用電腦操作重跑四個故事的主要流程，待人工複核、手動操作故事 1 及簽核。
+T12 已完成。依 PO 決議，為縮短人工操作時間，tester 以 Playwright 截圖，再以 computer use 重跑四個故事的主要流程。此做法偏離 METHOD.md 第 5.3 節的人工操作流程。人工審查全部 182 張截圖，手動執行故事 1 通過，另一位審查者於 2026-12-19 簽核。[S10 人工驗收紀錄](../../reviews/bolt-02-uat.md)
+
+## T13 結案摘要（停在 G8，待人工簽核）
+
+T13 與 T18 已完成。摘要使用 `b7a6874` 的驗收及量測結果。tracer（TEST）已在[測試案例追溯](../../specs/001-campus-ordering/traceability.md#測試案例追溯)補上 S11 兩組測試對應。G8 待 Reviewer 審查摘要、追溯表、工時、usage log、去敏 transcript 與重構紀錄，並完成簽核。
+
+### 測試與審查指標
+
+- [驗收案例](../../specs/001-campus-ordering/acceptance.md)共 50 案（AT-01 至 AT-50）。[S10](../../reviews/bolt-02-uat.md) 畫面操作通過 40 案、失敗 0 案，另 10 案無法從畫面完整執行，由自動化測試涵蓋。
+- UAT-D02 修正後，T9 自動化測試通過 125/125（100%）。S11 新增 52 項後端 Jest 測試。S12 兩次重構後各通過 177/177（100%），後端 111/111、前端 10/10、端對端 56/56。總數按不同測試項目計算。結果見 [AI Usage Log](../usage-log.md)。
+- [critic（CODE）](../../reviews/bolt-02-g7.md) 共 6 項，CONFLICT 5、MISSING 1、AMBIGUOUS 0、INVENTED 0。F-01 至 F-05 已解決。F-06 部分解決，PO 接受總額超過 SQLite 有號 64 位元上限時回傳 HTTP 500 並回復交易的限制。S12 另列 3 項 code smell，完成 2 項重構。
+- 人工驗收發現 2 項缺陷。UAT-D01 重新執行 seed 無法重設既有管理者密碼，因只影響開發工具且不屬於需求而延後。UAT-D02 由 AI 輔助驗收發現，開啟他人訂單時誤顯示「送單成功」，已於 `758b0a7` 修正，AT-34 人工重測通過。
+
+### S11 測試品質與 S12 重構結果
+
+S11 前，既有後端 Jest 測試通過 59/59。核心模組敘述覆蓋率為 27.16%，分支覆蓋率為 17.74%。[CR-006 量測基準](../../changes/CR-006.md#理由)
+
+| 測試組別 | 新增測試 | S11 敘述覆蓋率 | S11 分支覆蓋率 | 重構前 mutation score | 人類重構後 | Agent 重構後 |
+|---|---:|---:|---:|---:|---:|---:|
+| [Agent 測試](../../backend/test/checkout-quality.spec.ts) | 45 | 83.46% | 80.51% | 65.27% | 65.42% | 66.39% |
+| [人類測試](../../backend/test/human/checkout-human.spec.ts) | 7 | 64.96% | 59.74% | 37.30% | 37.43% | 37.22% |
+
+- S11 的 Jest 與 Stryker 原始量測見 [agent 報告](../../backend/test/quality-results/agent/)與[人類報告](../../backend/test/quality-results/human/)。人類撰寫 7 項測試程式。兩組分類沿用使用紀錄。Claude 提供 6 行準備程式、取餐時間函式與部分案例設計建議。
+- S12 列出 Long Method、Duplicate Code、Complicated Conditional。PO 選定人類用 IDE 抽出已確認金額的檢查（`1baaee8`），再由 implementer 將 `createOrder` 拆出 5 個私有方法（`9833ab3`），主方法由 109 行減為 22 行。Duplicate Code 留在本次重構範圍外。兩個 commit 只修改 [checkout.ts](../../backend/src/checkout.ts)，兩次重構後建置與全套測試均通過。
+- Agent 重構後的 mutation 初次量測有 17 個逾時。逐一重測後，16 個為 Killed，1 個為 Survived。上表使用修正後的結果。[S11、S12 紀錄](../usage-log.md)
+
+### AI 產出與處置
+
+| 來源 | 處置 | 產出與理由 |
+|---|---|---|
+| [G1](../../reviews/bolt-02-g1.md) | 接受 | 修訂後的計畫將 34 條需求分配到三輪，每條各一次。Prisma 6.12.0 實測執行期漏洞為 0，無須修改程式。測試套件版本符合 NestJS 11 與 Node 20.19 的限制。 |
+| G1 | 拒絕 | PO 要求處理漏洞，因此拒絕維持原版本。另拒絕升級至 Prisma 7.10.1 即可解決的判斷，因實測仍有 3 項高風險漏洞。 |
+| [G6](../../reviews/bolt-02-g6.md) | 接受 | 修訂後的案例完整涵蓋需求，使用規格值與虛構資料。TEST 的 7 項發現中，4 項可依規格修正，另 3 項涉及未確認行為，PO 採納 UC-01 至 UC-03 的建議並核准 CR-005。 |
+| G6 | 退回修訂 | 初版案例有 7 項 TEST findings，其中 3 項因規格尚無唯一預期結果而交由 PO 決定。CR-005 修訂後的案例仍標示舊規格版本，依 G6-01 更正。 |
+| [G7](../../reviews/bolt-02-g7.md) | 接受 | 三輪實作、AT-16 與 G7 修正通過 T9。自動化測試符合驗收案例，修訂後預期數值不變。追溯表涵蓋 34 條需求、8 個 SC、50 個 AT 及現行程式模組。 |
+| G7 | 接受 | CODE 的 6 項發現指出測試時序、註記、圖片、庫存、菜單與金額問題。F-06 改用單一 BigInt 欄位及十進位字串 API，讓金額來源與型別一致。 |
+| G7 | 拒絕 | AT-16 在修正測試後仍失敗，排除只需修改測試的判斷。F-06 初版並存整數與文字欄位，金額來源重複且 API 型別不一，專案也無舊資料相容需求。 |
+| G7 | 部分採納 | F-04 保留未編輯的即時庫存。規格未定義明確修改庫存時的衝突處理，因此未採用額外偵測建議。 |
+| [S10](../../reviews/bolt-02-uat.md) | 接受 | 截圖與故事操作紀錄經人工複核並簽核。UAT-D02 修正後，人工重測確認不再誤報成功，T9 全數通過。 |
+| S10 | 拒絕 | PO 拒絕將 macOS 的 `npm ci` 失敗列為缺陷。支援範圍為 Linux，因此改記為 UAT-N01。 |
+| [CR-006](../../changes/CR-006.md) | 接受 | 在 G8 前新增品質量測與重構，以取得期末比較需要的證據。新增 G9 的初步提案已撤回，工作併入 G8。 |
+| [S11](../usage-log.md) | 接受 | Agent 交付 45 項 Jest 測試及量測設定，可獨立量測核心模組。Claude 提供人類測試的準備程式與案例建議，並執行兩組量測。 |
+| [S12](../usage-log.md) | 接受 | PO 採用 critic 的三項 code smell 清單。原候選 C-1 未列入清單，PO 改選 Complicated Conditional。Agent 重構在縮排修正後獲接受，程式行為維持原樣，全部測試通過。複核採用逐一重測後的 mutation 數字。 |
+| S12 | 拒絕 | PO 退回 agent 首次重構交付，因 4 格與原檔 2 格縮排混用，造成額外 diff。Implementer 只修正空白後再次交付。 |
+
+## 各階段執行紀錄
 
 T1 已確認後端 Jest、supertest，前端 Vitest，以及端對端 Playwright 均已安裝，三個專案皆已定義 `npm test`。測試設定由 T8 交付，完整測試由 T9 執行。
 

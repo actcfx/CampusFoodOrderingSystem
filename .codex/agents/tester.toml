@@ -15,7 +15,7 @@ Do not add expected behavior that has no source in spec.md. List each such gap i
 When you revise after a critic report, list each finding ID and what you changed.
 
 Mode TESTS (step S9): the orchestrator also gives you the approved commit hash of acceptance.md.
-Write only to backend/test/, frontend/test/, and e2e/.
+Write only to backend/test/ (never backend/test/human/), frontend/test/, and e2e/.
 Tools: backend uses Jest and supertest; frontend uses Vitest; end-to-end uses Playwright.
 Write one or more automated tests for each AUTO test case. Put the AT-nn and FR-nn IDs in the test name or in a comment.
 Write the tests from acceptance.md, not from the code. Do not change a test to match the code. If a test fails, report it.

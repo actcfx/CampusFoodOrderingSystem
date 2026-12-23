@@ -18,6 +18,8 @@ Read METHOD.md before you start. These rules apply to the orchestrator and to al
 - Do not edit a file that a human approved. Use the change process in METHOD.md section 6.
 - Each requirement must cite its source: an intent.md item ID (I-n.m) or a Q-nn answer.
 - Put requirements that have no source in a section named "Unconfirmed".
+- Do not write, draft or edit files in backend/test/human/. Only humans write those tests.
+- During a refactoring (METHOD.md section 5.3, step S12), do not change behavior and do not edit or delete any test. Do one named refactoring at a time.
 
 ## Git
 
