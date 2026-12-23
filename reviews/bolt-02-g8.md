@@ -3,7 +3,7 @@
 - 關卡：G8（驗收簽核、提交、結案）
 - 審查對象與版本（commit hash）：`reviews/bolt-02-uat.md`、`ai/plans/bolt-02-plan.md`、`specs/001-campus-ordering/traceability.md`、`backend/src/checkout.ts`、`backend/test/`（`ade24a5d29af20bf17fbaa673529e06cc6eabdc0`）
 - 審查人：actcfx
-- 核准人：
+- 核准人：BSugarSweet
 - 開始時間：2026/12/23 19:01
 - 結束時間：2026/12/23 19:04
 
@@ -61,7 +61,7 @@
 
 ## 決定
 
-- [ ] 核准，可以進入下一步
+- [x] 核准，可以進入下一步
 - [ ] 退回，需要修訂（寫明要修訂的項目）
 
-核准人簽名與日期：
+核准人簽名與日期：BSugarSweet 2026/12/24
