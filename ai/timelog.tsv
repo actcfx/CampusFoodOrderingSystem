@@ -63,3 +63,7 @@
 2026-12-22	02	S11	AI	actcfx	06:18	06:44	26	Codex tester 補核心模組 Jest 測試與 Stryker 設定
 2026-12-23	02	S11	撰寫	actcfx	12:37	13:32	56	人類測試 checkout-human.spec.ts（actcfx）
 2026-12-23	02	S12	AI	actcfx			5	Codex critic 列出 code smell（actcfx 補登）
+2026-12-23	02	S12	撰寫	actcfx			15	人工重構：Extract Method 拆開 unchanged 條件（actcfx 補登）
+2026-12-23	02	S12	AI	actcfx	17:37	17:39	2	Codex 在錯誤的專案副本啟動，找不到 1baaee8，未開始重構
+2026-12-23	02	S12	AI	actcfx			5	Codex implementer 重構 createOrder，含重構前後測試（actcfx 確認）
+2026-12-23	02	S12	重做	actcfx			1	Codex implementer 依審查把縮排改回 2 格（AI 時間；actcfx 確認）

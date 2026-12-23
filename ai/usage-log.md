@@ -86,6 +86,8 @@
 | 2026-12-22 | Bolt 02 / S11 agent 測試 | Codex（gpt-6.2-sol，high；tester gpt-6.1-sol） | 主執行緒、tester（TESTS） | 依 `ai/prompts.md` S11 為核心模組 `checkout.ts` 補 Jest 測試並撰寫 Stryker 設定，量測 coverage 與 mutation score | 45 項測試（`backend/test/checkout-quality.spec.ts`）；敘述覆蓋率 83.46%、分支 80.51%、mutation score 65.27%；未修改程式與既有測試 | 無。Mutation 執行後，Codex 又微調測試用的 tsconfig | ＋60 | actcfx |
 | 2026-12-23 | Bolt 02 / S11 人類測試與量測 | Claude Opus 5.6 | （非 Codex agent） | 重跑 agent 測試確認結果；向 actcfx 說明測試寫法、API 欄位與案例設計，檢查測試錯誤的原因；執行人類測試的 coverage 與 mutation | 測試檔的 6 行準備程式與取餐時間函式由 Claude 提供；AT-24、AT-44、AT-45、AT-26 的案例與檢查項目由 Claude 建議；「搶餐時商家下架」的案例由 actcfx 提出。7 項測試的程式由 actcfx 自行撰寫（actcfx 確認）；人類測試的敘述覆蓋率 64.96%、分支 59.74%、mutation score 37.30% | 說明時第一次未提醒檔案須放在 agent worktree，actcfx 建立在主工作目錄後搬移 | ＋20 | actcfx |
 | 2026-12-23 | Bolt 02 / S12 code smell | Codex（critic gpt-6.1-sol） | 主執行緒、critic（CODE） | 依 `ai/prompts.md` S12 列出核心模組的 code smell | Long Method、Duplicate Code、Complicated Conditional 三項；PO 改由人類重構 Complicated Conditional | 指定的 `98fbdba` 尚未 push，Codex 改審 `f620a5e`；Claude 比對後確認 `checkout.ts` 相同。未列出 Claude 候選的 C-1 | ＋20 | actcfx |
+| 2026-12-23 | Bolt 02 / S12 agent 重構 | Codex（implementer gpt-6.1-sol，high） | 主執行緒、implementer | 依 `ai/prompts.md` S12 重構 Long Method：對 `checkout.ts` 的 `createOrder` 執行 Extract Method | 拆出 5 個 private method，`createOrder` 由 109 行減為 22 行；行為、錯誤訊息與測試檔未改變 | 第一次交付的程式使用 4 格縮排，與原檔案的 2 格混用，diff 因此變大；PO 退回，implementer 只修改空白後接受。第一次啟動時開錯專案副本，找不到 `1baaee8`，未開始重構即停止 | ＋30 | actcfx |
+| 2026-12-23 | Bolt 02 / S12 重構檢查 | Claude Opus 5.6 | （非 Codex agent） | 說明 IDE 的 Extract Method 操作；審查人工與 agent 重構的 diff；兩次重構後重跑 build、全部測試與兩組 mutation；更新期末簡報的重構頁 | 兩次重構後皆為後端 111／111、前端 10／10、端對端 56／56；mutation score（agent 測試／人類測試）：重構前 65.27%／37.30%，人工重構後 65.42%／37.43%，agent 重構後 66.39%／37.22%；建議退回縮排 | agent 重構後的量測第一次出現 17 個 timeout，單獨重測後 16 個為 Killed、1 個為 Survived，數字已依重測結果修正 | ＋30 | actcfx |
 
 ## AI 錯誤案例
 
@@ -135,4 +137,4 @@
 | 02 | G7 核准程式與測試結果 | 0 | 6（actcfx）；20 (BSugarSweet)  | 47（含依審查修正，其中 30 分鐘為 PO 補登） | 0 |
 | 02 | S10 人工驗收（AI 輔助） | 0 | 65（actcfx）; 23 (BSugarSweet) | 29（Codex 驗收 27＋修正 UAT-D02 2） | 0 |
 | 02 | S11 測試品質量測 | 56（actcfx） | 0 | 26 | 0 |
-| 02 | S12 重構 | 0 | 0 | 5（critic） | 0 |
+| 02 | S12 重構 | 15（actcfx） | 0 | 12（critic 5＋implementer 5＋開錯專案副本 2） | 1（修正縮排，AI 時間） |
