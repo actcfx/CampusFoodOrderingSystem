@@ -89,7 +89,8 @@
 | 2026-12-23 | Bolt 02 / S12 agent 重構 | Codex（gpt-6.2-sol，low；implementer gpt-6.1-sol） | 主執行緒、implementer | 依 `ai/prompts.md` S12 重構 Long Method：對 `checkout.ts` 的 `createOrder` 執行 Extract Method | 拆出 5 個 private method，`createOrder` 由 109 行減為 22 行；行為、錯誤訊息與測試檔未改變 | 第一次交付的程式使用 4 格縮排，與原檔案的 2 格混用，diff 因此變大；PO 退回，implementer 只修改空白後接受。第一次啟動時開錯專案副本，找不到 `1baaee8`，未開始重構即停止 | ＋30 | actcfx |
 | 2026-12-23 | Bolt 02 / S12 重構檢查 | Claude Opus 5.6 | （非 Codex agent） | 說明 IDE 的 Extract Method 操作；審查人工與 agent 重構的 diff；兩次重構後重跑 build、全部測試與兩組 mutation；更新期末簡報的重構頁 | 兩次重構後皆為後端 111／111、前端 10／10、端對端 56／56；mutation score（agent 測試／人類測試）：重構前 65.27%／37.30%，人工重構後 65.42%／37.43%，agent 重構後 66.39%／37.22%；建議退回縮排 | agent 重構後的量測第一次出現 17 個 timeout，單獨重測後 16 個為 Killed、1 個為 Survived，數字已依重測結果修正 | ＋30 | actcfx |
 | 2026-12-23 | Bolt 02 / S6 結案摘要（含 S11、S12） | Codex（gpt-6.2-sol，low；tracer gpt-6-luna） | 主執行緒（Orchestrator）、tracer（TEST） | 依 `ai/prompts.md`「實作 Bolt / S6」更新結案摘要；計畫新增 S11、S12 任務；追溯表補上兩個核心模組測試檔 | 計畫新增 T14 至 T18，補上量測與重構結果；追溯表標示 agent 測試的 17 個與人類測試的 5 個案例 ID | 第一次的追溯表漏列 AT-16、AT-27、AT-32，並漏標 6 處，退回 tracer 補正 | ＋20 | actcfx |
-| 2026-12-23 | Bolt 02 / G8 準備 | Claude Opus 5.6 | （非 Codex agent） | 起草 `reviews/bolt-02-g8.md`；核對計畫與追溯表；去敏 12/22、12/23 的 9 份 Codex session；更新工時與本檔；起草 G8 的 PR 說明 | G8 審查紀錄草稿、30 份去敏 transcript、追溯表的退回意見 | 核對時漏看 AT-16（只列出 16 個案例 ID，實際為 17 個），由 tracer 重新核對時發現 | ＋30 | actcfx |
+| 2026-12-23 | Bolt 02 / G8 準備 | Claude Opus 5.6 | （非 Codex agent） | 起草 `reviews/bolt-02-g8.md`；核對計畫與追溯表；去敏 12/22、12/23 的 9 份 Codex session；更新工時與本檔；依 transcript 核對並更正 12/18 以後的模型名稱；起草 G8 的 PR 說明 | G8 審查紀錄草稿、30 份去敏 transcript、追溯表的退回意見 | 核對時漏看 AT-16（只列出 16 個案例 ID，實際為 17 個），由 tracer 重新核對時發現 | ＋30 | actcfx |
+| 2026-12-23 | 期末報告 / 簡報草稿 | Claude Opus 5.6 | （非 Codex agent） | 依期末要求與本 repo 的紀錄起草 15 頁期末簡報與講稿備忘；對照 Waterfall 組的簡報找出缺少的內容 | 簡報草稿（尚未定稿，不在本 repo） | 第 2 頁原寫「人類執行所有 Git 寫入」，與部分 commit 由 Claude 在人類同意後執行的事實不符，由 Claude 更正為「人類核准每個 commit」 | ＋60 | actcfx |
 
 ## AI 錯誤案例
 
