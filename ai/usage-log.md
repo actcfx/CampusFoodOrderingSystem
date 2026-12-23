@@ -83,6 +83,9 @@
 | 2026-12-18 | Bolt 02 / S10 結案與 PR | Claude Opus 5.5 | （非 Codex agent） | 協助 actcfx 啟動系統（修正 Vite 設定路徑、資料庫與手機連線）；指出 AT-34 重測網址缺少 `?result=1`；記錄截圖審查、故事 1 與 AT-34 重測結果；修正 README 的路徑寫法；記錄工時表 S10；起草 S10 PR 說明 | UAT 紀錄、README、工時表與 PR 說明 | 先前 README 與指令以 `$(pwd)` 產生設定檔，在 `backend` 執行時路徑錯誤，已改用 `git rev-parse --show-toplevel` | ＋20 | actcfx |
 | 2026-12-20 | Bolt 02 / S6 結案摘要 | Codex（gpt-6.2-sol，high） | 主執行緒（Orchestrator） | 依 `ai/prompts.md`「實作 Bolt / S6」整理接受與拒絕的 AI 產出與實作指標，更新 T1 至 T13 | 計畫的結案摘要與指標（50 個驗收案例、125 個自動化測試、通過率 100%、critic CODE 6 項、UAT 缺陷 2 項） | 無 | ＋15 | actcfx |
 | 2026-12-22 | Bolt 02 / transcript 與 CR-006 | Claude Opus 5.6 | （非 Codex agent） | 對照期末要求找出缺少的工作；去敏 Bolt 02 的 21 份 Codex session 並檢查文字與嵌入截圖；量測後端 coverage；起草 CR-006 與方法文件；在暫存副本試跑 Stryker | 重構與 mutation testing 放在 G8 之前；核心模組 `checkout.ts`；人類重構 C-1、implementer 重構 C-2 | 先前建議為重構新增 G9，已由 Claude 自行更正為併入 G8 | ＋40 | actcfx |
+| 2026-12-22 | Bolt 02 / S11 agent 測試 | Codex（gpt-6.2-sol，high；tester gpt-6.1-sol） | 主執行緒、tester（TESTS） | 依 `ai/prompts.md` S11 為核心模組 `checkout.ts` 補 Jest 測試並撰寫 Stryker 設定，量測 coverage 與 mutation score | 45 項測試（`backend/test/checkout-quality.spec.ts`）；敘述覆蓋率 83.46%、分支 80.51%、mutation score 65.27%；未修改程式與既有測試 | 無。Mutation 執行後，Codex 又微調測試用的 tsconfig | ＋60 | actcfx |
+| 2026-12-23 | Bolt 02 / S11 人類測試與量測 | Claude Opus 5.6 | （非 Codex agent） | 重跑 agent 測試確認結果；向 actcfx 說明測試寫法、API 欄位與案例設計，檢查測試錯誤的原因；執行人類測試的 coverage 與 mutation | 測試檔的 6 行準備程式與取餐時間函式由 Claude 提供；AT-24、AT-44、AT-45、AT-26 的案例與檢查項目由 Claude 建議；「搶餐時商家下架」的案例由 actcfx 提出。7 項測試的程式由 actcfx 自行撰寫（actcfx 確認）；人類測試的敘述覆蓋率 64.96%、分支 59.74%、mutation score 37.30% | 說明時第一次未提醒檔案須放在 agent worktree，actcfx 建立在主工作目錄後搬移 | ＋20 | actcfx |
+| 2026-12-23 | Bolt 02 / S12 code smell | Codex（critic gpt-6.1-sol） | 主執行緒、critic（CODE） | 依 `ai/prompts.md` S12 列出核心模組的 code smell | Long Method、Duplicate Code、Complicated Conditional 三項；PO 改由人類重構 Complicated Conditional | 指定的 `98fbdba` 尚未 push，Codex 改審 `f620a5e`；Claude 比對後確認 `checkout.ts` 相同。未列出 Claude 候選的 C-1 | ＋20 | actcfx |
 
 ## AI 錯誤案例
 
@@ -131,3 +134,5 @@
 | 02 | S9 審查（T10、T11） | 0 | 0 | 34 | 0 |
 | 02 | G7 核准程式與測試結果 | 0 | 6（actcfx）；20 (BSugarSweet)  | 47（含依審查修正，其中 30 分鐘為 PO 補登） | 0 |
 | 02 | S10 人工驗收（AI 輔助） | 0 | 65（actcfx）; 23 (BSugarSweet) | 29（Codex 驗收 27＋修正 UAT-D02 2） | 0 |
+| 02 | S11 測試品質量測 | 56（actcfx） | 0 | 26 | 0 |
+| 02 | S12 重構 | 0 | 0 | 5（critic） | 0 |

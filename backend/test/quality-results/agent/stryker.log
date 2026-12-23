@@ -1,0 +1,2457 @@
+[32m06:23:03 (3706256) INFO ProjectReader[39m Found 1 of 39 file(s) to be mutated.
+[32m06:23:04 (3706256) INFO Instrumenter[39m Instrumented 1 source file(s) with 697 mutant(s)
+[32m06:23:04 (3706256) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m06:23:05 (3706256) INFO DryRunExecutor[39m Starting initial test run (jest test runner with "perTest" coverage analysis). This may take a while.
+[32m06:23:09 (3706256) INFO DryRunExecutor[39m Initial test run succeeded. Ran 45 tests in 4 seconds (net 2556 ms, overhead 1802 ms).
+
+All tests/checkout-quality.spec.ts
+  ✓ AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown [line 96] (killed 69)
+  ✓ AT-17 FR-12 refuses quantity 0 and preserves the existing cart [line 101] (killed 9)
+  ~ AT-17 FR-12 refuses quantity 100 and preserves the existing cart [line 101] (covered 25)
+  ~ AT-17 FR-12 refuses quantity 1.5 and preserves the existing cart [line 101] (covered 19)
+  ✓ AT-17 FR-12 permits quantity 1 without reserving stock [line 106] (killed 9)
+  ✓ AT-17 FR-12 permits quantity 5 without reserving stock [line 106] (killed 1)
+  ✓ AT-17 FR-12 permits 99 manually sellable portions with no stock number [line 110] (killed 3)
+  ✓ AT-18 FR-13 retains a valid plain text note (0) [line 113] (killed 224)
+  ✓ AT-18 FR-13 retains a valid plain text note (1) [line 113] (killed 2)
+  ~ AT-18 FR-13 retains a valid plain text note (2) [line 113] (covered 435)
+  ✓ AT-18 FR-13 refuses a 201 character note [line 119] (killed 13)
+  ✓ AT-16 FR-11 refuses invalid option selections [] [line 125] (killed 3)
+  ~ AT-16 FR-11 refuses invalid option selections ["option-a","option-other"] [line 125] (covered 241)
+  ~ AT-16 FR-11 refuses invalid option selections ["option-a","option-a"] [line 125] (covered 241)
+  ~ AT-16 FR-11 refuses invalid option selections ["missing-option"] [line 125] (covered 241)
+  ✓ AT-19 FR-12 FR-14 merges equal additions and separates notes and options [line 131] (killed 37)
+  ✓ AT-40 FR-12 FR-14 refuses merged and edited quantities above stock without altering valid lines [line 144] (killed 4)
+  ✓ AT-49 FR-12 FR-14 SC-07 merges only the first match and preserves both after overflow [line 150] (killed 3)
+  ✓ AT-24 FR-20 applies the discount boundary null and permits submission [line 159] (killed 1)
+  ~ AT-24 FR-20 applies the discount boundary 0n and permits submission [line 159] (covered 531)
+  ~ AT-24 FR-20 applies the discount boundary 10n and permits submission [line 159] (covered 531)
+  ✓ AT-24 FR-20 applies the discount boundary 60n and permits submission [line 159] (killed 2)
+  ✓ AT-24 FR-20 applies the discount boundary 61n and permits submission [line 159] (killed 2)
+  ✓ AT-21 AT-26 FR-17 FR-22 FR-24 rejects invalid pickup  atomically [line 172] (killed 4)
+  ✓ AT-21 AT-26 FR-17 FR-22 FR-24 rejects invalid pickup 2030-06-15T11:59 atomically [line 172] (killed 5)
+  ✓ AT-21 AT-26 FR-17 FR-22 FR-24 rejects invalid pickup 2030-06-15T12:00 atomically [line 172] (killed 1)
+  ✓ AT-21 AT-26 FR-17 FR-22 FR-24 rejects invalid pickup 2030-06-16T12:30 atomically [line 172] (killed 2)
+  ✓ AT-21 FR-17 requires a pickup for each merchant [line 177] (killed 1)
+  ~ AT-21 FR-17 rechecks a pickup that passed while confirming [line 182] (covered 306)
+  ~ AT-21 FR-17 uses the Taipei calendar across UTC midnight [line 187] (covered 438)
+  ✓ AT-26 AT-32 FR-22 FR-24 fails the entire order when disabled [line 196] (killed 1)
+  ✓ AT-26 AT-32 FR-22 FR-24 fails the entire order when unlisted [line 196] (killed 1)
+  ✓ AT-26 AT-32 FR-22 FR-24 fails the entire order when zero-stock [line 196] (killed 4)
+  ✓ AT-26 AT-32 FR-22 FR-24 fails the entire order when manual-sold-out [line 196] (killed 3)
+  ✓ AT-26 AT-32 FR-22 FR-24 fails the entire order when deleted [line 196] (killed 2)
+  ~ AT-26 AT-32 FR-22 FR-24 fails the entire order when missing-option [line 196] (covered 184)
+  ~ AT-26 AT-32 FR-22 FR-24 fails the entire order when insufficient-stock [line 196] (covered 217)
+  ✓ AT-44 FR-16 FR-17 FR-24 SC-02 persists one complete order and merchant snapshots [line 206] (killed 11)
+  ✓ AT-44 FR-24 SC-02 aggregates stock across different notes before any deduction [line 219] (killed 2)
+  ✓ AT-27 FR-20 FR-23 requires a fresh confirmation after base changes [line 225] (killed 5)
+  ~ AT-27 FR-20 FR-23 requires a fresh confirmation after option changes [line 225] (covered 438)
+  ~ AT-27 FR-20 FR-23 requires a fresh confirmation after discount changes [line 225] (covered 438)
+  ✓ AT-27 FR-20 FR-23 requires a fresh confirmation after ineffective-discount changes [line 225] (killed 16)
+  ✓ AT-29 AT-45 FR-25 SC-03 returns one saved result for concurrent retries and after a lost response [line 247] (killed 12)
+  ✓ AT-28 FR-24 sells the final portion to only one concurrent student [line 267] (killed 1)
+
+[NoCoverage] ArrayDeclaration
+src/checkout.ts:92:37
+-     async getCart(lines: CartLine[] = []): Promise<CartContents> {
++     async getCart(lines: CartLine[] = ["Stryker was here"]): Promise<CartContents> {
+
+[NoCoverage] StringLiteral
+src/checkout.ts:93:62
+-       if (!Array.isArray(lines)) throw new BadRequestException('購物車資料無效');
++       if (!Array.isArray(lines)) throw new BadRequestException("");
+
+[NoCoverage] BlockStatement
+src/checkout.ts:97:119
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
+-           throw new BadRequestException('購物車明細識別碼無效');
+-         }
++         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:98:39
+-           throw new BadRequestException('購物車明細識別碼無效');
++           throw new BadRequestException("");
+
+[NoCoverage] BlockStatement
+src/checkout.ts:127:110
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
+-         throw new BadRequestException('選項資料無效');
+-       }
++       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:128:37
+-         throw new BadRequestException('選項資料無效');
++         throw new BadRequestException("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:137:88
+-       if (typeof line.itemId !== 'string' || !line.itemId) throw new BadRequestException('品項識別碼無效');
++       if (typeof line.itemId !== 'string' || !line.itemId) throw new BadRequestException("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:138:65
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (!Array.isArray(existing)) throw new BadRequestException("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:141:89
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? "Stryker was here!") === (line.note ?? '')
+
+[NoCoverage] StringLiteral
+src/checkout.ts:141:111
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? "Stryker was here!")
+
+[NoCoverage] ArrayDeclaration
+src/checkout.ts:149:91
+-     async editLine(cartLineId: string, selection: CartLineSelection, existing: CartLine[] = []): Promise<CartContents> {
++     async editLine(cartLineId: string, selection: CartLineSelection, existing: CartLine[] = ["Stryker was here"]): Promise<CartContents> {
+
+[NoCoverage] StringLiteral
+src/checkout.ts:151:65
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (!Array.isArray(existing)) throw new BadRequestException("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:153:46
+-       if (!line) throw new BadRequestException('請提供此分頁的購物車明細');
++       if (!line) throw new BadRequestException("");
+
+[NoCoverage] ArrayDeclaration
+src/checkout.ts:157:57
+-     removeLine(cartLineId: string, existing: CartLine[] = []): Promise<CartContents> {
++     removeLine(cartLineId: string, existing: CartLine[] = ["Stryker was here"]): Promise<CartContents> {
+
+[NoCoverage] StringLiteral
+src/checkout.ts:158:65
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (!Array.isArray(existing)) throw new BadRequestException("");
+
+[NoCoverage] BlockStatement
+src/checkout.ts:172:48
+-     getCart(@Query('lines') serialized?: string) {
+-       let lines: CartLine[] = [];
+-       if (serialized) {
+-         try { lines = JSON.parse(serialized); }
+-         catch { throw new BadRequestException('購物車資料無效'); }
+-       }
+-       return this.cart.getCart(lines);
+-     }
++     getCart(@Query('lines') serialized?: string) {}
+
+[NoCoverage] ArrayDeclaration
+src/checkout.ts:173:29
+-       let lines: CartLine[] = [];
++       let lines: CartLine[] = ["Stryker was here"];
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:174:9
+-       if (serialized) {
++       if (true) {
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:174:9
+-       if (serialized) {
++       if (false) {
+
+[NoCoverage] BlockStatement
+src/checkout.ts:174:21
+-       if (serialized) {
+-         try { lines = JSON.parse(serialized); }
+-         catch { throw new BadRequestException('購物車資料無效'); }
+-       }
++       if (serialized) {}
+
+[NoCoverage] BlockStatement
+src/checkout.ts:175:11
+-         try { lines = JSON.parse(serialized); }
++         try {}
+
+[NoCoverage] BlockStatement
+src/checkout.ts:176:13
+-         catch { throw new BadRequestException('購物車資料無效'); }
++         catch {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:176:45
+-         catch { throw new BadRequestException('購物車資料無效'); }
++         catch { throw new BadRequestException(""); }
+
+[NoCoverage] BlockStatement
+src/checkout.ts:182:80
+-     addLine(@Body() body: Omit<CartLine, 'cartLineId'> & { lines?: CartLine[] }) {
+-       const { lines, itemId, quantity, selectedOptionIds, note } = body;
+-       return this.cart.addLine({ itemId, quantity, selectedOptionIds, note }, lines);
+-     }
++     addLine(@Body() body: Omit<CartLine, 'cartLineId'> & { lines?: CartLine[] }) {}
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:184:30
+-       return this.cart.addLine({ itemId, quantity, selectedOptionIds, note }, lines);
++       return this.cart.addLine({}, lines);
+
+[NoCoverage] BlockStatement
+src/checkout.ts:188:116
+-     editLine(@Param('cartLineId') cartLineId: string, @Body() selection: CartLineSelection & { lines?: CartLine[] }) {
+-       const { lines, quantity, selectedOptionIds, note } = selection;
+-       return this.cart.editLine(cartLineId, { quantity, selectedOptionIds, note }, lines);
+-     }
++     editLine(@Param('cartLineId') cartLineId: string, @Body() selection: CartLineSelection & { lines?: CartLine[] }) {}
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:190:43
+-       return this.cart.editLine(cartLineId, { quantity, selectedOptionIds, note }, lines);
++       return this.cart.editLine(cartLineId, {}, lines);
+
+[NoCoverage] BlockStatement
+src/checkout.ts:194:90
+-     removeLine(@Param('cartLineId') cartLineId: string, @Body('lines') lines?: CartLine[]) {
+-       return this.cart.removeLine(cartLineId, lines);
+-     }
++     removeLine(@Param('cartLineId') cartLineId: string, @Body('lines') lines?: CartLine[]) {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:217:82
+-         || confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
++         || confirmation.confirmationId.length > 200) throw new BadRequestException("");
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:224:39
+-         ? JSON.parse(previous.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
++         ? JSON.parse(previous.result) : {};
+
+[NoCoverage] StringLiteral
+src/checkout.ts:224:50
+-         ? JSON.parse(previous.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
++         ? JSON.parse(previous.result) : { outcome: "", reason: '確認內容已變更，請重新確認送單' };
+
+[NoCoverage] StringLiteral
+src/checkout.ts:224:68
+-         ? JSON.parse(previous.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
++         ? JSON.parse(previous.result) : { outcome: 'failed', reason: "" };
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:239:40
+-             ? JSON.parse(saved.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
++             ? JSON.parse(saved.result) : {};
+
+[NoCoverage] StringLiteral
+src/checkout.ts:239:51
+-             ? JSON.parse(saved.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
++             ? JSON.parse(saved.result) : { outcome: "", reason: '確認內容已變更，請重新確認送單' };
+
+[NoCoverage] StringLiteral
+src/checkout.ts:239:69
+-             ? JSON.parse(saved.result) : { outcome: 'failed', reason: '確認內容已變更，請重新確認送單' };
++             ? JSON.parse(saved.result) : { outcome: 'failed', reason: "" };
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:241:11
+-         if (error instanceof BadRequestException) return { outcome: 'failed', reason: error.message };
++         if (true) return { outcome: 'failed', reason: error.message };
+
+[NoCoverage] ConditionalExpression
+src/checkout.ts:241:11
+-         if (error instanceof BadRequestException) return { outcome: 'failed', reason: error.message };
++         if (false) return { outcome: 'failed', reason: error.message };
+
+[NoCoverage] ObjectLiteral
+src/checkout.ts:241:56
+-         if (error instanceof BadRequestException) return { outcome: 'failed', reason: error.message };
++         if (error instanceof BadRequestException) return {};
+
+[NoCoverage] StringLiteral
+src/checkout.ts:241:67
+-         if (error instanceof BadRequestException) return { outcome: 'failed', reason: error.message };
++         if (error instanceof BadRequestException) return { outcome: "", reason: error.message };
+
+[NoCoverage] StringLiteral
+src/checkout.ts:248:92
+-       if (!Array.isArray(confirmation.lines) || confirmation.lines.length === 0) return fail('購物車沒有明細');
++       if (!Array.isArray(confirmation.lines) || confirmation.lines.length === 0) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:249:63
+-       if (!Array.isArray(confirmation.pickupTimes)) return fail('請為每家商家填寫取餐時間');
++       if (!Array.isArray(confirmation.pickupTimes)) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:251:149
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:254:90
+-         if (!confirmedInput || !Array.isArray(confirmedInput.merchantAmounts)) return fail('確認金額資料無效');
++         if (!confirmedInput || !Array.isArray(confirmedInput.merchantAmounts)) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:256:113
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
++           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:258:113
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
++             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:260:77
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
++               if (!option || typeof option.optionId !== 'string') return fail("");
+
+[NoCoverage] BlockStatement
+src/checkout.ts:261:58
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
++               try { exactAmount(option.surcharge); } catch {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:261:72
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
++               try { exactAmount(option.surcharge); } catch { return fail(""); }
+
+[NoCoverage] StringLiteral
+src/checkout.ts:269:70
+-           || !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
++           || !line.cartLineId || ids.has(line.cartLineId)) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:271:100
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail("");
+
+[NoCoverage] StringLiteral
+src/checkout.ts:345:63
+-         if (deducted.count !== 1) throw new BadRequestException('庫存不足，請調整購物車後重新確認');
++         if (deducted.count !== 1) throw new BadRequestException("");
+
+[NoCoverage] BlockStatement
+src/checkout.ts:377:77
+-     submit(@Req() request: SessionRequest, @Body() confirmation: SubmitOrder) {
+-       const student = this.accounts.requireRole(request, 'student');
+-       return this.orders.submit(student.accountId, confirmation);
+-     }
++     submit(@Req() request: SessionRequest, @Body() confirmation: SubmitOrder) {}
+
+[NoCoverage] StringLiteral
+src/checkout.ts:378:56
+-       const student = this.accounts.requireRole(request, 'student');
++       const student = this.accounts.requireRole(request, "");
+
+[Survived] ConditionalExpression
+src/checkout.ts:93:9
+-       if (!Array.isArray(lines)) throw new BadRequestException('購物車資料無效');
++       if (false) throw new BadRequestException('購物車資料無效');
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if (false) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 9 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if ((typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string') && !line.cartLineId) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if (false || !line.cartLineId) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 9 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if ((typeof line.itemId !== 'string' || !line.itemId) && typeof line.cartLineId !== 'string' || !line.cartLineId) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if (false || typeof line.cartLineId !== 'string' || !line.cartLineId) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 9 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if (typeof line.itemId !== 'string' && !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:97:11
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if (false || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:97:62
+-         if (typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) {
++         if (typeof line.itemId !== 'string' || !line.itemId || false || !line.cartLineId) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 9 more tests!
+
+
+[Survived] StringLiteral
+src/checkout.ts:102:39
+-           throw new BadRequestException('數量超過可用庫存');
++           throw new BadRequestException("");
+Tests ran:
+    AT-40 FR-12 FR-14 refuses merged and edited quantities above stock without altering valid lines
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:124:9
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if (false || line.quantity < 1 || line.quantity > 99) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 refuses quantity 0 and preserves the existing cart
+    AT-17 FR-12 refuses quantity 100 and preserves the existing cart
+  and 17 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:124:9
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if ((!line || typeof line !== 'object') && !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 refuses quantity 0 and preserves the existing cart
+    AT-17 FR-12 refuses quantity 100 and preserves the existing cart
+  and 17 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:124:9
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if (false || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 refuses quantity 0 and preserves the existing cart
+    AT-17 FR-12 refuses quantity 100 and preserves the existing cart
+  and 17 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:124:9
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if (!line && typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 refuses quantity 0 and preserves the existing cart
+    AT-17 FR-12 refuses quantity 100 and preserves the existing cart
+  and 17 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:124:18
+-       if (!line || typeof line !== 'object' || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
++       if (!line || false || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 refuses quantity 0 and preserves the existing cart
+    AT-17 FR-12 refuses quantity 100 and preserves the existing cart
+  and 17 more tests!
+
+
+[Survived] StringLiteral
+src/checkout.ts:125:37
+-         throw new BadRequestException('數量須為 1 至 99 的整數');
++         throw new BadRequestException("");
+Tests ran:
+    AT-17 FR-12 refuses quantity 0 and preserves the existing cart
+    AT-17 FR-12 refuses quantity 100 and preserves the existing cart
+    AT-17 FR-12 refuses quantity 1.5 and preserves the existing cart
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:127:9
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
++       if (false) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 14 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:127:9
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
++       if (!Array.isArray(line.selectedOptionIds) && line.selectedOptionIds.some(id => typeof id !== 'string')) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 14 more tests!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:127:79
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
++       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(() => undefined)) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 14 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:127:85
+-       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => typeof id !== 'string')) {
++       if (!Array.isArray(line.selectedOptionIds) || line.selectedOptionIds.some(id => false)) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 11 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:130:37
+-       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {
++       if (line.note !== undefined && (false || Array.from(line.note).length > 200)) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 13 more tests!
+
+
+[Survived] EqualityOperator
+src/checkout.ts:130:70
+-       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) {
++       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length >= 200)) {
+Tests ran:
+    AT-23 AT-43 FR-16 FR-18 FR-19 FR-21 SC-01 calculates the specified breakdown
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+  and 13 more tests!
+
+
+[Survived] StringLiteral
+src/checkout.ts:131:37
+-         throw new BadRequestException('備註限 200 字純文字');
++         throw new BadRequestException("");
+Tests ran:
+    AT-18 FR-13 refuses a 201 character note
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:137:9
+-       if (typeof line.itemId !== 'string' || !line.itemId) throw new BadRequestException('品項識別碼無效');
++       if (false) throw new BadRequestException('品項識別碼無效');
+Tests ran:
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+    AT-17 FR-12 permits 99 manually sellable portions with no stock number
+  and 7 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:137:9
+-       if (typeof line.itemId !== 'string' || !line.itemId) throw new BadRequestException('品項識別碼無效');
++       if (typeof line.itemId !== 'string' && !line.itemId) throw new BadRequestException('品項識別碼無效');
+Tests ran:
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+    AT-17 FR-12 permits 99 manually sellable portions with no stock number
+  and 7 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:137:9
+-       if (typeof line.itemId !== 'string' || !line.itemId) throw new BadRequestException('品項識別碼無效');
++       if (false || !line.itemId) throw new BadRequestException('品項識別碼無效');
+Tests ran:
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+    AT-17 FR-12 permits 99 manually sellable portions with no stock number
+  and 7 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:138:9
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (false) throw new BadRequestException('購物車資料無效');
+Tests ran:
+    AT-17 FR-12 permits quantity 1 without reserving stock
+    AT-17 FR-12 permits quantity 5 without reserving stock
+    AT-17 FR-12 permits 99 manually sellable portions with no stock number
+  and 7 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:141:42
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => true && (value.note ?? '') === (line.note ?? '')
+Tests ran:
+    AT-19 FR-12 FR-14 merges equal additions and separates notes and options
+    AT-40 FR-12 FR-14 refuses merged and edited quantities above stock without altering valid lines
+    AT-49 FR-12 FR-14 SC-07 merges only the first match and preserves both after overflow
+
+
+[Survived] LogicalOperator
+src/checkout.ts:141:75
+-       const matching = lines.find(value => value.itemId === line.itemId && (value.note ?? '') === (line.note ?? '')
++       const matching = lines.find(value => value.itemId === line.itemId && (value.note && '') === (line.note ?? '')
+Tests ran:
+    AT-19 FR-12 FR-14 merges equal additions and separates notes and options
+    AT-40 FR-12 FR-14 refuses merged and edited quantities above stock without altering valid lines
+    AT-49 FR-12 FR-14 SC-07 merges only the first match and preserves both after overflow
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:142:10
+-         && value.selectedOptionIds.length === line.selectedOptionIds.length
++         && true
+Tests ran:
+    AT-19 FR-12 FR-14 merges equal additions and separates notes and options
+    AT-40 FR-12 FR-14 refuses merged and edited quantities above stock without altering valid lines
+    AT-49 FR-12 FR-14 SC-07 merges only the first match and preserves both after overflow
+
+
+[Survived] CallExpression
+src/checkout.ts:150:5
+-       this.validateLine(selection);
++       ;
+Tests ran:
+    AT-19 FR-12 FR-14 merges equal additions and separates notes and options
+    AT-40 FR-12 FR-14 refuses merged and edited quantities above stock without altering valid lines
+    AT-49 FR-12 FR-14 SC-07 merges only the first match and preserves both after overflow
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:151:9
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (false) throw new BadRequestException('購物車資料無效');
+Tests ran:
+    AT-19 FR-12 FR-14 merges equal additions and separates notes and options
+    AT-40 FR-12 FR-14 refuses merged and edited quantities above stock without altering valid lines
+    AT-49 FR-12 FR-14 SC-07 merges only the first match and preserves both after overflow
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:152:41
+-       const line = existing.find(value => value.cartLineId === cartLineId);
++       const line = existing.find(value => true);
+Tests ran:
+    AT-19 FR-12 FR-14 merges equal additions and separates notes and options
+    AT-40 FR-12 FR-14 refuses merged and edited quantities above stock without altering valid lines
+    AT-49 FR-12 FR-14 SC-07 merges only the first match and preserves both after overflow
+
+
+[Survived] EqualityOperator
+src/checkout.ts:152:41
+-       const line = existing.find(value => value.cartLineId === cartLineId);
++       const line = existing.find(value => value.cartLineId !== cartLineId);
+Tests ran:
+    AT-19 FR-12 FR-14 merges equal additions and separates notes and options
+    AT-40 FR-12 FR-14 refuses merged and edited quantities above stock without altering valid lines
+    AT-49 FR-12 FR-14 SC-07 merges only the first match and preserves both after overflow
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:153:9
+-       if (!line) throw new BadRequestException('請提供此分頁的購物車明細');
++       if (false) throw new BadRequestException('請提供此分頁的購物車明細');
+Tests ran:
+    AT-19 FR-12 FR-14 merges equal additions and separates notes and options
+    AT-40 FR-12 FR-14 refuses merged and edited quantities above stock without altering valid lines
+    AT-49 FR-12 FR-14 SC-07 merges only the first match and preserves both after overflow
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:158:9
+-       if (!Array.isArray(existing)) throw new BadRequestException('購物車資料無效');
++       if (false) throw new BadRequestException('購物車資料無效');
+Tests ran:
+    AT-19 FR-12 FR-14 merges equal additions and separates notes and options
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:201:7
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (false || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?/.test(value)) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\D{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3}))?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d)?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\D{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[^+-]\d{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d:\d{2})?$/.test(value)) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\D{2}:\d{2})?$/.test(value)) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d)?$/.test(value)) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:201:37
+-     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(value)) return null;
++     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\D{2})?$/.test(value)) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:202:32
+-     const calendar = value.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?/)![0];
++     const calendar = value.match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?/)![0];
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:202:32
+-     const calendar = value.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?/)![0];
++     const calendar = value.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d)?/)![0];
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:202:32
+-     const calendar = value.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?/)![0];
++     const calendar = value.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\D{2})?/)![0];
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:203:36
+-     const calendarTime = new Date(`${calendar.length === 16 ? `${calendar}:00` : calendar}Z`);
++     const calendarTime = new Date(`${true ? `${calendar}:00` : calendar}Z`);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:203:36
+-     const calendarTime = new Date(`${calendar.length === 16 ? `${calendar}:00` : calendar}Z`);
++     const calendarTime = new Date(`${false ? `${calendar}:00` : calendar}Z`);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] EqualityOperator
+src/checkout.ts:203:36
+-     const calendarTime = new Date(`${calendar.length === 16 ? `${calendar}:00` : calendar}Z`);
++     const calendarTime = new Date(`${calendar.length !== 16 ? `${calendar}:00` : calendar}Z`);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:204:7
+-     if (!Number.isFinite(calendarTime.getTime()) || calendarTime.toISOString().slice(0, calendar.length) !== calendar) return null;
++     if (false) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:204:7
+-     if (!Number.isFinite(calendarTime.getTime()) || calendarTime.toISOString().slice(0, calendar.length) !== calendar) return null;
++     if (!Number.isFinite(calendarTime.getTime()) && calendarTime.toISOString().slice(0, calendar.length) !== calendar) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:204:51
+-     if (!Number.isFinite(calendarTime.getTime()) || calendarTime.toISOString().slice(0, calendar.length) !== calendar) return null;
++     if (!Number.isFinite(calendarTime.getTime()) || false) return null;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[^Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[Zz]|[^+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[Zz]|[+-]\d:\d{2}$/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[Zz]|[+-]\D{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[Zz]|[+-]\d{2}:\d$/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] Regex
+src/checkout.ts:205:25
+-     const time = new Date(/[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}+08:00`);
++     const time = new Date(/[Zz]|[+-]\d{2}:\D{2}$/.test(value) ? value : `${value}+08:00`);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] ArithmeticOperator
+src/checkout.ts:206:46
+-     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
++     const taipeiDay = (date: Date) => new Date(date.getTime() - 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 18 more tests!
+
+
+[Survived] ArithmeticOperator
+src/checkout.ts:206:63
+-     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
++     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 * 60 * 60 / 1000).toISOString().slice(0, 10);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 18 more tests!
+
+
+[Survived] ArithmeticOperator
+src/checkout.ts:206:63
+-     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
++     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 * 60 / 60 * 1000).toISOString().slice(0, 10);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 18 more tests!
+
+
+[Survived] ArithmeticOperator
+src/checkout.ts:206:63
+-     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
++     const taipeiDay = (date: Date) => new Date(date.getTime() + 8 / 60 * 60 * 1000).toISOString().slice(0, 10);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 18 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:216:9
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
+-         || confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
++       if (false) throw new BadRequestException('送單確認識別碼無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:216:9
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
+-         || confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
++       if ((!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()) && confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:216:9
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
++       if (false
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:216:9
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
++       if ((!confirmation || typeof confirmation.confirmationId !== 'string') && !confirmation.confirmationId.trim()
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:216:9
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
++       if (false || !confirmation.confirmationId.trim()
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:216:9
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
++       if (!confirmation && typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:216:26
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
++       if (!confirmation || false || !confirmation.confirmationId.trim()
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] MethodExpression
+src/checkout.ts:216:78
+-       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId.trim()
++       if (!confirmation || typeof confirmation.confirmationId !== 'string' || !confirmation.confirmationId
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:217:10
+-         || confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
++         || false) throw new BadRequestException('送單確認識別碼無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] EqualityOperator
+src/checkout.ts:217:10
+-         || confirmation.confirmationId.length > 200) throw new BadRequestException('送單確認識別碼無效');
++         || confirmation.confirmationId.length >= 200) throw new BadRequestException('送單確認識別碼無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:218:68
+-       const requestHash = createHash('sha256').update(JSON.stringify({
+-         lines: confirmation.lines, pickupTimes: confirmation.pickupTimes, confirmedAmounts: confirmation.confirmedAmounts,
+-       }, amountJson)).digest('hex');
++       const requestHash = createHash('sha256').update(JSON.stringify({}, amountJson)).digest('hex');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:223:26
+-       if (previous) return previous.requestHash === requestHash
++       if (previous) return true
+Tests ran:
+    AT-29 AT-45 FR-25 SC-03 returns one saved result for concurrent retries and after a lost response
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:223:9
+-       if (previous) return previous.requestHash === requestHash
++       if (false) return previous.requestHash === requestHash
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] StringLiteral
+src/checkout.ts:229:95
+-             studentAccountId, confirmationId: confirmation.confirmationId, requestHash, result: '',
++             studentAccountId, confirmationId: confirmation.confirmationId, requestHash, result: "Stryker was here!",
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:234:10
+-         }, { maxWait: 10000, timeout: 10000 });
++         }, {});
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:236:11
+-         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
++         if (true) {
+Tests ran:
+    AT-29 AT-45 FR-25 SC-03 returns one saved result for concurrent retries and after a lost response
+
+
+[Survived] LogicalOperator
+src/checkout.ts:236:11
+-         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
++         if (error instanceof Prisma.PrismaClientKnownRequestError || error.code === 'P2002') {
+Tests ran:
+    AT-29 AT-45 FR-25 SC-03 returns one saved result for concurrent retries and after a lost response
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:236:68
+-         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
++         if (error instanceof Prisma.PrismaClientKnownRequestError && true) {
+Tests ran:
+    AT-29 AT-45 FR-25 SC-03 returns one saved result for concurrent retries and after a lost response
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:238:13
+-           if (saved) return saved.requestHash === requestHash
++           if (true) return saved.requestHash === requestHash
+Tests ran:
+    AT-29 AT-45 FR-25 SC-03 returns one saved result for concurrent retries and after a lost response
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:238:27
+-           if (saved) return saved.requestHash === requestHash
++           if (saved) return true
+Tests ran:
+    AT-29 AT-45 FR-25 SC-03 returns one saved result for concurrent retries and after a lost response
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:248:9
+-       if (!Array.isArray(confirmation.lines) || confirmation.lines.length === 0) return fail('購物車沒有明細');
++       if (false) return fail('購物車沒有明細');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:248:9
+-       if (!Array.isArray(confirmation.lines) || confirmation.lines.length === 0) return fail('購物車沒有明細');
++       if (!Array.isArray(confirmation.lines) && confirmation.lines.length === 0) return fail('購物車沒有明細');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:248:47
+-       if (!Array.isArray(confirmation.lines) || confirmation.lines.length === 0) return fail('購物車沒有明細');
++       if (!Array.isArray(confirmation.lines) || false) return fail('購物車沒有明細');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:249:9
+-       if (!Array.isArray(confirmation.pickupTimes)) return fail('請為每家商家填寫取餐時間');
++       if (false) return fail('請為每家商家填寫取餐時間');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:251:9
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (false) return fail('取餐時間資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] MethodExpression
+src/checkout.ts:251:9
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.every(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:251:39
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(() => undefined)) return fail('取餐時間資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:251:48
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => false)) return fail('取餐時間資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:251:48
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => (!value || typeof value.merchantId !== 'string') && typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:251:48
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => false || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:251:48
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => !value && typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:251:58
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => !value || false || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:251:98
+-       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || typeof value.pickupTime !== 'string')) return fail('取餐時間資料無效');
++       if (confirmation.pickupTimes.some(value => !value || typeof value.merchantId !== 'string' || false)) return fail('取餐時間資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:253:9
+-       if (confirmedInput !== undefined) {
++       if (true) {
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:253:9
+-       if (confirmedInput !== undefined) {
++       if (false) {
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] EqualityOperator
+src/checkout.ts:253:9
+-       if (confirmedInput !== undefined) {
++       if (confirmedInput === undefined) {
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] BlockStatement
+src/checkout.ts:253:39
+-       if (confirmedInput !== undefined) {
+-         if (!confirmedInput || !Array.isArray(confirmedInput.merchantAmounts)) return fail('確認金額資料無效');
+-         for (const merchant of confirmedInput.merchantAmounts) {
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
+-           for (const line of merchant.lines) {
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+-             for (const option of line.selectedOptions) {
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
+-             }
+-           }
+-         }
+-       }
++       if (confirmedInput !== undefined) {}
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:254:11
+-         if (!confirmedInput || !Array.isArray(confirmedInput.merchantAmounts)) return fail('確認金額資料無效');
++         if (false) return fail('確認金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:254:11
+-         if (!confirmedInput || !Array.isArray(confirmedInput.merchantAmounts)) return fail('確認金額資料無效');
++         if (!confirmedInput && !Array.isArray(confirmedInput.merchantAmounts)) return fail('確認金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] BlockStatement
+src/checkout.ts:255:62
+-         for (const merchant of confirmedInput.merchantAmounts) {
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
+-           for (const line of merchant.lines) {
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+-             for (const option of line.selectedOptions) {
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
+-             }
+-           }
+-         }
++         for (const merchant of confirmedInput.merchantAmounts) {}
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:256:13
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
++           if (false) return fail('確認金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:256:13
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
++           if ((!merchant || typeof merchant.merchantId !== 'string') && !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:256:13
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
++           if (false || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:256:13
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
++           if (!merchant && typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:256:26
+-           if (!merchant || typeof merchant.merchantId !== 'string' || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
++           if (!merchant || false || !Array.isArray(merchant.lines)) return fail('確認金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] BlockStatement
+src/checkout.ts:257:44
+-           for (const line of merchant.lines) {
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+-             for (const option of line.selectedOptions) {
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
+-             }
+-           }
++           for (const line of merchant.lines) {}
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:258:15
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
++             if (false) return fail('確認明細金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:258:15
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
++             if ((!line || typeof line.cartLineId !== 'string') && !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:258:15
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
++             if (false || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:258:15
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
++             if (!line && typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:258:24
+-             if (!line || typeof line.cartLineId !== 'string' || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
++             if (!line || false || !Array.isArray(line.selectedOptions)) return fail('確認明細金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] BlockStatement
+src/checkout.ts:259:54
+-             for (const option of line.selectedOptions) {
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
+-             }
++             for (const option of line.selectedOptions) {}
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:260:17
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
++               if (false) return fail('確認選項金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:260:17
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
++               if (!option && typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:260:28
+-               if (!option || typeof option.optionId !== 'string') return fail('確認選項金額資料無效');
++               if (!option || false) return fail('確認選項金額資料無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] BlockStatement
+src/checkout.ts:261:17
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
++               try {} catch { return fail('確認選項金額資料無效'); }
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] CallExpression
+src/checkout.ts:261:19
+-               try { exactAmount(option.surcharge); } catch { return fail('確認選項金額資料無效'); }
++               try { ; } catch { return fail('確認選項金額資料無效'); }
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
+-           || !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
++         if (false) return fail('購物車明細識別碼無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
+-           || !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
++         if ((!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string' || !line.cartLineId) && ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
+-           || !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
++         if (false || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
+-           || !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
++         if ((!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string') && !line.cartLineId || ids.has(line.cartLineId)) return fail('購物車明細識別碼無效');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if (false
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if ((!line || typeof line.itemId !== 'string' || !line.itemId) && typeof line.cartLineId !== 'string'
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if (false || typeof line.cartLineId !== 'string'
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if ((!line || typeof line.itemId !== 'string') && !line.itemId || typeof line.cartLineId !== 'string'
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if (false || !line.itemId || typeof line.cartLineId !== 'string'
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:268:11
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if (!line && typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:20
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if (!line || false || !line.itemId || typeof line.cartLineId !== 'string'
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:268:71
+-         if (!line || typeof line.itemId !== 'string' || !line.itemId || typeof line.cartLineId !== 'string'
++         if (!line || typeof line.itemId !== 'string' || !line.itemId || false
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] CallExpression
+src/checkout.ts:270:7
+-         ids.add(line.cartLineId);
++         ;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:271:11
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (false) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:271:11
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if ((!Number.isInteger(line.quantity) || line.quantity < 1) && line.quantity > 99) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:271:11
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (false || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:271:11
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (!Number.isInteger(line.quantity) && line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:271:47
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (!Number.isInteger(line.quantity) || false || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:271:68
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (!Number.isInteger(line.quantity) || line.quantity < 1 || false) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] EqualityOperator
+src/checkout.ts:271:68
+-         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
++         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity >= 99) return fail('數量須為 1 至 99 的整數');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:272:11
+-         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
++         if (true && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:272:39
+-         if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
++         if (line.note !== undefined && (false || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 32 more tests!
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:274:60
+-       const items = await transaction.item.findMany({ where: { id: { in: lines.map(line => line.itemId) } },
++       const items = await transaction.item.findMany({ where: {},
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 31 more tests!
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:274:66
+-       const items = await transaction.item.findMany({ where: { id: { in: lines.map(line => line.itemId) } },
++       const items = await transaction.item.findMany({ where: { id: {} },
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 31 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:282:11
+-         if (!item.merchant.active) return fail('商家已停用');
++         if (false) return fail('商家已停用');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 30 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:283:11
+-         if (!item.listed) return fail('品項已下架');
++         if (false) return fail('品項已下架');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 29 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:286:27
+-         catch (error) { if (error instanceof BadRequestException) return fail(error.message); throw error; }
++         catch (error) { if (true) return fail(error.message); throw error; }
+Tests ran:
+    AT-16 FR-11 refuses invalid option selections []
+    AT-16 FR-11 refuses invalid option selections ["option-a","option-other"]
+    AT-16 FR-11 refuses invalid option selections ["option-a","option-a"]
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:286:27
+-         catch (error) { if (error instanceof BadRequestException) return fail(error.message); throw error; }
++         catch (error) { if (false) return fail(error.message); throw error; }
+Tests ran:
+    AT-16 FR-11 refuses invalid option selections []
+    AT-16 FR-11 refuses invalid option selections ["option-a","option-other"]
+    AT-16 FR-11 refuses invalid option selections ["option-a","option-a"]
+  and 2 more tests!
+
+
+[Survived] MethodExpression
+src/checkout.ts:288:31
+-         const selectedOptions = item.optionGroups.flatMap(group => group.options)
+-           .filter(option => line.selectedOptionIds.includes(option.id))
+-           .map(option => ({ optionId: option.id, surcharge: option.surcharge })).sort((a, b) => a.optionId.localeCompare(b.optionId));
++         const selectedOptions = item.optionGroups.flatMap(group => group.options).filter(option => line.selectedOptionIds.includes(option.id)).map(option => ({
++     optionId: option.id,
++     surcharge: option.surcharge
++   }));
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 23 more tests!
+
+
+[Survived] ArrowFunction
+src/checkout.ts:290:85
+-           .map(option => ({ optionId: option.id, surcharge: option.surcharge })).sort((a, b) => a.optionId.localeCompare(b.optionId));
++           .map(option => ({ optionId: option.id, surcharge: option.surcharge })).sort(() => undefined);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 23 more tests!
+
+
+[Survived] OptionalChaining
+src/checkout.ts:310:67
+-         const selections = confirmation.pickupTimes.filter(value => value?.merchantId === merchant.merchantId);
++         const selections = confirmation.pickupTimes.filter(value => value.merchantId === merchant.merchantId);
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 19 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:315:57
+-         merchant.effectiveDiscount = discount !== null && discount !== undefined && compareAmounts(discount, merchant.subtotal) <= 0 ? discount : 0n;
++         merchant.effectiveDiscount = discount !== null && true && compareAmounts(discount, merchant.subtotal) <= 0 ? discount : 0n;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 17 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
+-         && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
++       const unchanged = true
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
+-         && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
++       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal) && Array.isArray(confirmed.merchantAmounts) || confirmed.merchantAmounts.length === amounts.merchantAmounts.length
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
+-         && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
++       const unchanged = true && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
+-         && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
++       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal) || Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
++       const unchanged = true
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:321:23
+-       const unchanged = confirmed && sameAmount(confirmed.orderTotal, amounts.orderTotal)
++       const unchanged = confirmed || sameAmount(confirmed.orderTotal, amounts.orderTotal)
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:322:54
+-         && Array.isArray(confirmed.merchantAmounts) && confirmed.merchantAmounts.length === amounts.merchantAmounts.length
++         && Array.isArray(confirmed.merchantAmounts) && true
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:325:58
+-           return old && (merchant.fixedDiscount === null ? old.fixedDiscount === null : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
++           return old && (merchant.fixedDiscount === null ? true : sameAmount(old.fixedDiscount, merchant.fixedDiscount!))
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 8 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:328:42
+-             && Array.isArray(old.lines) && old.lines.length === merchant.lines.length
++             && Array.isArray(old.lines) && true
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] MethodExpression
+src/checkout.ts:329:14
+-             && merchant.lines.every(line => {
+-               const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
+-             });
++             && merchant.lines.some(line => {
++     const oldLine = old.lines.find(value => value.cartLineId === line.cartLineId);
++     return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount) && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions) && oldLine.selectedOptions.length === line.selectedOptions!.length && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++   });
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++               return true;
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount) && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions) && oldLine.selectedOptions.length === line.selectedOptions!.length || line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
++               return true
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
++               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount) && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions) || oldLine.selectedOptions.length === line.selectedOptions!.length
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
++               return true
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
++               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount) && sameAmount(oldLine.subtotal, line.subtotal) || Array.isArray(oldLine.selectedOptions)
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
++               return true && Array.isArray(oldLine.selectedOptions)
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+-                 && sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
++               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount) || sameAmount(oldLine.subtotal, line.subtotal) && Array.isArray(oldLine.selectedOptions)
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
++               return true
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
++               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) || sameAmount(oldLine.addOnAmount, line.addOnAmount)
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
++               return true && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:331:20
+-               return oldLine && sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
++               return oldLine || sameAmount(oldLine.baseUnitPrice, line.baseUnitPrice) && sameAmount(oldLine.addOnAmount, line.addOnAmount)
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:333:18
+-                 && oldLine.selectedOptions.length === line.selectedOptions!.length
++                 && true
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] MethodExpression
+src/checkout.ts:334:56
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.every(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:334:95
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => true));
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] LogicalOperator
+src/checkout.ts:334:95
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId || sameAmount(value.surcharge, option.surcharge)));
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:334:95
+-                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => value.optionId === option.optionId && sameAmount(value.surcharge, option.surcharge)));
++                 && line.selectedOptions!.every(option => oldLine.selectedOptions!.some(value => true && sameAmount(value.surcharge, option.surcharge)));
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:343:72
+-           id: itemId, inventoryMode: 'QUANTITY', listed: true, merchant: { active: true }, stockQuantity: { gte: quantity },
++           id: itemId, inventoryMode: 'QUANTITY', listed: true, merchant: {}, stockQuantity: { gte: quantity },
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ObjectLiteral
+src/checkout.ts:343:105
+-           id: itemId, inventoryMode: 'QUANTITY', listed: true, merchant: { active: true }, stockQuantity: { gte: quantity },
++           id: itemId, inventoryMode: 'QUANTITY', listed: true, merchant: { active: true }, stockQuantity: {},
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/checkout.ts:345:11
+-         if (deducted.count !== 1) throw new BadRequestException('庫存不足，請調整購物車後重新確認');
++         if (false) throw new BadRequestException('庫存不足，請調整購物車後重新確認');
+Tests ran:
+    AT-18 FR-13 retains a valid plain text note (0)
+    AT-18 FR-13 retains a valid plain text note (1)
+    AT-18 FR-13 retains a valid plain text note (2)
+  and 13 more tests!
+
+
+Ran 18.64 tests per mutant on average.
+-------------|------------------|----------|-----------|------------|----------|----------|
+             | % Mutation score |          |           |            |          |          |
+File         |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-------------|--------|---------|----------|-----------|------------|----------|----------|
+All files    |  65.27 |   70.67 |      453 |         0 |        188 |       53 |        3 |
+ checkout.ts |  65.27 |   70.67 |      453 |         0 |        188 |       53 |        3 |
+-------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m06:38:13 (3706256) INFO JsonReporter[39m Your report can be found at: file://REPO_ROOT/backend/test/quality-results/agent/mutation.json
+[32m06:38:13 (3706256) INFO HtmlReporter[39m Your report can be found at: file://REPO_ROOT/backend/test/quality-results/agent/mutation.html
+[32m06:38:13 (3706256) INFO MutationTestExecutor[39m Done in 15 minutes and 9 seconds.

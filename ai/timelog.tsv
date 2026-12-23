@@ -60,3 +60,6 @@
 2026-12-18	02	S10	審查	actcfx	20:53	21:01	8	審查 Codex 截圖、操作故事 1、重測 AT-34（actcfx）
 2026-12-20	02	S10	審查	BSugarSweet			23	審核 PR #23 與 UAT 簽核（2026-12-19）；依 usage-log 工時表補登
 2026-12-20	02	G8	AI	actcfx	15:55	15:57	2	Codex Orchestrator S6 結案摘要
+2026-12-22	02	S11	AI	actcfx	06:18	06:44	26	Codex tester 補核心模組 Jest 測試與 Stryker 設定
+2026-12-23	02	S11	撰寫	actcfx	12:37	13:32	56	人類測試 checkout-human.spec.ts（actcfx）
+2026-12-23	02	S12	AI	actcfx			5	Codex critic 列出 code smell（actcfx 補登）

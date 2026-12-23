@@ -1,0 +1,3 @@
+{"total": {"lines":{"total":185,"covered":143,"skipped":0,"pct":77.29},"statements":{"total":254,"covered":165,"skipped":0,"pct":64.96},"functions":{"total":58,"covered":27,"skipped":0,"pct":46.55},"branches":{"total":231,"covered":138,"skipped":0,"pct":59.74},"branchesTrue":{"total":0,"covered":0,"skipped":0,"pct":"Unknown"}}
+,"REPO_ROOT/backend/src/checkout.ts": {"lines":{"total":185,"covered":143,"skipped":0,"pct":77.29},"functions":{"total":58,"covered":27,"skipped":0,"pct":46.55},"statements":{"total":254,"covered":165,"skipped":0,"pct":64.96},"branches":{"total":231,"covered":138,"skipped":0,"pct":59.74}}
+}
