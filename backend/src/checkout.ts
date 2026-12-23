@@ -208,6 +208,10 @@ function pickupInstant(value: string, now: Date): Date | null {
   return time;
 }
 
+type CheckoutItem = Prisma.ItemGetPayload<{
+  include: { merchant: true; optionGroups: { include: { options: true } } };
+}>;
+
 @Injectable()
 export class OrderSubmissionService {
   constructor(private readonly prisma: PrismaService) {}
@@ -244,6 +248,29 @@ export class OrderSubmissionService {
   }
 
   private async createOrder(transaction: Prisma.TransactionClient, studentAccountId: string, confirmation: SubmitOrder): Promise<SubmissionResult> {
+    const lines = this.validateOrderInput(confirmation);
+    if ('outcome' in lines) return lines;
+    const items = await transaction.item.findMany({ where: { id: { in: lines.map(line => line.itemId) } },
+      include: { merchant: true, optionGroups: { include: { options: true } } } });
+    const itemById = new Map(items.map(item => [item.id, item]));
+    const stock = new Map<string, number>();
+    const amounts = this.calculateOrderAmounts(lines, itemById, stock);
+    if ('outcome' in amounts) return amounts;
+    const pickupTimes = this.preparePickupTimesAndTotals(confirmation, amounts);
+    if ('outcome' in pickupTimes) return pickupTimes;
+    // Compare every selected price and the configured discount, even if the final total is unchanged.
+    const confirmed = confirmation.confirmedAmounts;
+    const unchanged = isSameBreakdown(confirmed, amounts);
+    if (!unchanged) {
+      const confirmedAmounts: AmountBreakdown<string> = JSON.parse(JSON.stringify(amounts, amountJson));
+      return { outcome: 'requires_confirmation', amounts: confirmedAmounts };
+    }
+    await this.deductStock(transaction, stock);
+    const order = await this.persistOrder(transaction, studentAccountId, lines, itemById, amounts, pickupTimes);
+    return { outcome: 'submitted', orderId: order.orderId };
+  }
+
+  private validateOrderInput(confirmation: SubmitOrder): CartLine[] | SubmissionFailure {
     const fail = (reason: string): SubmissionFailure => ({ outcome: 'failed', reason });
     if (!Array.isArray(confirmation.lines) || confirmation.lines.length === 0) return fail('購物車沒有明細');
     if (!Array.isArray(confirmation.pickupTimes)) return fail('請為每家商家填寫取餐時間');
@@ -271,10 +298,15 @@ export class OrderSubmissionService {
       if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) return fail('數量須為 1 至 99 的整數');
       if (line.note !== undefined && (typeof line.note !== 'string' || Array.from(line.note).length > 200)) return fail('備註限 200 字純文字');
     }
-    const items = await transaction.item.findMany({ where: { id: { in: lines.map(line => line.itemId) } },
-      include: { merchant: true, optionGroups: { include: { options: true } } } });
-    const itemById = new Map(items.map(item => [item.id, item]));
-    const stock = new Map<string, number>();
+    return lines;
+  }
+
+  private calculateOrderAmounts(
+    lines: CartLine[],
+    itemById: Map<string, CheckoutItem>,
+    stock: Map<string, number>,
+  ): AmountBreakdown | SubmissionFailure {
+    const fail = (reason: string): SubmissionFailure => ({ outcome: 'failed', reason });
     const amounts: AmountBreakdown = { merchantAmounts: [], orderTotal: 0n };
     for (const line of lines) {
       const item = itemById.get(line.itemId);
@@ -304,6 +336,11 @@ export class OrderSubmissionService {
     for (const [itemId, quantity] of stock) {
       if (quantity > (itemById.get(itemId)!.stockQuantity ?? 0)) return fail('同品項合計數量超過可用庫存，庫存不足');
     }
+    return amounts;
+  }
+
+  private preparePickupTimesAndTotals(confirmation: SubmitOrder, amounts: AmountBreakdown): Map<string, Date> | SubmissionFailure {
+    const fail = (reason: string): SubmissionFailure => ({ outcome: 'failed', reason });
     const pickupTimes = new Map<string, Date>();
     const now = new Date();
     for (const merchant of amounts.merchantAmounts) {
@@ -316,20 +353,27 @@ export class OrderSubmissionService {
       merchant.total = discountedAmount(merchant.subtotal, merchant.effectiveDiscount);
       amounts.orderTotal = addAmounts(amounts.orderTotal, merchant.total);
     }
-    // Compare every selected price and the configured discount, even if the final total is unchanged.
-    const confirmed = confirmation.confirmedAmounts;
-    const unchanged = isSameBreakdown(confirmed, amounts);
-    if (!unchanged) {
-      const confirmedAmounts: AmountBreakdown<string> = JSON.parse(JSON.stringify(amounts, amountJson));
-      return { outcome: 'requires_confirmation', amounts: confirmedAmounts };
-    }
+    return pickupTimes;
+  }
+
+  private async deductStock(transaction: Prisma.TransactionClient, stock: Map<string, number>): Promise<void> {
     for (const [itemId, quantity] of stock) {
       const deducted = await transaction.item.updateMany({ where: {
         id: itemId, inventoryMode: 'QUANTITY', listed: true, merchant: { active: true }, stockQuantity: { gte: quantity },
       }, data: { stockQuantity: { decrement: quantity } } });
       if (deducted.count !== 1) throw new BadRequestException('庫存不足，請調整購物車後重新確認');
     }
-    const order = await transaction.order.create({ data: {
+  }
+
+  private async persistOrder(
+    transaction: Prisma.TransactionClient,
+    studentAccountId: string,
+    lines: CartLine[],
+    itemById: Map<string, CheckoutItem>,
+    amounts: AmountBreakdown,
+    pickupTimes: Map<string, Date>,
+  ): Promise<{ orderId: string }> {
+    return transaction.order.create({ data: {
       studentAccountId, total: amounts.orderTotal,
       suborders: { create: amounts.merchantAmounts.map(merchant => {
         return {
@@ -350,7 +394,6 @@ export class OrderSubmissionService {
         };
       }) },
     } });
-    return { outcome: 'submitted', orderId: order.orderId };
   }
 }
 
